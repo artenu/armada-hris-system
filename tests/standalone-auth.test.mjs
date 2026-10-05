@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { StandaloneAuthClient, AuthApiError } from '../app/auth/apiClient.ts';
+import { StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../app/auth/apiClient.ts';
 
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
@@ -110,5 +110,53 @@ test('client never uses browser storage', async () => {
   } finally {
     globalThis.localStorage = priorLocal;
     globalThis.sessionStorage = priorSession;
+  }
+});
+
+test('configuration failure stops before fetch and identifies the error', async () => {
+  let calls = 0;
+  const client = new StandaloneAuthClient('http://localhost:3001/extra', async () => {
+    calls++;
+    throw Error('unexpected fetch');
+  });
+  await assert.rejects(client.login('dummy', 'dummy'), AuthConfigurationError);
+  assert.equal(calls, 0);
+  assert.equal(client.apiOrigin, null);
+});
+
+test('network failure is distinct from HTTP errors', async () => {
+  let calls = 0;
+  const client = new StandaloneAuthClient('http://localhost:3001', async () => {
+    calls++;
+    throw new TypeError('Failed to fetch');
+  });
+  await assert.rejects(client.login('dummy', 'dummy'), AuthNetworkError);
+  assert.equal(calls, 1);
+  assert.equal(client.apiOrigin, 'http://localhost:3001');
+
+  const backend = mockedClient({ '/api/auth/login': { status: 503, body: { error: 'AUTH_NOT_CONFIGURED' } } });
+  await assert.rejects(backend.client.login('dummy', 'dummy'),
+    (error) => error instanceof AuthApiError && error.status === 503 && error.code === 'AUTH_NOT_CONFIGURED');
+});
+
+test('default browser fetch retains its required global receiver', async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = function (url, init) {
+    assert.equal(this, globalThis);
+    assert.equal(url, 'http://localhost:3001/api/auth/login');
+    assert.equal(init.method, 'POST');
+    calls++;
+    return Promise.resolve(new Response(JSON.stringify({ error: 'INVALID_CREDENTIALS' }), {
+      status: 401, headers: { 'Content-Type': 'application/json' },
+    }));
+  };
+  try {
+    const client = new StandaloneAuthClient('http://localhost:3001');
+    await assert.rejects(client.login('dummy', 'dummy'),
+      (error) => error instanceof AuthApiError && error.status === 401);
+    assert.equal(calls, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });

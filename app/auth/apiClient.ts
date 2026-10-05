@@ -15,6 +15,16 @@ export class AuthApiError extends Error {
   }
 }
 
+export class AuthConfigurationError extends Error {
+  readonly code = "API_CONFIG_ERROR";
+  constructor() { super("API_CONFIG_ERROR"); }
+}
+
+export class AuthNetworkError extends Error {
+  readonly code = "NETWORK_FAILURE";
+  constructor() { super("NETWORK_FAILURE"); }
+}
+
 type Fetch = typeof fetch;
 
 export class StandaloneAuthClient {
@@ -23,7 +33,7 @@ export class StandaloneAuthClient {
   private readonly baseUrl: string;
   private readonly fetcher: Fetch;
 
-  constructor(baseUrl: string, fetcher: Fetch = fetch) {
+  constructor(baseUrl: string, fetcher: Fetch = globalThis.fetch.bind(globalThis)) {
     this.baseUrl = baseUrl;
     this.fetcher = fetcher;
   }
@@ -31,13 +41,29 @@ export class StandaloneAuthClient {
   get hasAccessToken() { return this.accessToken !== null; }
   clearAccessToken() { this.accessToken = null; }
 
+  get apiOrigin(): string | null {
+    try {
+      const url = new URL(this.baseUrl);
+      if (!/^https?:$/.test(url.protocol) || url.username || url.password ||
+          url.pathname !== "/" || url.search || url.hash) return null;
+      return url.origin;
+    } catch { return null; }
+  }
+
   private async request<T>(path: string, init: RequestInit = {}, protectedRequest = false, retry = true): Promise<T> {
+    const origin = this.apiOrigin;
+    if (!origin) throw new AuthConfigurationError();
     const headers = new Headers(init.headers);
     if (init.body) headers.set("Content-Type", "application/json");
     if (protectedRequest && this.accessToken) headers.set("Authorization", `Bearer ${this.accessToken}`);
-    const response = await this.fetcher(`${this.baseUrl}${path}`, {
-      ...init, headers, credentials: "include",
-    });
+    const url = `${origin}${path}`;
+    if (import.meta.env?.DEV) console.info("[standalone auth] fetch", init.method || "GET", url);
+    let response: Response;
+    try {
+      response = await this.fetcher(url, { ...init, headers, credentials: "include" });
+    } catch {
+      throw new AuthNetworkError();
+    }
     if (response.status === 401 && protectedRequest && retry) {
       await this.refresh();
       return this.request<T>(path, init, true, false);
@@ -96,5 +122,5 @@ export class StandaloneAuthClient {
 }
 
 export const standaloneAuthClient = new StandaloneAuthClient(
-  import.meta.env?.VITE_API_BASE_URL || "http://localhost:3000",
+  import.meta.env?.VITE_API_BASE_URL || "",
 );

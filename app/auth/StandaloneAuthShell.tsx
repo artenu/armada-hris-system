@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { AuthApiError, standaloneAuthClient, type AuthUser } from "./apiClient";
+import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser } from "./apiClient";
 import "./standalone-auth.css";
 
 type Screen = "loading" | "login" | "landing" | "password" | "mfa" | "invited";
@@ -13,10 +13,13 @@ function errorScreen(error: unknown): Screen | null {
 }
 
 function errorMessage(error: unknown): string {
+  if (error instanceof AuthConfigurationError) return "Alamat API belum dikonfigurasi dengan benar.";
+  if (error instanceof AuthNetworkError) return "Tidak dapat menghubungi API. Periksa koneksi atau alamat API.";
   if (error instanceof AuthApiError) {
     if (error.code === "INVALID_CREDENTIALS") return "Nama pengguna/email atau kata sandi belum sesuai.";
     if (error.code === "INVALID_REQUEST") return "Periksa kembali data yang dimasukkan.";
     if (error.code === "UNAUTHORIZED") return "Sesi berakhir. Silakan masuk kembali.";
+    return `Layanan autentikasi mengembalikan HTTP ${error.status}.`;
   }
   return "Permintaan belum berhasil. Silakan coba lagi.";
 }
@@ -116,7 +119,9 @@ export default function StandaloneAuthShell() {
       </>}
       {screen === "mfa" && <><h1>MFA diperlukan</h1><p>Migrasi MFA belum tersedia. Akun ini belum dapat masuk melalui jalur baru.</p><button onClick={() => setScreen("login")}>Kembali</button></>}
       {screen === "invited" && <><h1>Akun menunggu aktivasi</h1><p>Hubungi HCGA untuk meninjau status akun.</p><button onClick={() => setScreen("login")}>Kembali</button></>}
-      {message && <p role="alert">{message}</p>}
+      {message && <p role="alert">{message}{import.meta.env?.DEV && standaloneAuthClient.apiOrigin &&
+        (message.startsWith("Alamat API") || message.startsWith("Tidak dapat menghubungi"))
+        ? ` API: ${standaloneAuthClient.apiOrigin}` : ""}</p>}
     </section>
   </main>;
 }
