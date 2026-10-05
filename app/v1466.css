@@ -1,0 +1,59 @@
+.executive-payroll-list{display:grid;gap:16px}.executive-payroll-list>article{overflow:hidden;border:1px solid #dce3ea;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(15,35,65,.05)}.executive-payroll-list header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #e7ecf1}.executive-payroll-list header div{display:grid;gap:5px}.executive-payroll-list span{color:#6d798b;font-size:11px}.executive-payroll-list header b{font-size:17px}.executive-payroll-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#e6ebf0}.executive-payroll-metrics div{display:grid;gap:7px;padding:18px;background:#fff}.executive-payroll-metrics b{font-size:18px}.executive-payroll-metrics .net{color:#fff;background:#14243a}.executive-payroll-metrics .net span{color:#c9d5e1}.executive-payroll-list footer{display:flex;flex-wrap:wrap;gap:8px;padding:13px 20px}.executive-payroll-list footer span{padding:6px 9px;border-radius:999px;background:#f1f4f7}.executive-access-note{display:flex;gap:14px;padding:16px 18px;border:1px solid #bdd5c7;border-radius:14px;background:#eff9f3;color:#1b5d3d}.executive-access-note span{color:#49675a}.payroll-override-panel{border:1px solid #dce3ea;border-radius:16px;background:#fff;overflow:hidden}.payroll-override-panel>.section-heading{padding:18px 20px;border-bottom:1px solid #e7ecf1}.payroll-override-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#e8edf2}.payroll-override-roster article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#fff}.payroll-override-roster article div{display:grid;gap:4px}.payroll-override-roster span{color:#6d798b;font-size:10px}.payroll-override-modal .override-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:15px 0}.payroll-override-modal label{display:grid;gap:7px;font-size:12px;font-weight:800}.payroll-override-modal input,.payroll-override-modal select{min-height:44px;padding:0 12px;border:1px solid #d6dde7;border-radius:10px;background:#fff}@media(max-width:850px){.executive-payroll-metrics{grid-template-columns:1fr 1fr}.executive-payroll-metrics .net{grid-column:1/-1}.payroll-override-roster{grid-template-columns:1fr}.payroll-override-modal .override-grid{grid-template-columns:1fr}}
+.payroll-guided-active .payroll-run-list,
+.payroll-guided-active .payroll-rule-highlight,
+.payroll-guided-active .payroll-settings-grid{
+  display:none!important;
+}
+.payroll-guided-2 .payroll-process-card,
+.payroll-guided-2 .payroll-roster-review,
+.payroll-guided-2 .payroll-preview,
+.payroll-guided-3 .payroll-process-card,
+.payroll-guided-3 .payroll-override-panel,
+.payroll-guided-3 .payroll-preview,
+.payroll-guided-4 .payroll-roster-review,
+.payroll-guided-4 .payroll-override-panel,
+.payroll-guided-4 .payroll-preview,
+.payroll-guided-5 .payroll-roster-review,
+.payroll-guided-5 .payroll-override-panel{
+  display:none!important;
+}
+.payroll-process-card,
+.payroll-roster-review,
+.payroll-override-panel,
+.payroll-preview{
+  scroll-margin-top:110px;
+  outline:none;
+}
+.app-version{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-width:58px;
+  height:30px;
+  padding:0 10px;
+  border:1px solid #fecaca;
+  border-radius:999px;
+  background:#fff1f2;
+  color:#e11d2e;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .app-version{min-width:50px;height:27px;padding:0 7px;font-size:10px}
+}
+.login-version{
+  display:inline-flex;
+  margin:0 0 18px;
+  padding:7px 11px;
+  border:1px solid #fecaca;
+  border-radius:999px;
+  background:#fff1f2;
+  color:#e11d2e;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}

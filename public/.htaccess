@@ -1,0 +1,27 @@
+Options -MultiViews
+RewriteEngine On
+
+# Halaman publik biodata mandiri kandidat rekrutmen: token kandidat ada di
+# URL (/rekrutmen/biodata/<token>) dan dibaca lewat window.location.pathname
+# oleh JS-nya sendiri (lihat cpanel/rekrutmen/biodata/main.tsx) - karena itu
+# HARUS diarahkan ke index.html miliknya sendiri, bukan index.html aplikasi
+# utama. Aturan ini harus ada SEBELUM fallback SPA utama di bawah.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^rekrutmen/biodata/.+$ rekrutmen/biodata/index.html [L]
+
+# Halaman publik Modul Test rekrutmen: token kandidat ada di URL
+# (/rekrutmen/test/<token>) dan dibaca lewat window.location.pathname oleh
+# JS-nya sendiri (lihat cpanel/rekrutmen/test/main.tsx) - karena itu HARUS
+# diarahkan ke index.html miliknya sendiri, bukan index.html aplikasi utama.
+# Aturan ini harus ada SEBELUM fallback SPA utama di bawah.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^rekrutmen/test/.+$ rekrutmen/test/index.html [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
