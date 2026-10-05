@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { User } from "@supabase/supabase-js";
 import { createActivationClient, supabase } from "./supabase";
 import { APP_VERSION, APP_VERSION_LABEL } from "./version";
+import StandaloneAuthShell from "./auth/StandaloneAuthShell";
 import KpiModule from "./KpiModule";
 import AssessmentModule from "./AssessmentModule";
 import OrgAssessmentModule from "./OrgAssessmentModule";
@@ -2553,7 +2554,7 @@ function groupNavigation(navigation: string[]) {
   return { solo, groups };
 }
 
-export default function Home() {
+function LegacyHome() {
   const [activeTab, setActiveTab] = useState("Beranda");
   const [dashboardShortcuts,setDashboardShortcuts]=useState<string[]>(["Absensi","Payroll","Karyawan","Persetujuan"]);
   const [shortcutEditorOpen,setShortcutEditorOpen]=useState(false);
@@ -9555,6 +9556,12 @@ export default function Home() {
       )}
     </main>
   );
+}
+
+export default function Home() {
+  return import.meta.env?.VITE_STANDALONE_AUTH === "true"
+    ? <StandaloneAuthShell />
+    : <LegacyHome />;
 }
 
 
