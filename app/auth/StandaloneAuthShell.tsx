@@ -1,12 +1,18 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile } from "./apiClient";
+import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile, type DirectoryPage, type DirectoryQuery, type ReferenceKind } from "./apiClient";
 import { addressSummary, profileFacts } from "./profileFacts";
 import { StandaloneProfileView } from "./StandaloneProfileView";
+import { StandaloneEmployeeDirectory, type DirectoryReferences } from "./StandaloneEmployeeDirectory";
+import { StandaloneNavigation } from "./StandaloneNavigation";
 import "./standalone-auth.css";
 
-type Screen = "loading" | "login" | "landing" | "password" | "mfa" | "invited";
+type Screen = "loading" | "login" | "landing" | "directory" | "password" | "mfa" | "invited";
+
+const referenceKinds: ReferenceKind[] = ["companies", "departments", "divisions", "positions", "work-locations", "employment-types"];
+const emptyReferences = (): DirectoryReferences => ({ companies: [], departments: [], divisions: [],
+  positions: [], "work-locations": [], "employment-types": [] });
 
 function errorScreen(error: unknown): Screen | null {
   if (error instanceof AuthApiError && error.code === "MFA_REQUIRED") return "mfa";
@@ -32,6 +38,14 @@ export default function StandaloneAuthShell() {
   const [profile, setProfile] = useState<StandaloneProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileError, setProfileError] = useState("");
+  const [directoryQuery, setDirectoryQuery] = useState<DirectoryQuery>({ page: 1, page_size: 20 });
+  const [directoryData, setDirectoryData] = useState<DirectoryPage | null>(null);
+  const [references, setReferences] = useState<DirectoryReferences>(emptyReferences);
+  const [directoryLoading, setDirectoryLoading] = useState(false);
+  const [directoryError, setDirectoryError] = useState("");
+  const [referenceError, setReferenceError] = useState("");
+  const [directoryDenied, setDirectoryDenied] = useState(false);
+  const [directoryReload, setDirectoryReload] = useState(0);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -50,6 +64,49 @@ export default function StandaloneAuthShell() {
       .catch(() => { if (mounted) setScreen("login"); });
     return () => { mounted = false; };
   }, []);
+
+  useEffect(() => {
+    if (screen !== "directory" || !user) return;
+    let active = true;
+    Promise.all(referenceKinds.map(async (kind) => [kind, await standaloneAuthClient.getReference(kind)] as const))
+      .then((entries) => { if (active) { setReferences(Object.fromEntries(entries) as DirectoryReferences); setReferenceError(""); } })
+      .catch((error) => { if (active) handleDirectoryError(error, setReferenceError); });
+    return () => { active = false; };
+  }, [screen, user?.id, directoryReload]);
+
+  useEffect(() => {
+    if (screen !== "directory" || !user) return;
+    let active = true;
+    setDirectoryLoading(true); setDirectoryError("");
+    standaloneAuthClient.getDirectory(directoryQuery)
+      .then((data) => { if (active) { setDirectoryData(data); setDirectoryDenied(false); } })
+      .catch((error) => { if (active) handleDirectoryError(error, setDirectoryError); })
+      .finally(() => { if (active) setDirectoryLoading(false); });
+    return () => { active = false; };
+  }, [screen, user?.id, directoryQuery, directoryReload]);
+
+  function handleDirectoryError(error: unknown, setError: (message: string) => void) {
+    if (error instanceof AuthApiError && error.status === 401) {
+      standaloneAuthClient.clearAccessToken();
+      setUser(null); setProfile(null); setDirectoryData(null); setScreen("login");
+      setMessage("Sesi berakhir. Silakan masuk kembali.");
+    } else if (error instanceof AuthApiError && error.status === 403) {
+      setDirectoryDenied(true);
+      setDirectoryData(null);
+    } else if (error instanceof AuthApiError) {
+      setError(`Direktori gagal dimuat (HTTP ${error.status}). Silakan coba lagi.`);
+    } else setError(errorMessage(error));
+  }
+
+  function changeDirectoryQuery(patch: Partial<DirectoryQuery>) {
+    setDirectoryQuery((current) => {
+      const next = { ...current, ...patch, page: 1 };
+      if ("company_id" in patch) { delete next.department_id; delete next.division_id; delete next.position_id; }
+      else if ("department_id" in patch) { delete next.division_id; delete next.position_id; }
+      else if ("division_id" in patch) delete next.position_id;
+      return next;
+    });
+  }
 
   async function loadProfile() {
     setProfileLoading(true); setProfileError("");
@@ -91,7 +148,7 @@ export default function StandaloneAuthShell() {
     setBusy(true);
     try { await standaloneAuthClient.logout(); }
     catch { /* Local session still ends when the server is unavailable. */ }
-    setUser(null); setProfile(null); setProfileError("");
+    setUser(null); setProfile(null); setProfileError(""); setDirectoryData(null);
     setPassword(""); setConfirmation(""); setMessage("");
     setScreen("login"); setBusy(false);
   }
@@ -116,8 +173,10 @@ export default function StandaloneAuthShell() {
   }
 
   return <main className="standalone-auth">
-    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : ""}`}>
+    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : screen === "directory" ? "directory" : ""}`}>
       <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
+      {(screen === "landing" || screen === "directory") && user &&
+        <StandaloneNavigation user={user} current={screen} onNavigate={setScreen} />}
       {screen === "loading" && <p>Memulihkan sesi…</p>}
       {screen === "login" && <>
         <h1>Masuk</h1>
@@ -141,6 +200,13 @@ export default function StandaloneAuthShell() {
           account={profile.account}
         />}
         <button disabled={busy} onClick={() => void logout()}>Keluar</button>
+      </>}
+      {screen === "directory" && user && <>
+        <StandaloneEmployeeDirectory query={directoryQuery} data={directoryData} references={references}
+          loading={directoryLoading} error={directoryError || referenceError} denied={directoryDenied}
+          onChange={changeDirectoryQuery} onPage={(page) => setDirectoryQuery((current) => ({ ...current, page }))}
+          onRetry={() => setDirectoryReload((value) => value + 1)} />
+        <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
       </>}
       {screen === "password" && <>
         <h1>Ganti kata sandi wajib</h1>

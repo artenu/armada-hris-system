@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StandaloneProfileView } from '../app/auth/StandaloneProfileView.ts';
+import { StandaloneEmployeeDirectory } from '../app/auth/StandaloneEmployeeDirectory.ts';
+import { StandaloneNavigation, canViewDirectory } from '../app/auth/StandaloneNavigation.ts';
 
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
@@ -15,7 +17,7 @@ function mockedClient(handlers) {
   const calls = [];
   const fetcher = async (url, init) => {
     const path = new URL(url).pathname;
-    calls.push({ path, init });
+    calls.push({ path, url, init });
     const handler = handlers[path];
     const result = typeof handler === 'function' ? handler(calls, init) : handler;
     return new Response(result.body === undefined ? null : JSON.stringify(result.body),
@@ -231,4 +233,93 @@ test('profile 401 refreshes and retries once, then logout still clears the sessi
   await client.logout();
   assert.equal(client.hasAccessToken, false);
   assert.equal(calls.at(-1).path, '/api/auth/logout');
+});
+
+const directoryEmployee = { id: 'employee-id', employee_no: 'EMP-1', full_name: 'Test Person',
+  status: 'active', company_id: 'company-id', company: 'Company', department_id: 'department-id',
+  department: 'Department', division_id: 'division-id', division: 'Division',
+  position_id: 'position-id', position: 'Position', work_location_id: null,
+  work_location: null, employment_type_id: null, employment_type: null };
+const references = { companies: [{ id: 'company-id', name: 'Company' }],
+  departments: [{ id: 'department-id', company_id: 'company-id', name: 'Department' }],
+  divisions: [{ id: 'division-id', department_id: 'department-id', name: 'Division' }],
+  positions: [{ id: 'position-id', division_id: 'division-id', name: 'Position' }],
+  'work-locations': [], 'employment-types': [] };
+
+test('directory and references load from Node with validated filter parameters', async () => {
+  const admin = { ...profile, roles: [{ role: 'function_admin', function_code: 'HCGA' }] };
+  const { client, calls } = mockedClient({
+    '/api/auth/login': { body: { access_token: 'access-1', user: admin } },
+    '/api/employees': { body: { items: [directoryEmployee], total: 1, page: 2, page_size: 10 } },
+    '/api/reference/companies': { body: { items: references.companies } },
+  });
+  await client.login('admin', 'dummy');
+  const result = await client.getDirectory({ search: 'Test Person', company_id: 'company-id',
+    status: 'active', page: 2, page_size: 10 });
+  assert.equal(result.items[0].full_name, 'Test Person');
+  const url = new URL(calls[1].url);
+  assert.equal(url.origin, 'http://localhost:3000');
+  assert.equal(url.pathname, '/api/employees');
+  assert.equal(url.searchParams.get('search'), 'Test Person');
+  assert.equal(url.searchParams.get('company_id'), 'company-id');
+  assert.equal(url.searchParams.get('page'), '2');
+  assert.equal(calls[1].init.headers.get('Authorization'), 'Bearer access-1');
+  assert.deepEqual(await client.getReference('companies'), references.companies);
+  assert.deepEqual(calls.map(({ path }) => path),
+    ['/api/auth/login', '/api/employees', '/api/reference/companies']);
+  const shell = readFileSync(new URL('../app/auth/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(shell, /supabase/i);
+});
+
+test('directory 401 refreshes once and 403 remains an authorization error', async () => {
+  let reads = 0;
+  const { client, calls } = mockedClient({
+    '/api/auth/login': { body: { access_token: 'expired', user: profile } },
+    '/api/auth/refresh': { body: { access_token: 'fresh' } },
+    '/api/employees': () => ++reads === 1
+      ? { status: 401, body: { error: 'UNAUTHORIZED' } }
+      : { status: 403, body: { error: 'FORBIDDEN' } },
+  });
+  await client.login('user', 'dummy');
+  await assert.rejects(client.getDirectory({ page: 1, page_size: 20 }),
+    (error) => error instanceof AuthApiError && error.status === 403 && error.code === 'FORBIDDEN');
+  assert.equal(calls.filter(({ path }) => path === '/api/auth/refresh').length, 1);
+  assert.equal(calls.at(-1).init.headers.get('Authorization'), 'Bearer fresh');
+});
+
+test('directory renders rows and empty/error/denied states without private fields', () => {
+  const base = { query: { page: 1, page_size: 20 }, references, loading: false,
+    error: '', denied: false, onChange: () => {}, onPage: () => {}, onRetry: () => {} };
+  const rowHtml = renderToStaticMarkup(createElement(StandaloneEmployeeDirectory, {
+    ...base, data: { items: [directoryEmployee], total: 1, page: 1, page_size: 20 },
+  }));
+  assert.match(rowHtml, /Test Person/);
+  assert.match(rowHtml, /Company/);
+  assert.match(rowHtml, /Position/);
+  assert.doesNotMatch(rowHtml, /bank|salary|npwp|bpjs|password/i);
+  const emptyHtml = renderToStaticMarkup(createElement(StandaloneEmployeeDirectory, {
+    ...base, data: { items: [], total: 0, page: 1, page_size: 20 },
+  }));
+  assert.match(emptyHtml, /Tidak ada karyawan/);
+  const errorHtml = renderToStaticMarkup(createElement(StandaloneEmployeeDirectory,
+    { ...base, data: null, error: 'Layanan gagal' }));
+  assert.match(errorHtml, /Layanan gagal/);
+  const deniedHtml = renderToStaticMarkup(createElement(StandaloneEmployeeDirectory,
+    { ...base, data: null, denied: true }));
+  assert.match(deniedHtml, /Akses direktori/);
+});
+
+test('navigation exposes Karyawan only for HCGA or Super Admin', () => {
+  const admin = { ...profile, roles: [{ role: 'function_admin', function_code: 'HCGA' }] };
+  const director = { ...profile, roles: [{ role: 'function_admin', function_code: 'DIRECTOR' }] };
+  assert.equal(canViewDirectory(admin), true);
+  assert.equal(canViewDirectory(director), false);
+  assert.equal(canViewDirectory(profile), false);
+  const adminHtml = renderToStaticMarkup(createElement(StandaloneNavigation,
+    { user: admin, current: 'landing', onNavigate: () => {} }));
+  assert.match(adminHtml, /Profil Saya/);
+  assert.match(adminHtml, /Karyawan/);
+  const employeeHtml = renderToStaticMarkup(createElement(StandaloneNavigation,
+    { user: profile, current: 'landing', onNavigate: () => {} }));
+  assert.doesNotMatch(employeeHtml, /Karyawan/);
 });

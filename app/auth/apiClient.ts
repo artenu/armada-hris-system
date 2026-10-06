@@ -19,6 +19,23 @@ export type StandaloneProfile = {
     province: string | null; postal_code: string | null;
   }>;
 };
+export type DirectoryQuery = {
+  search?: string; company_id?: string; department_id?: string;
+  division_id?: string; position_id?: string; work_location_id?: string;
+  employment_type_id?: string; status?: "active" | "inactive" | "on_leave";
+  page: number; page_size: number;
+};
+export type DirectoryEmployee = {
+  id: string; employee_no: string; full_name: string;
+  status: "active" | "inactive" | "on_leave";
+  company_id: string; company: string; department_id: string; department: string;
+  division_id: string; division: string; position_id: string; position: string;
+  work_location_id: string | null; work_location: string | null;
+  employment_type_id: string | null; employment_type: string | null;
+};
+export type DirectoryPage = { items: DirectoryEmployee[]; total: number; page: number; page_size: number };
+export type ReferenceKind = "companies" | "departments" | "divisions" | "positions" | "work-locations" | "employment-types";
+export type ReferenceOption = { id: string; name: string; company_id?: string; department_id?: string; division_id?: string };
 
 export class AuthApiError extends Error {
   readonly code: string;
@@ -115,6 +132,19 @@ export class StandaloneAuthClient {
 
   async getProfile(): Promise<StandaloneProfile> {
     return this.request<StandaloneProfile>("/api/me/profile", {}, true);
+  }
+
+  async getDirectory(query: DirectoryQuery): Promise<DirectoryPage> {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined && value !== "") params.set(key, String(value));
+    }
+    return this.request<DirectoryPage>(`/api/employees?${params}`, {}, true);
+  }
+
+  async getReference(kind: ReferenceKind): Promise<ReferenceOption[]> {
+    const result = await this.request<{ items: ReferenceOption[] }>(`/api/reference/${kind}`, {}, true);
+    return result.items;
   }
 
   async restore(): Promise<AuthUser> {
