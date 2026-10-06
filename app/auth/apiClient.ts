@@ -47,10 +47,13 @@ export type AttendanceLocation = { latitude: number; longitude: number; accuracy
 export class AuthApiError extends Error {
   readonly code: string;
   readonly status: number;
-  constructor(code: string, status: number) {
+  /** User-facing business-rule message from the API (never raw SQL). */
+  readonly detail: string | null;
+  constructor(code: string, status: number, detail: string | null = null) {
     super(code);
     this.code = code;
     this.status = status;
+    this.detail = detail;
   }
 }
 
@@ -93,13 +96,13 @@ export class StandaloneAuthClient {
     const origin = this.apiOrigin;
     if (!origin) throw new AuthConfigurationError();
     const headers = new Headers(init.headers);
-    if (init.body) headers.set("Content-Type", "application/json");
+    if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
     if (protectedRequest && this.accessToken) headers.set("Authorization", `Bearer ${this.accessToken}`);
     const url = `${origin}${path}`;
     if (import.meta.env?.DEV) console.info("[standalone auth] fetch", init.method || "GET", url);
     let response: Response;
     try {
-      response = await this.fetcher(url, { ...init, headers, credentials: "include" });
+      response = await this.fetcher(url, { credentials: "include", ...init, headers });
     } catch {
       throw new AuthNetworkError();
     }
@@ -108,8 +111,8 @@ export class StandaloneAuthClient {
       return this.request<T>(path, init, true, false);
     }
     if (!response.ok) {
-      const body = await response.json().catch(() => ({})) as { error?: string };
-      throw new AuthApiError(body.error || "REQUEST_FAILED", response.status);
+      const body = await response.json().catch(() => ({})) as { error?: string; message?: string };
+      throw new AuthApiError(body.error || "REQUEST_FAILED", response.status, typeof body.message === "string" ? body.message : null);
     }
     return response.status === 204 ? undefined as T : response.json() as Promise<T>;
   }
@@ -145,8 +148,21 @@ export class StandaloneAuthClient {
     return this.request<AttendanceToday>("/api/me/attendance/today", {}, true);
   }
 
-  async requestOperation<T>(path: string, method: "GET" | "POST" = "GET", body?: unknown): Promise<T> {
+  async requestOperation<T>(path: string, method: "GET" | "POST" | "PUT" | "DELETE" = "GET", body?: unknown): Promise<T> {
     return this.request<T>(path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }, true);
+  }
+
+  /** Raw binary upload to a purpose-built Node route (no direct storage access). */
+  async uploadOperation<T>(path: string, file: Blob, fileName: string): Promise<T> {
+    return this.request<T>(path, { method: "POST", body: file, headers: {
+      "Content-Type": "application/octet-stream", "X-File-Name": encodeURIComponent(fileName),
+      ...(file.type ? { "X-File-Type": file.type } : {}),
+    } }, true);
+  }
+
+  /** Anonymous, token-scoped candidate endpoints: no bearer token or cookies. */
+  async requestPublic<T>(path: string, method: "GET" | "POST" = "GET", body?: unknown): Promise<T> {
+    return this.request<T>(path, { method, credentials: "omit", ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
   }
 
   async getAttendanceHistory(start: string, end: string): Promise<{ items: AttendanceItem[] }> {

@@ -10,9 +10,13 @@ import { AttendanceWorkflow } from "../attendance/AttendanceWorkflow";
 import { LeaveWorkflow } from "../leave/LeaveWorkflow";
 import { RequestWorkflow } from "../requests/RequestWorkflow";
 import { StandaloneAttendance } from "./StandaloneAttendance";
+import { Phase2Workspace, phase2Screens, type Phase2Screen } from "../shared/Phase2Workspace";
+import { hcga, type Capabilities } from "../api/hcga.ts";
 import "./standalone-auth.css";
 
-type Screen = "loading" | "login" | "landing" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited";
+type Screen = "loading" | "login" | "landing" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase2Screen;
+const phase1Screens = ["landing", "directory", "attendance", "leave", "requests"];
+const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
 
 const referenceKinds: ReferenceKind[] = ["companies", "departments", "divisions", "positions", "work-locations", "employment-types"];
 const emptyReferences = (): DirectoryReferences => ({ companies: [], departments: [], divisions: [],
@@ -55,6 +59,7 @@ export default function StandaloneAuthShell() {
   const [confirmation, setConfirmation] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [caps, setCaps] = useState<Capabilities | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -68,6 +73,16 @@ export default function StandaloneAuthShell() {
       .catch(() => { if (mounted) setScreen("login"); });
     return () => { mounted = false; };
   }, []);
+
+  // Phase 2 menus (Recruitment, HCGA, Inventory, Training, Travel) follow the
+  // server-resolved capabilities; access is enforced again by every API route.
+  useEffect(() => {
+    if (!user || user.must_change_password) { setCaps(null); return; }
+    let active = true;
+    hcga.capabilities().then((value) => { if (active) setCaps(value); })
+      .catch(() => { if (active) setCaps(noCapabilities); });
+    return () => { active = false; };
+  }, [user?.id, user?.must_change_password]);
 
   useEffect(() => {
     if (screen !== "directory" || !user) return;
@@ -182,11 +197,24 @@ export default function StandaloneAuthShell() {
     setScreen("login"); setMessage("Sesi berakhir. Silakan masuk kembali.");
   }
 
+  const extraScreens = phase2Screens(caps);
+  const navigation = user && <StandaloneNavigation user={user} current={screen} onNavigate={setScreen} extra={extraScreens} />;
+  if (user && caps && extraScreens.some(([item]) => item === screen)) {
+    // Migrated V17.37 modules keep their own styling, outside the shell form styles.
+    return <div className="standalone-legacy-shell">
+      <header className="standalone-auth standalone-legacy-header">
+        <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
+        {navigation}
+        <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
+      </header>
+      <div className="standalone-legacy-module"><Phase2Workspace screen={screen as Phase2Screen} caps={caps} /></div>
+    </div>;
+  }
+
   return <main className="standalone-auth">
     <section className={`standalone-auth-card ${screen === "landing" ? "profile" : ["directory","attendance","leave","requests"].includes(screen) ? "directory" : ""}`}>
       <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
-      {["landing","directory","attendance","leave","requests"].includes(screen) && user &&
-        <StandaloneNavigation user={user} current={screen as "landing"|"directory"|"attendance"|"leave"|"requests"} onNavigate={setScreen} />}
+      {phase1Screens.includes(screen) && navigation}
       {screen === "loading" && <p>Memulihkan sesi…</p>}
       {screen === "login" && <>
         <h1>Masuk</h1>

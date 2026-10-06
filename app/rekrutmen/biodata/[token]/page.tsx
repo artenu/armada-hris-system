@@ -1,6 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
-import CandidateSelfFillForm from "../../../CandidateSelfFillForm";
+import LegacyCandidateSelfFillForm from "../../../CandidateSelfFillForm";
+import StandaloneCandidateSelfFillForm from "../../../recruitment/CandidateSelfFillForm";
+
+const CandidateSelfFillForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ? StandaloneCandidateSelfFillForm : LegacyCandidateSelfFillForm;
 
 // Rute Next.js (dipakai saat dev/`vinext start`) untuk tautan isi biodata
 // mandiri kandidat. Logika & tampilan sesungguhnya ada di

@@ -1,6 +1,9 @@
 "use client";
 import { useParams } from "next/navigation";
-import CandidateTestForm from "../../../CandidateTestForm";
+import LegacyCandidateTestForm from "../../../CandidateTestForm";
+import StandaloneCandidateTestForm from "../../../recruitment/CandidateTestForm";
+
+const CandidateTestForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ? StandaloneCandidateTestForm : LegacyCandidateTestForm;
 
 // Rute Next.js (dipakai saat dev/`vinext start`) untuk tautan pengerjaan
 // Modul Test online oleh kandidat. Logika & tampilan sesungguhnya ada di

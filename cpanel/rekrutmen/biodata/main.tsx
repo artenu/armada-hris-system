@@ -7,7 +7,6 @@
 // public/) untuk aturan rewrite yang mengarahkan
 // /rekrutmen/biodata/<token> ke file statis index.html di folder ini.
 import { createRoot } from "react-dom/client";
-import CandidateSelfFillForm from "../../../app/CandidateSelfFillForm";
 import "../../../app/globals.css";
 
 function tokenFromPath(): string {
@@ -19,7 +18,14 @@ function tokenFromPath(): string {
   return decodeURIComponent(last);
 }
 
+// Standalone (Node API) builds load the token-scoped form; the legacy Supabase
+// form stays only for the feature-gated legacy build.
+const form = import.meta.env?.VITE_STANDALONE_AUTH === "true"
+  ? import("../../../app/recruitment/CandidateSelfFillForm")
+  : import("../../../app/CandidateSelfFillForm");
+
 const container = document.getElementById("root");
 if (container) {
-  createRoot(container).render(<CandidateSelfFillForm token={tokenFromPath()} />);
+  void form.then(({ default: CandidateSelfFillForm }) =>
+    createRoot(container).render(<CandidateSelfFillForm token={tokenFromPath()} />));
 }
