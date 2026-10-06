@@ -145,6 +145,10 @@ export class StandaloneAuthClient {
     return this.request<AttendanceToday>("/api/me/attendance/today", {}, true);
   }
 
+  async requestOperation<T>(path: string, method: "GET" | "POST" = "GET", body?: unknown): Promise<T> {
+    return this.request<T>(path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }, true);
+  }
+
   async getAttendanceHistory(start: string, end: string): Promise<{ items: AttendanceItem[] }> {
     return this.request<{ items: AttendanceItem[] }>(`/api/me/attendance/history?${new URLSearchParams({ start, end })}`, {}, true);
   }

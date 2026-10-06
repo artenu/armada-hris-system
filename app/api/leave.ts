@@ -1,0 +1,12 @@
+import { standaloneAuthClient, type StandaloneAuthClient, type OperationRequest, type Decision } from "./client.ts";
+export type LeaveSummary = { year: number; opening: number; earned: number; carry: number; used: number; reserved: number; available: number; can_approve: boolean };
+export type LeaveRange = { start_date: string; end_date: string };
+export type LeavePreview = { calendar_days: number; chargeable_days: number; work_dates: string[]; excluded_dates: string[] };
+export type LeaveSubmission = LeaveRange & { leave_type: string; reason: string };
+export const getLeaveSummary = (year: number, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<LeaveSummary>(`/api/me/leave/summary?year=${year}`);
+export const previewLeave = (range: LeaveRange, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<LeavePreview>("/api/me/leave/preview", "POST", range);
+export const submitLeave = (body: LeaveSubmission, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation("/api/me/leave/requests", "POST", body);
+export const getLeaveRequests = (inbox = false, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<{ items: OperationRequest[] }>(inbox ? "/api/leave/requests" : "/api/me/leave/requests");
+export const leaveDetail = (id: string, inbox = false, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<{ request: OperationRequest }>(`${inbox ? "/api" : "/api/me"}/leave/requests/${encodeURIComponent(id)}`);
+export const cancelLeave = (id: string, reason: string, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation(`/api/me/leave/requests/${encodeURIComponent(id)}/cancel`, "POST", { reason });
+export const decideLeave = (id: string, action: "approve" | "reject", body: Decision, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation(`/api/leave/requests/${encodeURIComponent(id)}/${action}`, "POST", body);

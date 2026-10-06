@@ -5,11 +5,14 @@ import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthC
 import { addressSummary, profileFacts } from "./profileFacts";
 import { StandaloneProfileView } from "./StandaloneProfileView";
 import { StandaloneEmployeeDirectory, type DirectoryReferences } from "./StandaloneEmployeeDirectory";
-import { StandaloneNavigation } from "./StandaloneNavigation";
+import { StandaloneNavigation, canViewDirectory } from "./StandaloneNavigation";
+import { AttendanceWorkflow } from "../attendance/AttendanceWorkflow";
+import { LeaveWorkflow } from "../leave/LeaveWorkflow";
+import { RequestWorkflow } from "../requests/RequestWorkflow";
 import { StandaloneAttendance } from "./StandaloneAttendance";
 import "./standalone-auth.css";
 
-type Screen = "loading" | "login" | "landing" | "directory" | "attendance" | "password" | "mfa" | "invited";
+type Screen = "loading" | "login" | "landing" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited";
 
 const referenceKinds: ReferenceKind[] = ["companies", "departments", "divisions", "positions", "work-locations", "employment-types"];
 const emptyReferences = (): DirectoryReferences => ({ companies: [], departments: [], divisions: [],
@@ -173,11 +176,17 @@ export default function StandaloneAuthShell() {
     } finally { setBusy(false); }
   }
 
+  function handleOperationAuthError(error: AuthApiError) {
+    if (error.code === "PASSWORD_CHANGE_REQUIRED") { setScreen("password"); return; }
+    standaloneAuthClient.clearAccessToken(); setUser(null); setProfile(null); setDirectoryData(null);
+    setScreen("login"); setMessage("Sesi berakhir. Silakan masuk kembali.");
+  }
+
   return <main className="standalone-auth">
-    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : screen === "directory" || screen === "attendance" ? "directory" : ""}`}>
+    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : ["directory","attendance","leave","requests"].includes(screen) ? "directory" : ""}`}>
       <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
-      {(screen === "landing" || screen === "directory" || screen === "attendance") && user &&
-        <StandaloneNavigation user={user} current={screen} onNavigate={setScreen} />}
+      {["landing","directory","attendance","leave","requests"].includes(screen) && user &&
+        <StandaloneNavigation user={user} current={screen as "landing"|"directory"|"attendance"|"leave"|"requests"} onNavigate={setScreen} />}
       {screen === "loading" && <p>Memulihkan sesi…</p>}
       {screen === "login" && <>
         <h1>Masuk</h1>
@@ -210,12 +219,17 @@ export default function StandaloneAuthShell() {
         <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
       </>}
       {screen === "attendance" && user && <>
-        <StandaloneAttendance onAuthError={(error) => {
-          if (error.code === "PASSWORD_CHANGE_REQUIRED") { setScreen("password"); return; }
-          standaloneAuthClient.clearAccessToken(); setUser(null); setProfile(null); setDirectoryData(null);
-          setScreen("login"); setMessage("Sesi berakhir. Silakan masuk kembali.");
-        }} />
+        <StandaloneAttendance onAuthError={handleOperationAuthError} />
+        <AttendanceWorkflow reviewer={canViewDirectory(user)} onAuthError={handleOperationAuthError} />
         <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
+      </>}
+      {screen === "leave" && user && <>
+        <LeaveWorkflow onAuthError={handleOperationAuthError} />
+        <button className="secondary" onClick={() => void logout()}>Keluar</button>
+      </>}
+      {screen === "requests" && user && <>
+        <RequestWorkflow reviewer={canViewDirectory(user)} onAuthError={handleOperationAuthError} />
+        <button className="secondary" onClick={() => void logout()}>Keluar</button>
       </>}
       {screen === "password" && <>
         <h1>Ganti kata sandi wajib</h1>

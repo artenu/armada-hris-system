@@ -1,0 +1,11 @@
+import { standaloneAuthClient, type StandaloneAuthClient, type OperationRequest, type Decision } from "./client.ts";
+export type AttendanceSchedule = { date: string; timezone: string;
+ schedule: null | { shift_name: string | null; start_time: string | null; end_time: string | null; is_off: boolean; schedule_source: string };
+ calendar: null | { name: string; weekdays: number[] }; periods: Array<{ id: string; code: string; start_date: string; end_date: string; status: string }>;
+ operational_days: Array<{ date: string; day_type: string; notes: string | null }> };
+export type Correction = { date: string; first_in: string | null; last_out: string | null; status: string; reason: string };
+export const getSchedule = (date: string, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<AttendanceSchedule>(`/api/me/attendance/schedule?${new URLSearchParams({ date })}`);
+export const getCorrections = (inbox = false, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<{ items: OperationRequest[] }>(inbox ? "/api/attendance/corrections" : "/api/me/attendance/corrections");
+export const submitCorrection = (body: Correction, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation("/api/me/attendance/corrections", "POST", body);
+export const correctionDetail = (id: string, inbox = false, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation<{ request: OperationRequest }>(`${inbox ? "/api" : "/api/me"}/attendance/corrections/${encodeURIComponent(id)}`);
+export const decideCorrection = (id: string, action: "approve" | "reject", body: Decision, client: StandaloneAuthClient = standaloneAuthClient) => client.requestOperation(`/api/attendance/corrections/${encodeURIComponent(id)}/${action}`, "POST", body);
