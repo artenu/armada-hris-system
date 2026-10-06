@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser } from "./apiClient";
+import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile } from "./apiClient";
+import { addressSummary, profileFacts } from "./profileFacts";
+import { StandaloneProfileView } from "./StandaloneProfileView";
 import "./standalone-auth.css";
 
 type Screen = "loading" | "login" | "landing" | "password" | "mfa" | "invited";
@@ -27,6 +29,9 @@ function errorMessage(error: unknown): string {
 export default function StandaloneAuthShell() {
   const [screen, setScreen] = useState<Screen>("loading");
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [profile, setProfile] = useState<StandaloneProfile | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileError, setProfileError] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -40,10 +45,30 @@ export default function StandaloneAuthShell() {
         if (!mounted) return;
         setUser(profile);
         setScreen(profile.must_change_password ? "password" : "landing");
+        if (!profile.must_change_password) void loadProfile();
       })
       .catch(() => { if (mounted) setScreen("login"); });
     return () => { mounted = false; };
   }, []);
+
+  async function loadProfile() {
+    setProfileLoading(true); setProfileError("");
+    try {
+      setProfile(await standaloneAuthClient.getProfile());
+    } catch (error) {
+      if (error instanceof AuthApiError && error.code === "PASSWORD_CHANGE_REQUIRED") {
+        setScreen("password");
+        return;
+      }
+      if (error instanceof AuthApiError && error.status === 401) {
+        standaloneAuthClient.clearAccessToken();
+        setUser(null); setProfile(null); setScreen("login");
+        setMessage("Sesi berakhir. Silakan masuk kembali.");
+      } else {
+        setProfileError(errorMessage(error));
+      }
+    } finally { setProfileLoading(false); }
+  }
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage("");
@@ -53,6 +78,7 @@ export default function StandaloneAuthShell() {
       setUser(profile);
       setPassword("");
       setScreen(profile.must_change_password ? "password" : "landing");
+      if (!profile.must_change_password) void loadProfile();
     } catch (error) {
       standaloneAuthClient.clearAccessToken();
       const blocked = errorScreen(error);
@@ -65,7 +91,8 @@ export default function StandaloneAuthShell() {
     setBusy(true);
     try { await standaloneAuthClient.logout(); }
     catch { /* Local session still ends when the server is unavailable. */ }
-    setUser(null); setPassword(""); setConfirmation(""); setMessage("");
+    setUser(null); setProfile(null); setProfileError("");
+    setPassword(""); setConfirmation(""); setMessage("");
     setScreen("login"); setBusy(false);
   }
 
@@ -89,7 +116,7 @@ export default function StandaloneAuthShell() {
   }
 
   return <main className="standalone-auth">
-    <section className="standalone-auth-card">
+    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : ""}`}>
       <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
       {screen === "loading" && <p>Memulihkan sesi…</p>}
       {screen === "login" && <>
@@ -101,10 +128,18 @@ export default function StandaloneAuthShell() {
         </form>
       </>}
       {screen === "landing" && user && <>
-        <h1>Selamat datang, {user.full_name}</h1>
-        <dl><dt>Email</dt><dd>{user.email}</dd><dt>Status</dt><dd>{user.status}</dd>
-          {user.employee_id && <><dt>ID karyawan</dt><dd>{user.employee_id}</dd></>}
-          <dt>Peran</dt><dd>{user.roles.map((role) => role.role).join(", ") || "—"}</dd></dl>
+        <h1>Profil Saya</h1>
+        {profileLoading && <p>Memuat profil…</p>}
+        {profileError && <div role="alert"><p>{profileError}</p><button className="secondary" onClick={() => void loadProfile()}>Coba lagi</button></div>}
+        {profile && <StandaloneProfileView
+          linked={Boolean(profile.employee)}
+          facts={profileFacts(profile)}
+          addresses={profile.addresses.map((address) => ({
+            label: address.address_type === "ktp" ? "KTP" : "Domisili",
+            summary: addressSummary(address),
+          }))}
+          account={profile.account}
+        />}
         <button disabled={busy} onClick={() => void logout()}>Keluar</button>
       </>}
       {screen === "password" && <>

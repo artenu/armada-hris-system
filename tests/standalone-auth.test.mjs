@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../app/auth/apiClient.ts';
+import { profileFacts, addressSummary } from '../app/auth/profileFacts.ts';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { StandaloneProfileView } from '../app/auth/StandaloneProfileView.ts';
 
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
@@ -159,4 +164,71 @@ test('default browser fetch retains its required global receiver', async () => {
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+const employeeProfile = { account: { user_id: profile.id, email: profile.email,
+  status: 'active', roles: profile.roles }, employee: {
+  employee_id: 'employee-id', employee_no: 'EMP-1', full_name: 'Test User',
+  company: 'Company', department: 'Department', division: 'Division',
+  position: 'Position', work_location: 'Office', work_email: 'work@example.test',
+  phone: null, employment_status: 'active',
+}, addresses: [{ address_type: 'domicile', street_address: 'Main Street',
+  village: null, district: null, city: 'City', province: 'Province', postal_code: null }] };
+
+test('loads the ESS profile from the Node API after authentication', async () => {
+  const { client, calls } = mockedClient({
+    '/api/auth/login': { body: { access_token: 'access-1', user: profile } },
+    '/api/auth/me': { body: { user: profile } },
+    '/api/me/profile': { body: employeeProfile },
+  });
+  await client.login('username', 'dummy');
+  await client.getMe();
+  assert.deepEqual(await client.getProfile(), employeeProfile);
+  assert.deepEqual(calls.map(({ path }) => path),
+    ['/api/auth/login', '/api/auth/me', '/api/me/profile']);
+  assert.equal(calls[2].init.headers.get('Authorization'), 'Bearer access-1');
+  const source = readFileSync(new URL('../app/auth/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /supabase/i);
+});
+
+test('profile facts render core fields and tolerate missing optional values', () => {
+  const facts = profileFacts(employeeProfile);
+  assert.ok(facts.some(({ label, value }) => label === 'Jabatan' && value === 'Position'));
+  assert.ok(facts.some(({ label, value }) => label === 'Telepon' && value === 'Belum tersedia'));
+  assert.equal(addressSummary(employeeProfile.addresses[0]), 'Main Street, City, Province');
+  assert.equal(addressSummary({ address_type: 'ktp' }), 'Belum tersedia');
+  assert.ok(profileFacts({ ...employeeProfile, employee: null })
+    .every(({ value }) => value === 'Belum tersedia'));
+  const html = renderToStaticMarkup(createElement(StandaloneProfileView, {
+    linked: true, facts, account: employeeProfile.account,
+    addresses: [{ label: 'Domisili', summary: addressSummary(employeeProfile.addresses[0]) }],
+  }));
+  assert.match(html, /Jabatan/);
+  assert.match(html, /Position/);
+  assert.match(html, /Belum tersedia/);
+  assert.match(html, /Main Street, City, Province/);
+  assert.doesNotMatch(html, /bank_account|salary|npwp/i);
+  const unlinked = renderToStaticMarkup(createElement(StandaloneProfileView, {
+    linked: false, facts: [], addresses: [], account: employeeProfile.account,
+  }));
+  assert.match(unlinked, /belum terhubung/);
+});
+
+test('profile 401 refreshes and retries once, then logout still clears the session', async () => {
+  let profileCalls = 0;
+  const { client, calls } = mockedClient({
+    '/api/auth/login': { body: { access_token: 'expired', user: profile } },
+    '/api/auth/refresh': { body: { access_token: 'fresh' } },
+    '/api/me/profile': () => ++profileCalls === 1
+      ? { status: 401, body: { error: 'UNAUTHORIZED' } }
+      : { body: employeeProfile },
+    '/api/auth/logout': { status: 204 },
+  });
+  await client.login('username', 'dummy');
+  assert.deepEqual(await client.getProfile(), employeeProfile);
+  assert.equal(calls.filter(({ path }) => path === '/api/auth/refresh').length, 1);
+  assert.equal(calls.at(-1).init.headers.get('Authorization'), 'Bearer fresh');
+  await client.logout();
+  assert.equal(client.hasAccessToken, false);
+  assert.equal(calls.at(-1).path, '/api/auth/logout');
 });

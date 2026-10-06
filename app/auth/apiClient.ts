@@ -4,6 +4,21 @@ export type AuthUser = {
   employee_id: string | null; must_change_password: boolean;
   mfa_required: boolean; roles: AuthRole[];
 };
+export type StandaloneProfile = {
+  account: { user_id: string; email: string; status: string; roles: AuthRole[] };
+  employee: null | {
+    employee_id: string; employee_no: string | null; full_name: string | null;
+    company: string | null; department: string | null; division: string | null;
+    position: string | null; work_location: string | null;
+    work_email: string | null; phone: string | null;
+    employment_status: string | null;
+  };
+  addresses: Array<{
+    address_type: string; street_address: string | null;
+    village: string | null; district: string | null; city: string | null;
+    province: string | null; postal_code: string | null;
+  }>;
+};
 
 export class AuthApiError extends Error {
   readonly code: string;
@@ -96,6 +111,10 @@ export class StandaloneAuthClient {
   async getMe(): Promise<AuthUser> {
     const result = await this.request<{ user: AuthUser }>("/api/auth/me", {}, true);
     return result.user;
+  }
+
+  async getProfile(): Promise<StandaloneProfile> {
+    return this.request<StandaloneProfile>("/api/me/profile", {}, true);
   }
 
   async restore(): Promise<AuthUser> {
