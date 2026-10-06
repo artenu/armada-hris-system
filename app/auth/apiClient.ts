@@ -36,6 +36,13 @@ export type DirectoryEmployee = {
 export type DirectoryPage = { items: DirectoryEmployee[]; total: number; page: number; page_size: number };
 export type ReferenceKind = "companies" | "departments" | "divisions" | "positions" | "work-locations" | "employment-types";
 export type ReferenceOption = { id: string; name: string; company_id?: string; department_id?: string; division_id?: string };
+export type AttendanceToday = { date: string; timezone: string; first_in: string | null;
+  last_out: string | null; status: string | null; shift_name: string | null };
+export type AttendanceItem = { attendance_date: string; first_in: string | null; last_out: string | null;
+  status: string; shift_name: string | null; work_location: string | null;
+  late_minutes: number; early_leave_minutes: number; worked_minutes: number;
+  calculation_note: string | null; is_corrected: boolean };
+export type AttendanceLocation = { latitude: number; longitude: number; accuracy_m: number; device_class: "desktop" | "mobile" };
 
 export class AuthApiError extends Error {
   readonly code: string;
@@ -132,6 +139,20 @@ export class StandaloneAuthClient {
 
   async getProfile(): Promise<StandaloneProfile> {
     return this.request<StandaloneProfile>("/api/me/profile", {}, true);
+  }
+
+  async getAttendanceToday(): Promise<AttendanceToday> {
+    return this.request<AttendanceToday>("/api/me/attendance/today", {}, true);
+  }
+
+  async getAttendanceHistory(start: string, end: string): Promise<{ items: AttendanceItem[] }> {
+    return this.request<{ items: AttendanceItem[] }>(`/api/me/attendance/history?${new URLSearchParams({ start, end })}`, {}, true);
+  }
+
+  async punchAttendance(action: "check-in" | "check-out", location: AttendanceLocation): Promise<{ saved: boolean; time: string }> {
+    return this.request<{ saved: boolean; time: string }>(`/api/me/attendance/${action}`, {
+      method: "POST", body: JSON.stringify(location),
+    }, true);
   }
 
   async getDirectory(query: DirectoryQuery): Promise<DirectoryPage> {

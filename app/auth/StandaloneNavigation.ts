@@ -7,12 +7,14 @@ export function canViewDirectory(user: AuthUser | null): boolean {
 }
 
 export function StandaloneNavigation({ user, current, onNavigate }: {
-  user: AuthUser; current: "landing" | "directory";
-  onNavigate: (screen: "landing" | "directory") => void;
+  user: AuthUser; current: "landing" | "directory" | "attendance";
+  onNavigate: (screen: "landing" | "directory" | "attendance") => void;
 }) {
   return h("nav", { className: "standalone-auth-nav", "aria-label": "Navigasi utama" },
     h("button", { className: current === "landing" ? "selected" : "secondary",
       onClick: () => onNavigate("landing") }, "Profil Saya"),
     canViewDirectory(user) && h("button", { className: current === "directory" ? "selected" : "secondary",
-      onClick: () => onNavigate("directory") }, "Karyawan"));
+      onClick: () => onNavigate("directory") }, "Karyawan"),
+    h("button", { className: current === "attendance" ? "selected" : "secondary",
+      onClick: () => onNavigate("attendance") }, "Kehadiran"));
 }

@@ -8,10 +8,73 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { StandaloneProfileView } from '../app/auth/StandaloneProfileView.ts';
 import { StandaloneEmployeeDirectory } from '../app/auth/StandaloneEmployeeDirectory.ts';
 import { StandaloneNavigation, canViewDirectory } from '../app/auth/StandaloneNavigation.ts';
+import { AttendanceView, StandaloneAttendance, loadAttendance, attendanceLocation, attendanceMessage } from '../app/auth/StandaloneAttendance.ts';
 
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
   mfa_required: false, roles: [{ role: 'employee' }] };
+
+test('attendance loads today and own month history through Node only', async () => {
+  const today = { date: '2026-10-06', timezone: 'Asia/Jakarta', first_in: null, last_out: null, status: null, shift_name: null };
+  const { client, calls } = mockedClient({
+    '/api/me/attendance/today': { body: today }, '/api/me/attendance/history': { body: { items: [] } },
+  });
+  assert.deepEqual(await loadAttendance(client), { today, items: [], start: '2026-10-01', end: '2026-10-06' });
+  assert.deepEqual(calls.map(call => call.path), ['/api/me/attendance/today', '/api/me/attendance/history']);
+  assert.match(calls[1].url, /start=2026-10-01&end=2026-10-06/);
+  const view = renderToStaticMarkup(createElement(StandaloneAttendance, { onAuthError() {} }));
+  assert.match(view, /Kehadiran Hari Ini/); assert.match(view, /Memuat kehadiran/);
+});
+
+test('attendance today/history/error render and action callbacks retain valid button states', () => {
+  const props = { today: { date: '2026-10-06', timezone: 'Asia/Jakarta', first_in: '2026-10-06T01:00:00Z', last_out: null, status: 'present', shift_name: 'DEV Shift' },
+    items: [{ attendance_date: '2026-10-06', first_in: '2026-10-06T01:00:00Z', last_out: null, status: 'present', shift_name: 'DEV Shift' }],
+    loading: false, busy: false, error: '', start: '2026-10-01', end: '2026-10-06', onRange() {}, onReload() {}, onPunch() {} };
+  const html = renderToStaticMarkup(createElement(AttendanceView, props));
+  assert.match(html, /DEV Shift/); assert.match(html, /08[.:]00[.:]00/); assert.match(html, /Riwayat Kehadiran/);
+  assert.match(html, /disabled="">Check In/); assert.doesNotMatch(html, /disabled="">Check Out/);
+  const error = attendanceMessage(new AuthApiError('OUTSIDE_GEOFENCE', 422));
+  assert.match(renderToStaticMarkup(createElement(AttendanceView, { ...props, error })), /role="alert"/);
+  assert.match(error, /di luar radius/);
+  assert.match(renderToStaticMarkup(createElement(AttendanceView, { ...props, today: { ...props.today, last_out: '2026-10-06T02:00:00Z' } })), /disabled="">Check Out/);
+});
+
+test('check-in/out send geolocation only and use protected Node requests', async () => {
+  const { client, calls } = mockedClient({ '/api/auth/login': { body: { access_token: 'attendance-access', user: profile } },
+    '/api/me/attendance/check-in': { body: { saved: true } }, '/api/me/attendance/check-out': { body: { saved: true } } });
+  await client.login('dev.employee', 'test-only');
+  let options;
+  const location = await attendanceLocation({ getCurrentPosition(success, _failure, opts) { options = opts;
+    success({ coords: { latitude: 0, longitude: 0, accuracy: 10 } }); } }, 'desktop');
+  assert.deepEqual(options, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  await client.punchAttendance('check-in', location); await client.punchAttendance('check-out', location);
+  for (const call of calls.slice(1)) {
+    assert.equal(call.init.method, 'POST'); assert.equal(call.init.headers.get('Authorization'), 'Bearer attendance-access');
+    assert.deepEqual(JSON.parse(call.init.body), { latitude: 0, longitude: 0, accuracy_m: 10, device_class: 'desktop' });
+  }
+  await assert.rejects(attendanceLocation(undefined, 'desktop'), /LOCATION_UNAVAILABLE/);
+  await assert.rejects(attendanceLocation({ getCurrentPosition(_success, failure) { failure(); } }, 'mobile'), /LOCATION_DENIED/);
+});
+
+test('attendance 401 refreshes once and retries without losing the punch payload', async () => {
+  let count = 0;
+  const { client, calls } = mockedClient({ '/api/auth/refresh': { body: { access_token: 'fresh-attendance' } },
+    '/api/me/attendance/check-in': () => ++count === 1 ? { status: 401, body: { error: 'UNAUTHORIZED' } } : { body: { saved: true } } });
+  const location = { latitude: 0, longitude: 0, accuracy_m: 10, device_class: 'desktop' };
+  assert.deepEqual(await client.punchAttendance('check-in', location), { saved: true });
+  assert.deepEqual(calls.map(call => call.path), ['/api/me/attendance/check-in', '/api/auth/refresh', '/api/me/attendance/check-in']);
+  assert.equal(calls[0].init.body, calls[2].init.body);
+  assert.equal(calls[2].init.headers.get('Authorization'), 'Bearer fresh-attendance');
+});
+
+test('standalone attendance contains no Supabase calls and keeps the legacy feature flag', () => {
+  const view = readFileSync(new URL('../app/auth/StandaloneAttendance.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(view, /supabase|\.rpc\(|\.from\(/i);
+  const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  assert.match(page, /VITE_STANDALONE_AUTH/);
+  const nav = renderToStaticMarkup(createElement(StandaloneNavigation, { user: profile, current: 'attendance', onNavigate() {} }));
+  assert.match(nav, /Profil Saya/); assert.match(nav, /Kehadiran/); assert.doesNotMatch(nav, /Karyawan/);
+});
 
 function mockedClient(handlers) {
   const calls = [];

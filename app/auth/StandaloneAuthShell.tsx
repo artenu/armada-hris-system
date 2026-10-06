@@ -6,9 +6,10 @@ import { addressSummary, profileFacts } from "./profileFacts";
 import { StandaloneProfileView } from "./StandaloneProfileView";
 import { StandaloneEmployeeDirectory, type DirectoryReferences } from "./StandaloneEmployeeDirectory";
 import { StandaloneNavigation } from "./StandaloneNavigation";
+import { StandaloneAttendance } from "./StandaloneAttendance";
 import "./standalone-auth.css";
 
-type Screen = "loading" | "login" | "landing" | "directory" | "password" | "mfa" | "invited";
+type Screen = "loading" | "login" | "landing" | "directory" | "attendance" | "password" | "mfa" | "invited";
 
 const referenceKinds: ReferenceKind[] = ["companies", "departments", "divisions", "positions", "work-locations", "employment-types"];
 const emptyReferences = (): DirectoryReferences => ({ companies: [], departments: [], divisions: [],
@@ -173,9 +174,9 @@ export default function StandaloneAuthShell() {
   }
 
   return <main className="standalone-auth">
-    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : screen === "directory" ? "directory" : ""}`}>
+    <section className={`standalone-auth-card ${screen === "landing" ? "profile" : screen === "directory" || screen === "attendance" ? "directory" : ""}`}>
       <p className="standalone-auth-eyebrow">ARMADA SINGLE SYSTEM</p>
-      {(screen === "landing" || screen === "directory") && user &&
+      {(screen === "landing" || screen === "directory" || screen === "attendance") && user &&
         <StandaloneNavigation user={user} current={screen} onNavigate={setScreen} />}
       {screen === "loading" && <p>Memulihkan sesi…</p>}
       {screen === "login" && <>
@@ -206,6 +207,14 @@ export default function StandaloneAuthShell() {
           loading={directoryLoading} error={directoryError || referenceError} denied={directoryDenied}
           onChange={changeDirectoryQuery} onPage={(page) => setDirectoryQuery((current) => ({ ...current, page }))}
           onRetry={() => setDirectoryReload((value) => value + 1)} />
+        <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
+      </>}
+      {screen === "attendance" && user && <>
+        <StandaloneAttendance onAuthError={(error) => {
+          if (error.code === "PASSWORD_CHANGE_REQUIRED") { setScreen("password"); return; }
+          standaloneAuthClient.clearAccessToken(); setUser(null); setProfile(null); setDirectoryData(null);
+          setScreen("login"); setMessage("Sesi berakhir. Silakan masuk kembali.");
+        }} />
         <button className="secondary" disabled={busy} onClick={() => void logout()}>Keluar</button>
       </>}
       {screen === "password" && <>
