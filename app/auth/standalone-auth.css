@@ -10,3 +10,52 @@
 .standalone-v17-app .standalone-status-value{font-size:17px;line-height:1.3}.standalone-v17-app .stats{margin-top:18px}.standalone-v17-app .standalone-admin-home .exec-hero{min-height:82px}
 .standalone-v17-login .standalone-activation-note{text-align:center;margin:9px 0 0;color:#57677b;font-size:10px;font-weight:700}.standalone-v17-login .login-version{margin-bottom:18px}
 @media(max-width:600px){.standalone-v17-app .stats{grid-template-columns:1fr}.standalone-v17-app .standalone-admin-home .exec-hero{flex-wrap:wrap}.standalone-v17-app .standalone-admin-home .exec-hero-actions{width:100%}}
+
+/* Standalone module content follows the original V17.37 cards and density. */
+.standalone-v17-app .standalone-leave,.standalone-v17-app .standalone-attendance,.standalone-v17-app .standalone-services{display:grid;gap:15px}
+.standalone-v17-app .standalone-attendance input,.standalone-v17-app .standalone-attendance-workflow input,.standalone-v17-app .standalone-attendance-workflow select,.standalone-v17-app .standalone-attendance-workflow textarea,.standalone-v17-app .standalone-leave input,.standalone-v17-app .standalone-leave select,.standalone-v17-app .standalone-leave textarea,.standalone-v17-app .standalone-services input,.standalone-v17-app .standalone-services select,.standalone-v17-app .standalone-services textarea{max-width:100%;font:inherit}
+.standalone-v17-app .standalone-attendance-range label,.standalone-v17-app .standalone-schedule-picker label{display:grid;gap:7px;font-size:11px;font-weight:700}
+.standalone-v17-app .standalone-attendance-range input,.standalone-v17-app .standalone-schedule-picker input{min-height:40px;padding:9px 11px;border:1px solid #d8e0e9;border-radius:9px;background:#fff}
+.standalone-v17-app .standalone-leave .standalone-operation-form,.standalone-v17-app .standalone-services .standalone-operation-form{display:block;margin:0;padding:17px;background:#fff;border-radius:12px}
+.standalone-v17-app .standalone-leave .leave-form-grid{margin-top:10px}
+.standalone-v17-app .standalone-leave .standalone-operation-form .outline-action,.standalone-v17-app .standalone-services .standalone-operation-form .outline-action{width:max-content;min-height:39px;padding:9px 14px;border:1px solid #d8e0e9;background:#fff;color:#17263b}
+.standalone-v17-app .standalone-attendance-actions{flex-wrap:wrap;align-items:center;gap:10px}
+.standalone-v17-app .standalone-attendance-note{margin:0;color:#66758a;font-size:11px}
+.standalone-v17-app .standalone-today-title{margin:0;font-size:15px}
+.standalone-v17-app .standalone-attendance-range{max-width:640px;align-items:end;margin:0}
+.standalone-v17-app .standalone-attendance-range button,.standalone-v17-app .standalone-operation-form button.outline-action{background:#fff;color:#17263b;border:1px solid #d8e0e9}
+.standalone-v17-app .standalone-request-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.standalone-v17-app .standalone-request-heading h2{margin:0;font-size:17px}
+.standalone-v17-app .standalone-request{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;margin:9px 0;padding:14px;border:1px solid #e0e6ef;border-radius:12px;background:#fff}
+.standalone-v17-app .standalone-request>div:nth-child(2){display:grid;gap:5px;min-width:0}
+.standalone-v17-app .standalone-request p{margin:2px 0;color:#596a80;line-height:1.5;overflow-wrap:anywhere}
+.standalone-v17-app .standalone-request form,.standalone-v17-app .standalone-request details{grid-column:2/-1}
+.standalone-v17-app .standalone-request form{display:grid;gap:8px;margin-top:8px}
+.standalone-v17-app .standalone-request form label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.standalone-v17-app .standalone-request form input,.standalone-v17-app .standalone-request form textarea{width:100%;padding:10px;border:1px solid #d8e0e9;border-radius:9px;font:inherit}
+.standalone-v17-app .standalone-request-status{min-width:62px}
+.standalone-v17-app .standalone-request-modal{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border-radius:18px;background:#fff;box-shadow:0 20px 60px #17263b35}
+.standalone-v17-app .standalone-request-modal .standalone-request{grid-template-columns:auto minmax(0,1fr)}
+.standalone-v17-app .standalone-request-modal .service-history{height:auto;max-height:none;overflow:visible}
+.standalone-v17-app .standalone-review-modal{display:grid;gap:12px;max-width:480px}
+.standalone-v17-app .standalone-review-modal h2,.standalone-v17-app .standalone-review-modal p{margin:0}
+.standalone-v17-app .standalone-review-modal label{display:grid;gap:7px;font-size:11px;font-weight:800}
+.standalone-v17-app .standalone-review-modal textarea{width:100%;min-height:90px;padding:11px;border:1px solid #d8e0e9;border-radius:10px;font:inherit}
+.standalone-v17-app .standalone-employee-detail{width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+.standalone-v17-app .standalone-directory .employee-table-wrap{overflow-x:auto}
+.standalone-v17-app .standalone-attendance-workflow{display:grid;gap:14px;margin-top:25px}
+.standalone-v17-app .standalone-schedule-picker{grid-template-columns:minmax(170px,240px) auto;align-items:end;max-width:480px;margin:0}
+.standalone-v17-app .standalone-schedule-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.standalone-v17-app .standalone-schedule-overview article{display:grid;gap:6px;padding:17px;border:1px solid #e0e6ef;border-radius:15px;background:#fff}
+.standalone-v17-app .standalone-schedule-overview small{color:#6a788d;font-size:10px;font-weight:800;letter-spacing:.08em}
+.standalone-v17-app .standalone-schedule-overview strong{color:#172b47;font-size:17px}
+.standalone-v17-app .standalone-schedule-overview span{color:#6a788d;font-size:11px}
+.standalone-v17-app .standalone-correction-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.standalone-v17-app .standalone-correction-form{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.standalone-v17-app .standalone-correction-form .primary-action{align-self:flex-start}
+.standalone-v17-app .standalone-leave>.outline-action,.standalone-v17-app .standalone-services>.outline-action,.standalone-v17-app .standalone-attendance-range .outline-action,.standalone-v17-app .standalone-schedule-picker .outline-action{width:max-content;min-height:39px;padding:9px 14px}
+.standalone-v17-app .standalone-correction-form label{margin-top:0}
+@media(max-width:760px){.standalone-v17-app .standalone-correction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.standalone-v17-app .standalone-schedule-picker{grid-template-columns:1fr}}
+@media(max-width:500px){.standalone-v17-app .standalone-correction-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.standalone-v17-app .standalone-attendance .primary-action,.standalone-v17-app .standalone-attendance-workflow .primary-action,.standalone-v17-app .standalone-leave .primary-action,.standalone-v17-app .standalone-services .primary-action{width:auto;height:auto;min-height:40px;overflow:visible;padding:10px 14px;font-size:12px}.standalone-v17-app .standalone-attendance .primary-action:first-letter,.standalone-v17-app .standalone-attendance-workflow .primary-action:first-letter,.standalone-v17-app .standalone-leave .primary-action:first-letter,.standalone-v17-app .standalone-services .primary-action:first-letter{font-size:inherit}}
+@media(max-width:760px){.standalone-v17-app .standalone-services .ess-layout{display:grid;grid-template-columns:1fr}.standalone-v17-app .standalone-services .ess-layout>*{height:auto;max-height:none}.standalone-v17-app .standalone-request{grid-template-columns:1fr}.standalone-v17-app .standalone-request form,.standalone-v17-app .standalone-request details{grid-column:1}.standalone-v17-app .standalone-attendance-range{grid-template-columns:1fr 1fr}.standalone-v17-app .standalone-attendance-range button{grid-column:1/-1}}

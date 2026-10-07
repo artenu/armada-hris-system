@@ -67,7 +67,8 @@ test('request details render pending/approved status, original attendance and au
  const request={id,request_no:'DEV-REQUEST',title:'DEV correction',requester_name:'DEV Employee',details:'DEV reason',status:'submitted',current_approver:'DEV HCGA',payload:{attendance_date:'2026-10-06',requested_status:'present'},
   attendance:{date:'2026-10-06',first_in:'2026-10-06T01:00:00Z',last_out:null,status:'late'},can_decide:true,can_cancel:true,takeover_required:true,timeline:[{event:'submitted',note:'DEV audit',at:'2026-10-06'}]};
  const html=renderToStaticMarkup(createElement(RequestList,{title:'DEV inbox',items:[request],busy:false,onDetail(){},onDecide(){},onCancel(){}}));
- for(const value of ['submitted','Tercatat','DEV audit','Setujui','Tolak','Alasan ambil alih HCGA','Batalkan'])assert.ok(html.includes(value));
+ for(const value of ['submitted','Tercatat','DEV audit','Setujui','Tolak','Batalkan'])assert.ok(html.includes(value));
+ assert.doesNotMatch(html,/Alasan ambil alih HCGA/); // The decision form opens in a dialog after the reviewer chooses an action.
  const complete=renderToStaticMarkup(createElement(RequestList,{title:'DEV history',items:[{...request,status:'approved',can_decide:false,can_cancel:false}],busy:false,onDetail(){},onDecide(){},onCancel(){}}));
  assert.match(complete,/approved/);assert.doesNotMatch(complete,/Setujui|Batalkan/);
 });

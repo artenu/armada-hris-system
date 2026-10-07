@@ -1,5 +1,7 @@
 # Audit dan pemulihan UI V17.37 pada mode standalone
 
+Pembaruan parity dan modularisasi 7 Oktober 2026: [laporan finalisasi](final-parity-2026-10-07.md).
+
 ## Sumber pembanding
 
 Sumber tampilan adalah `LegacyHome` di `app/LegacyHome.tsx`, `app/globals.css`, `app/v1466.css`, dan modul V17.37 yang sudah dipisah per domain. Referensi login diambil dari mode legacy lokal pada viewport 1365×768 dan 390×844. Semua request browser ke host selain localhost diblokir saat mengambil referensi; Supabase production tidak diakses.
