@@ -1,11 +1,15 @@
 import vinext from "vinext";
 import { defineConfig } from "vite";
-import hostingConfig from "./.openai/hosting.json";
+import { readFile } from "node:fs/promises";
 import { sites } from "./build/sites-vite-plugin";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
+// Local standalone checkouts do not have Sites hosting metadata.
+const hostingConfig: { d1?: string; r2?: string } = await readFile(new URL("./.openai/hosting.json", import.meta.url), "utf8")
+  .then((source) => JSON.parse(source))
+  .catch((error: NodeJS.ErrnoException) => { if (error.code === "ENOENT") return {}; throw error; });
 const { d1, r2 } = hostingConfig;
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
