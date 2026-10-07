@@ -2,7 +2,7 @@ import { standaloneAuthClient, type StandaloneAuthClient } from "./client.ts";
 import { toResult, enc } from "./result.ts";
 
 type Body = Record<string, unknown>;
-export type Capabilities = { hcga: boolean; director: boolean; employee_linked: boolean };
+export type Capabilities = { hcga: boolean; director: boolean; employee_linked: boolean; fleet_view?: boolean; fleet_editor?: boolean };
 
 // Work instructions (HCGA manage, director read) and handover notes (sender-owned).
 export function hcgaApi(client: StandaloneAuthClient = standaloneAuthClient) {

@@ -106,7 +106,8 @@ test('results keep the legacy {data,error} shape with business messages and code
 });
 
 test('Phase 2 menus follow server capabilities (UI convenience only)', () => {
-  const names = caps => phase2Screens(caps).map(([screen]) => screen);
+  const phase2 = ['recruitment', 'hcga', 'handover', 'inventory', 'inventoryAdmin', 'training', 'trainingSelf', 'travel'];
+  const names = caps => phase2Screens(caps).map(([screen]) => screen).filter(screen => phase2.includes(screen));
   assert.deepEqual(names(null), []);
   assert.deepEqual(names({ hcga: false, director: false, employee_linked: true }), ['handover', 'inventory', 'training', 'travel']);
   assert.deepEqual(names({ hcga: true, director: false, employee_linked: true }),
