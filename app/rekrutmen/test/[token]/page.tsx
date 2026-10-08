@@ -1,9 +1,10 @@
 "use client";
+import { lazy, Suspense } from "react";
 import { useParams } from "next/navigation";
-import LegacyCandidateTestForm from "../../../CandidateTestForm";
-import StandaloneCandidateTestForm from "../../../recruitment/CandidateTestForm";
 
-const CandidateTestForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ? StandaloneCandidateTestForm : LegacyCandidateTestForm;
+const CandidateTestForm = import.meta.env.VITE_STANDALONE_AUTH === "true"
+  ? lazy(() => import("../../../recruitment/CandidateTestForm"))
+  : lazy(() => import("../../../CandidateTestForm"));
 
 // Rute Next.js (dipakai saat dev/`vinext start`) untuk tautan pengerjaan
 // Modul Test online oleh kandidat. Logika & tampilan sesungguhnya ada di
@@ -12,5 +13,5 @@ const CandidateTestForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ? Sta
 export default function CandidateTestRoute() {
   const params = useParams<{ token: string }>();
   const token = typeof params?.token === "string" ? params.token : Array.isArray(params?.token) ? params.token[0] : "";
-  return <CandidateTestForm token={token} />;
+  return <Suspense fallback={<main className="auth-shell"><div className="auth-loading">Memuat modul tes</div></main>}><CandidateTestForm token={token} /></Suspense>;
 }

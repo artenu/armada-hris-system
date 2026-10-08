@@ -6,7 +6,12 @@
 .standalone-v17-app .payroll-period-option span{display:grid;gap:2px}
 .standalone-v17-app .payroll-period-option small{color:#64748b}
 .standalone-v17-app .payroll-actions,.standalone-v17-app .payroll-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.standalone-v17-app .payroll-tabs button.active{background:#176e4b;color:#fff}
+.standalone-v17-app .payroll-actions button,.standalone-v17-app .payroll-tabs button{min-height:38px;padding:8px 12px;border:1px solid #d8e0e9;border-radius:9px;background:#fff;color:#17263b;font-size:12px;font-weight:700;cursor:pointer}
+.standalone-v17-app .payroll-actions button:hover,.standalone-v17-app .payroll-tabs button:hover{border-color:#ed1c24;color:#c51620}
+.standalone-v17-app .payroll-actions button:disabled{opacity:.45;cursor:not-allowed}
+.standalone-v17-app .payroll-tabs button.active{border-color:#ed1c24;background:#fff3f3;color:#c51620}
+.standalone-v17-app .payroll-page .modal-actions button{min-height:39px;padding:9px 15px;border:1px solid #d8e0e9;border-radius:9px;background:#fff;color:#17263b;font-weight:700}
+.standalone-v17-app .payroll-page .modal-actions button:last-child{border-color:#ed1c24;background:#ed1c24;color:#fff}
 .standalone-v17-app .payroll-table-scroll{overflow:auto;max-width:100%}
 .standalone-v17-app .payroll-table-scroll table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
 .standalone-v17-app .payroll-table-scroll th,.standalone-v17-app .payroll-table-scroll td{padding:10px 12px;text-align:left;border-bottom:1px solid #e8edf2}

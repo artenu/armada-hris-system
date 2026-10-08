@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { depositsApi, type FinancialLedgers } from "../api/deposits.ts";
 import { hcga } from "../../../api/hcga.ts";
+import { useFocusPolling } from "../../../shared/useFocusPolling.ts";
 
 const money = (value: unknown) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
 export function DepositsWorkspace() {
@@ -20,6 +21,7 @@ export function DepositsWorkspace() {
     setEmployees((d.data?.items || []) as typeof employees);
   }
   useEffect(() => { void reload(); }, []);
+  useFocusPolling(async () => { if (!busy) await reload(); });
   async function perform(action: () => Promise<{ error: { message: string } | null }>, success: string) {
     setBusy(true); setMessage(""); try { const result = await action(); if (result.error) setMessage(result.error.message); else { setMessage(success); await reload(); } } finally { setBusy(false); }
   }
