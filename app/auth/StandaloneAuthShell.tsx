@@ -15,10 +15,17 @@ import { StandaloneAttendance } from "./StandaloneAttendance";
 import { Phase2Workspace, phase2Screens, type Phase2Screen } from "../shared/Phase2Workspace";
 import { hcga, type Capabilities } from "../api/hcga.ts";
 import { getRequests } from "../api/requests.ts";
+import { payrollApi } from "../modules/payroll/api/payroll.ts";
+import { PayrollWorkspace } from "../modules/payroll/components/PayrollWorkspace.tsx";
+import { PayslipWorkspace } from "../modules/payroll/components/PayslipWorkspace.tsx";
+import { PayrollReportWorkspace } from "../modules/payroll/components/PayrollReportWorkspace.tsx";
+import { DepositsWorkspace } from "../modules/deposits/components/DepositsWorkspace.tsx";
+import { phase4Screens, type Phase4Screen } from "../modules/payroll/navigation.ts";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
+import "../modules/payroll/payroll.css";
 
-type Screen = "loading" | "login" | "landing" | "profile" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase2Screen;
+type Screen = "loading" | "login" | "landing" | "profile" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
 
 function errorScreen(error: unknown): Screen | null {
@@ -52,6 +59,7 @@ export default function StandaloneAuthShell() {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [caps, setCaps] = useState<Capabilities | null>(null);
+  const [payrollReportGrants, setPayrollReportGrants] = useState<string[]>([]);
   const [dashboardSummary, setDashboardSummary] = useState<DashboardSummary>({ employees: null, pending: null, attendance: null });
 
   useEffect(() => {
@@ -74,6 +82,13 @@ export default function StandaloneAuthShell() {
     let active = true;
     hcga.capabilities().then((value) => { if (active) setCaps(value); })
       .catch(() => { if (active) setCaps(noCapabilities); });
+    return () => { active = false; };
+  }, [user?.id, user?.must_change_password]);
+
+  useEffect(() => {
+    if (!user || user.must_change_password) { setPayrollReportGrants([]); return; }
+    let active = true;
+    void payrollApi.reportAccess().then(({ data }) => { if (active) setPayrollReportGrants(data || []); });
     return () => { active = false; };
   }, [user?.id, user?.must_change_password]);
 
@@ -175,6 +190,7 @@ export default function StandaloneAuthShell() {
     ["attendance", reviewer ? "Absensi" : "Absensi Saya"],
     ["leave", "Cuti / Izin"],
     ["requests", "Layanan Saya"],
+    ...phase4Screens(caps, payrollReportGrants),
     ...extraScreens,
   ] : [];
   const navigate = (item: Screen) => setScreen(item);
@@ -218,6 +234,10 @@ export default function StandaloneAuthShell() {
       {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
       {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
+      {screen === "payroll" && caps?.hcga && <PayrollWorkspace />}
+      {screen === "deposits" && caps?.hcga && <DepositsWorkspace />}
+      {screen === "payslip" && caps?.employee_linked && <PayslipWorkspace />}
+      {screen === "payrollReport" && (caps?.hcga || caps?.director || payrollReportGrants.length > 0) && <PayrollReportWorkspace director={Boolean(caps?.director)} privileged={Boolean(caps?.hcga || caps?.director)} grants={payrollReportGrants} />}
       {caps && extraScreens.some(([item]) => item === screen) && <Phase2Workspace screen={screen as Phase2Screen} caps={caps} />}
     </section>
   </main>;

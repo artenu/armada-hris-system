@@ -1,0 +1,26 @@
+.standalone-v17-app .payroll-page{display:grid;gap:18px}
+.standalone-v17-app .payroll-page .standalone-v17-panel{display:grid;gap:12px;min-width:0}
+.standalone-v17-app .payroll-page h2,.standalone-v17-app .payroll-page h3{margin:0;color:#132238}
+.standalone-v17-app .payroll-page select,.standalone-v17-app .payroll-page input{min-height:40px;padding:8px 12px;border:1px solid #d8e0e8;border-radius:10px;background:#fff;color:#132238}
+.standalone-v17-app .payroll-period-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8edf2}
+.standalone-v17-app .payroll-period-option span{display:grid;gap:2px}
+.standalone-v17-app .payroll-period-option small{color:#64748b}
+.standalone-v17-app .payroll-actions,.standalone-v17-app .payroll-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.standalone-v17-app .payroll-tabs button.active{background:#176e4b;color:#fff}
+.standalone-v17-app .payroll-table-scroll{overflow:auto;max-width:100%}
+.standalone-v17-app .payroll-table-scroll table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+.standalone-v17-app .payroll-table-scroll th,.standalone-v17-app .payroll-table-scroll td{padding:10px 12px;text-align:left;border-bottom:1px solid #e8edf2}
+.standalone-v17-app .payroll-table-scroll th{background:#f3f7f7;color:#334155;font-weight:700}
+.standalone-v17-app .payroll-adjustment,.standalone-v17-app .payroll-report-filters{display:flex;flex-wrap:wrap;gap:8px}
+.standalone-v17-app .payroll-adjustment input,.standalone-v17-app .payroll-adjustment select{flex:1 1 155px}
+.standalone-v17-app .payroll-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.standalone-v17-app .payroll-slip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.standalone-v17-app .payroll-slip-grid>div{display:grid;gap:4px;padding:12px;border:1px solid #e8edf2;border-radius:10px}
+.standalone-v17-app .payroll-slip-grid span{font-size:12px;color:#64748b}
+.standalone-v17-app .payroll-compensation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.standalone-v17-app .payroll-compensation-grid label{display:grid;gap:5px;font-size:12px;color:#334155}
+.standalone-v17-app .payroll-compensation-grid textarea{min-height:80px;padding:8px 12px;border:1px solid #d8e0e8;border-radius:10px}
+.standalone-v17-app .payroll-policy-choice-list{display:grid;gap:8px}
+.standalone-v17-app .payroll-policy-choice-list>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #e8edf2}
+.standalone-v17-app .payroll-policy-choice-list label{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+@media(max-width:720px){.standalone-v17-app .payroll-settings-grid,.standalone-v17-app .payroll-slip-grid{grid-template-columns:1fr}.standalone-v17-app .payroll-adjustment>*{width:100%}}
