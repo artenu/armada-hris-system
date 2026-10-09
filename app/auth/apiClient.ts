@@ -12,6 +12,11 @@ export type StandaloneProfile = {
     position: string | null; work_location: string | null;
     work_email: string | null; phone: string | null;
     employment_status: string | null;
+    personal_email?: string | null; birth_place?: string | null;
+    birth_date?: string | null; gender?: string | null;
+    marital_status?: string | null; emergency_contact_name?: string | null;
+    emergency_contact_phone?: string | null; join_date?: string | null;
+    grade?: string | null; employment_type?: string | null;
   };
   addresses: Array<{
     address_type: string; street_address: string | null;

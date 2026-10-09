@@ -264,17 +264,17 @@ test('profile facts render core fields and tolerate missing optional values', ()
   assert.equal(addressSummary({ address_type: 'ktp' }), 'Belum tersedia');
   assert.ok(profileFacts({ ...employeeProfile, employee: null })
     .every(({ value }) => value === 'Belum tersedia'));
-  const html = renderToStaticMarkup(createElement(StandaloneProfileView, {
-    linked: true, facts, account: employeeProfile.account,
-    addresses: [{ label: 'Domisili', summary: addressSummary(employeeProfile.addresses[0]) }],
-  }));
+  const html = renderToStaticMarkup(createElement(StandaloneProfileView, { profile: employeeProfile }));
+  assert.match(html, /Data pribadi &amp; pekerjaan/);
+  assert.match(html, /profile-identity-card/);
+  assert.match(html, /profile-facts/);
   assert.match(html, /Jabatan/);
   assert.match(html, /Position/);
   assert.match(html, /Belum tersedia/);
   assert.match(html, /Main Street, City, Province/);
   assert.doesNotMatch(html, /bank_account|salary|npwp/i);
   const unlinked = renderToStaticMarkup(createElement(StandaloneProfileView, {
-    linked: false, facts: [], addresses: [], account: employeeProfile.account,
+    profile: { ...employeeProfile, employee: null, addresses: [] },
   }));
   assert.match(unlinked, /belum terhubung/);
 });

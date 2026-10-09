@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile } from "./apiClient";
-import { addressSummary, profileFacts } from "./profileFacts";
 import { StandaloneProfileView } from "./StandaloneProfileView";
 import { EmployeeDirectoryWorkspace } from "../employee/EmployeeDirectoryWorkspace";
 import { canViewDirectory } from "./StandaloneNavigation";
@@ -218,7 +217,7 @@ export default function StandaloneAuthShell() {
     <section className="content standalone-v17-content">
       {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>←</button></span></div>}
       {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={reviewer} director={Boolean(caps?.director)} items={primaryItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)} />}
-      {screen === "profile" && <section className="standalone-v17-panel"><div className="employee-titlebar"><div><p className="eyebrow">EMPLOYEE SELF-SERVICE</p><h1>Profil Saya</h1></div></div>{profile && <StandaloneProfileView linked={Boolean(profile.employee)} facts={profileFacts(profile)} addresses={profile.addresses.map((address) => ({ label: address.address_type === "ktp" ? "KTP" : "Domisili", summary: addressSummary(address) }))} account={profile.account} />}</section>}
+      {screen === "profile" && (profile ? <StandaloneProfileView profile={profile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
