@@ -36,6 +36,7 @@ export const payrollApi = {
     `/api/payroll/runs/${encodeURIComponent(runId)}/accountability/attachments`, file, file.name)),
   slips: endpoint<Payslip[]>(standaloneAuthClient, "GET", "/api/me/payroll/slips"),
   reportAccess: endpoint<string[]>(standaloneAuthClient, "GET", "/api/me/payroll/report-access"),
+  reportPeriods: (kind: "PPH21" | "ENTITY_BREAKDOWN") => toResult(standaloneAuthClient.requestOperation<{ items: Array<{ run_id: string; period_start: string; period_end: string; status: string }> }>(`/api/me/payroll/report-periods?kind=${kind}`)),
   tax: endpoint<{ rows: Array<Record<string, unknown>>; available_periods: unknown[] }>(standaloneAuthClient, "GET", "/api/tax/runs/:p_run_id/pph21"),
   entityBreakdown: endpoint<{ rows: Array<Record<string, unknown>> }>(standaloneAuthClient, "GET", "/api/payroll/runs/:p_run_id/entity-breakdown"),
   directorFinal: endpoint<PayrollRun[]>(standaloneAuthClient, "GET", "/api/payroll/director/final"),

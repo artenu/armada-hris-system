@@ -4,6 +4,8 @@ Pembaruan parity dan modularisasi 7 Oktober 2026: [laporan finalisasi](final-par
 
 Pembaruan frontend-only Phase 4.5 pada 9 Oktober 2026: [audit dan validasi browser](phase45-audit-2026-10-09.md) serta [gap UI yang tersisa](phase45-gaps-2026-10-09.md).
 
+Penutupan kontrak API yang terarah: [klasifikasi A/B/C/D/E dan hasilnya](targeted-api-gap-closure-2026-10-09.md).
+
 ## Sumber pembanding
 
 Sumber tampilan adalah `LegacyHome` di `app/LegacyHome.tsx`, `app/globals.css`, `app/v1466.css`, dan modul V17.37 yang sudah dipisah per domain. Referensi login diambil dari mode legacy lokal pada viewport 1365×768 dan 390×844. Semua request browser ke host selain localhost diblokir saat mengambil referensi; Supabase production tidak diakses.

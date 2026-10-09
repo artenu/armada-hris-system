@@ -96,9 +96,9 @@ export default function StandaloneAuthShell() {
     if (!user || user.must_change_password) return;
     let active = true;
     const reviewer = canViewDirectory(user);
-    void loadDashboardSummary(reviewer).then((summary) => { if (active) setDashboardSummary(summary); });
+    void loadDashboardSummary(reviewer, Boolean(caps?.director)).then((summary) => { if (active) setDashboardSummary(summary); });
     return () => { active = false; };
-  }, [user?.id, user?.must_change_password]);
+  }, [user?.id, user?.must_change_password, caps?.director]);
 
   async function loadProfile() {
     setProfileLoading(true); setProfileError("");

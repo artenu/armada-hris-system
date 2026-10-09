@@ -11,24 +11,30 @@ export type DashboardSummary = {
   lastAttendance: AttendanceItem | null;
   myRequests: OperationRequest[] | null;
   latestPayroll: { net_pay: number; period_end: string } | null;
+  hcgaAttendance: { recorded: number; present: number; late: number; absent: number; leave: number } | null;
+  director: { headcount: { active: number; inactive: number; direct_reports: number };
+    attendance: { present: number; late: number; absent: number; leave: number };
+    pending_requests: number } | null;
 };
 
 export const emptyDashboardSummary = (): DashboardSummary => ({
   employees: null, pending: null, attendance: null, attendanceCount: null,
-  lastAttendance: null, myRequests: null, latestPayroll: null,
+  lastAttendance: null, myRequests: null, latestPayroll: null, hcgaAttendance: null, director: null,
 });
 
-export async function loadDashboardSummary(reviewer: boolean): Promise<DashboardSummary> {
+export async function loadDashboardSummary(reviewer: boolean, director: boolean): Promise<DashboardSummary> {
   const today = new Date();
   const date = (value: Date) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
   const start = date(new Date(today.getFullYear(), today.getMonth(), 1));
-  const [employees, inbox, attendance, history, requests, slips] = await Promise.allSettled([
+  const [employees, inbox, attendance, history, requests, slips, hcgaAttendance, directorData] = await Promise.allSettled([
     reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 1 }) : Promise.resolve(null),
     reviewer ? getRequests(true) : Promise.resolve(null),
     standaloneAuthClient.getAttendanceToday(),
     standaloneAuthClient.getAttendanceHistory(start, date(today)),
     getRequests(false),
     payrollApi.slips(),
+    reviewer ? standaloneAuthClient.requestOperation<DashboardSummary["hcgaAttendance"]>("/api/dashboard/hcga-attendance") : Promise.resolve(null),
+    director ? standaloneAuthClient.requestOperation<DashboardSummary["director"]>("/api/dashboard/director-summary") : Promise.resolve(null),
   ]);
   const attendanceItems = history.status === "fulfilled" ? history.value.items : null;
   const newestAttendance = attendanceItems?.reduce<AttendanceItem | null>((latest, item) =>
@@ -43,5 +49,7 @@ export async function loadDashboardSummary(reviewer: boolean): Promise<Dashboard
     lastAttendance: newestAttendance,
     myRequests: ownRequests,
     latestPayroll: slips.status === "fulfilled" && !slips.value.error ? slips.value.data?.[0] || null : null,
+    hcgaAttendance: hcgaAttendance.status === "fulfilled" ? hcgaAttendance.value : null,
+    director: directorData.status === "fulfilled" ? directorData.value : null,
   };
 }

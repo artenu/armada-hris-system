@@ -44,6 +44,12 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       <article><span>Total Karyawan</span><strong>{summary.employees ?? "—"}</strong><small>Karyawan terdaftar</small></article>
       <article><span>Menunggu Persetujuan</span><strong>{summary.pending ?? "—"}</strong><small>Inbox layanan HCGA</small></article>
       <article><span>Kehadiran Saya Hari Ini</span><strong className="standalone-status-value">{summary.attendance ?? "—"}</strong><small>Status absensi pribadi</small></article>
+      {summary.hcgaAttendance && <article><span>Kehadiran organisasi bulan ini</span><strong>{summary.hcgaAttendance.present}</strong><small>{summary.hcgaAttendance.late} terlambat · {summary.hcgaAttendance.absent} absen · {summary.hcgaAttendance.leave} cuti/izin</small></article>}
+    </div>}
+    {director && summary.director && <div className="stats" aria-label="Ringkasan Direktur">
+      <article><span>Karyawan aktif</span><strong>{summary.director.headcount.active}</strong><small>{summary.director.headcount.direct_reports} bawahan langsung</small></article>
+      <article><span>Kehadiran periode KPI</span><strong>{summary.director.attendance.present}</strong><small>{summary.director.attendance.late} terlambat · {summary.director.attendance.absent} absen</small></article>
+      <article><span>Menunggu persetujuan</span><strong>{summary.director.pending_requests}</strong><small>Pengajuan yang ditugaskan kepada Direktur</small></article>
     </div>}
   </section>;
 }

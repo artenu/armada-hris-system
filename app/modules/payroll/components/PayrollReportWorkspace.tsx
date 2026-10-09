@@ -29,17 +29,14 @@ export function PayrollReportWorkspace({ director, privileged, grants }: { direc
   useEffect(() => {
     let active = true;
     async function initialize() {
-      const result = director ? await payrollApi.directorFinal() : privileged ? await payrollApi.workspace() : await payrollApi.slips();
+      const [result, finalResult] = await Promise.all([
+        payrollApi.reportPeriods(canPph ? "PPH21" : "ENTITY_BREAKDOWN"),
+        director ? payrollApi.directorFinal() : Promise.resolve(null),
+      ]);
       if (!active) return;
       if (result.error) { setMessage(result.error.message); setLoading(false); return; }
-      const source = director ? result.data as Array<Record<string, unknown>> || []
-        : privileged ? (result.data as { runs?: Array<Record<string, unknown>> } | null)?.runs || []
-        : result.data as Array<Record<string, unknown>> || [];
-      if (director) setFinal(source);
-      const options = [...new Map(source.filter((row) => row.payroll_run_id).map((row) => [String(row.payroll_run_id), {
-        run_id: String(row.payroll_run_id), period_start: String(row.period_start),
-        period_end: String(row.period_end), status: String(row.status || ""),
-      }]))].map(([, option]) => option);
+      if (director && finalResult && !finalResult.error) setFinal(finalResult.data as Array<Record<string, unknown>> || []);
+      const options = result.data?.items || [];
       setPeriods(options);
       const first = options[0]?.run_id || "";
       setRun(first);

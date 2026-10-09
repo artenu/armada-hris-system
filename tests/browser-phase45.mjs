@@ -138,8 +138,19 @@ try {
         roleResult.interactions.employeeDetail = await evaluate(`(() => { const button=Array.from(document.querySelectorAll('.employee-table button')).find(x=>x.textContent.trim()==='Detail'); button?.click(); return !!button; })()`);
         if (roleResult.interactions.employeeDetail) {
           await until(`!!document.querySelector('.standalone-employee-detail[role=dialog]')`);
+          await until(`document.querySelectorAll('.standalone-employee-detail .standalone-profile-grid > div').length > 15`);
+          roleResult.interactions.employeeBiodata = true;
           await screenshot('phase45-employee-detail-desktop.png');
-          await evaluate(`document.querySelector('.standalone-employee-detail [aria-label="Tutup detail"]')?.click(); true`);
+          await evaluate(`Array.from(document.querySelectorAll('.standalone-employee-detail button')).find(x=>x.textContent.trim()==='Edit karyawan')?.click(); true`);
+          await until(`!!document.querySelector('[aria-label="Edit karyawan"]')`);
+          roleResult.interactions.employeeEditForm = true;
+          await screenshot('targeted-employee-edit-desktop.png');
+          await evaluate(`document.querySelector('[aria-label="Edit karyawan"] [aria-label="Tutup"]')?.click(); true`);
+          await evaluate(`Array.from(document.querySelectorAll('.employee-master-actions button')).find(x=>x.textContent.includes('Tambah Karyawan'))?.click(); true`);
+          await until(`!!document.querySelector('[aria-label="Tambah karyawan"]')`);
+          roleResult.interactions.employeeCreateForm = true;
+          await screenshot('targeted-employee-create-desktop.png');
+          await evaluate(`document.querySelector('[aria-label="Tambah karyawan"] [aria-label="Tutup"]')?.click(); true`);
         }
       }
       if (role === 'dev.hcga' && label === 'Payroll') await screenshot('phase45-payroll-desktop.png');

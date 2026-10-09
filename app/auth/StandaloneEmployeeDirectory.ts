@@ -1,5 +1,7 @@
 import { createElement as h, useState, type FormEvent } from "react";
 import type { DirectoryEmployee, DirectoryPage, DirectoryQuery, ReferenceKind, ReferenceOption } from "./apiClient";
+import { employeeApi, type EmployeeDetail } from "./employeeApi.ts";
+import { EmployeeEditor } from "./EmployeeEditor.ts";
 
 export type DirectoryReferences = Record<ReferenceKind, ReferenceOption[]>;
 
@@ -17,6 +19,38 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
   const [searchDraft, setSearchDraft] = useState(query.search || "");
   const [advanced, setAdvanced] = useState(false);
   const [selected, setSelected] = useState<DirectoryEmployee | null>(null);
+  const [detailData, setDetailData] = useState<EmployeeDetail | null>(null);
+  const [detailError, setDetailError] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
+  const exportList = async () => {
+    setExporting(true); setExportError("");
+    try {
+      const employees = await employeeApi.exportList(query);
+      const cell = (value: unknown) => `"${String(value ?? "").replace(/^([=+\-@])/, "'$1").replaceAll('"', '""')}"`;
+      const columns: Array<[string, (row: DirectoryEmployee) => unknown]> = [
+        ["NIK", (row) => row.employee_no], ["Nama", (row) => row.full_name],
+        ["Perusahaan", (row) => row.company], ["Departemen", (row) => row.department],
+        ["Divisi", (row) => row.division], ["Jabatan", (row) => row.position],
+        ["Lokasi kerja", (row) => row.work_location], ["Jenis kerja", (row) => row.employment_type],
+        ["Status", (row) => statusLabel(row.status)],
+      ];
+      const csv = [columns.map(([label]) => cell(label)).join(","),
+        ...employees.map((row) => columns.map(([, value]) => cell(value(row))).join(","))].join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a"); link.href = url;
+      link.download = `armada-karyawan-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click(); URL.revokeObjectURL(url);
+    } catch (cause) { setExportError(cause instanceof Error ? cause.message : "Ekspor belum tersedia."); }
+    finally { setExporting(false); }
+  };
+  const openDetail = (employee: DirectoryEmployee) => {
+    setSelected(employee); setDetailData(null); setDetailError("");
+    void employeeApi.detail(employee.id).then((result) => setDetailData(result.employee))
+      .catch((cause) => setDetailError(cause instanceof Error ? cause.message : "Detail belum tersedia."));
+  };
   const departments = references.departments.filter((item) => !query.company_id || item.company_id === query.company_id);
   const divisions = references.divisions.filter((item) => !query.department_id || item.department_id === query.department_id);
   const positions = references.positions.filter((item) => !query.division_id || item.division_id === query.division_id);
@@ -53,7 +87,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     h("td", {}, employee.company), h("td", {}, employee.position), h("td", {}, employee.department),
     h("td", {}, employee.work_location || "—"),
     h("td", {}, h("em", { className: `status-pill ${employee.status}` }, statusLabel(employee.status))),
-    h("td", {}, h("button", { type: "button", className: "outline-action", onClick: () => setSelected(employee) }, "Detail"))));
+    h("td", {}, h("button", { type: "button", className: "outline-action", onClick: () => openDetail(employee) }, "Detail"))));
   const table = h("div", { className: "employee-table-wrap" }, h("table", { className: "employee-table" },
     h("thead", {}, h("tr", {}, ...["Karyawan", "Perusahaan", "Jabatan", "Departemen", "Lokasi", "Status", "Aksi"].map((label) => h("th", { key: label }, label)))),
     h("tbody", {}, loading ? h("tr", {}, h("td", { colSpan: 7, className: "table-empty" }, "Memuat master karyawan")) : rows?.length ? rows : h("tr", {}, h("td", { colSpan: 7, className: "table-empty" }, "Tidak ada karyawan untuk filter ini.")))));
@@ -65,20 +99,35 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     h("section", { className: "employee-modal standalone-employee-detail", role: "dialog", "aria-modal": true, "aria-label": `Detail ${selected.full_name}`, onMouseDown: (event: { stopPropagation(): void }) => event.stopPropagation() },
       h("div", { className: "modal-heading" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER KARYAWAN"), h("h2", {}, selected.full_name), h("small", {}, selected.employee_no)),
         h("button", { type: "button", "aria-label": "Tutup detail", onClick: () => setSelected(null) }, "×")),
-      h("div", { className: "standalone-profile-grid" }, ...[
-        ["Perusahaan", selected.company], ["Departemen", selected.department], ["Divisi", selected.division],
-        ["Jabatan", selected.position], ["Lokasi kerja", selected.work_location || "—"],
-        ["Jenis kerja", selected.employment_type || "—"], ["Status", statusLabel(selected.status)],
-      ].map(([label, value]) => h("div", { key: label }, h("span", {}, label), h("strong", {}, value))))));
+      detailError && h("p", { role: "alert", className: "request-feedback" }, detailError),
+      !detailData && !detailError && h("p", { role: "status" }, "Memuat biodata…"),
+      detailData && h("div", { className: "standalone-profile-grid" }, ...([
+        ["Perusahaan", detailData.company], ["Departemen", detailData.department], ["Divisi", detailData.division],
+        ["Jabatan", detailData.position], ["Lokasi kerja", detailData.work_location],
+        ["Jenis kerja", detailData.employment_type], ["Status", statusLabel(detailData.status)],
+        ["Tanggal masuk", detailData.join_date], ["Status siklus kerja", detailData.lifecycle_status],
+        ["Tanggal lahir", detailData.birth_date], ["Tempat lahir", detailData.birth_place],
+        ["Jenis kelamin", detailData.gender], ["Status perkawinan", detailData.marital_status],
+        ["Nomor identitas", detailData.id_number], ["Pendidikan", detailData.education_level],
+        ["Email kerja", detailData.work_email], ["Email pribadi", detailData.personal_email],
+        ["Telepon", detailData.mobile_phone], ["Kontak darurat", detailData.emergency_contact_name],
+        ["Telepon darurat", detailData.emergency_contact_phone],
+        ...detailData.addresses.map((address) => [`Alamat ${address.address_type}`, [address.street_address, address.village, address.district, address.city, address.province, address.postal_code].filter(Boolean).join(", ")]),
+      ] as Array<[string, string | null]>).map(([label, value]) => h("div", { key: label }, h("span", {}, label), h("strong", {}, value || "—")))),
+      detailData && h("div", { className: "modal-actions" }, h("button", { type: "button", className: "outline-action", onClick: () => { setSelected(null); setEditing(true); } }, "Edit karyawan"))));
 
   return h("section", { className: "employee-master standalone-directory" },
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER DATA · TAHAP 1"),
       h("h1", {}, "Database Karyawan"), h("p", {}, "Satu sumber data organisasi dan karyawan Armada Group.")),
       h("div", { className: "employee-master-actions" },
         h("button", { type: "button", className: "outline-action", disabled: true, title: "Laporan dinamis menunggu API standalone" }, "Laporan Dinamis"),
-        h("button", { type: "button", className: "primary-action", disabled: true, title: "Tambah karyawan menunggu API standalone" }, "+ Tambah Karyawan"))),
+        h("button", { type: "button", className: "outline-action", disabled: exporting, onClick: () => void exportList() }, exporting ? "Menyiapkan…" : "Ekspor hasil"),
+        h("button", { type: "button", className: "primary-action", onClick: () => setCreating(true) }, "+ Tambah Karyawan"))),
     denied ? h("p", { role: "alert" }, "Akses direktori hanya tersedia untuk admin HCGA dan Super Admin.") :
-      h("div", {}, summary, h("div", { className: "employee-panel" }, toolbar, filters,
+      h("div", {}, summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError), h("div", { className: "employee-panel" }, toolbar, filters,
         error && h("div", { role: "alert", className: "request-feedback" }, h("p", {}, error), h("button", { type: "button", onClick: onRetry }, "Coba lagi")),
-        table, pages)), detail);
+        table, pages)), detail,
+    (creating || editing) && h(EmployeeEditor, { employee: editing ? detailData : null, references,
+      onClose: () => { setCreating(false); setEditing(false); },
+      onSaved: () => { setCreating(false); setEditing(false); setSelected(null); setDetailData(null); onRetry(); } }));
 }
