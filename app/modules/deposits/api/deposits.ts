@@ -3,7 +3,8 @@ import { endpoint } from "../../../api/ops.ts";
 
 export type DepositLedger = { employee_no: string; full_name: string; balance: number; amount_per_period?: number; status: string; employee_id?: string };
 export type LoanLedger = { employee_no: string; full_name: string; principal_amount: number; balance: number; reference_no: string };
-export type FinancialLedgers = { deposits: DepositLedger[]; loans: LoanLedger[]; deposit_total: number; loan_transactions: unknown[]; deposit_transactions: unknown[] };
+export type FinancialTransaction = { employee_no?: string; full_name?: string; company_name?: string | null; transaction_date?: string; transaction_type?: string; amount?: number; reference_no?: string };
+export type FinancialLedgers = { deposits: DepositLedger[]; loans: LoanLedger[]; deposit_total: number; loan_transactions: FinancialTransaction[]; deposit_transactions: FinancialTransaction[] };
 
 export const depositsApi = {
   ledgers: endpoint<FinancialLedgers>(standaloneAuthClient, "GET", "/api/payroll/financial-ledgers"),
