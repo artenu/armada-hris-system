@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { payrollApi } from "../api/payroll.ts";
+import { DirectorPayrollAccountability } from "./DirectorPayrollAccountability.tsx";
 
 const money = (value: unknown) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
 type Period = { run_id: string; period_start: string; period_end: string; status: string };
@@ -53,5 +54,6 @@ export function PayrollReportWorkspace({ director, privileged, grants }: { direc
       <div className="payroll-table-scroll"><table><thead>{kind === "pph" ? <tr><th>Karyawan</th><th>Entitas</th><th>PTKP</th><th>Bruto</th><th>PPh21</th></tr> : <tr><th>Entitas</th><th>Karyawan</th><th>Bruto</th><th>BPJS perusahaan</th><th>BPJS karyawan</th><th>Deposit</th><th>Kasbon</th><th>PPh21</th><th>Netto</th></tr>}</thead><tbody>{rows.map((r, i) => kind === "pph" ? <tr key={i}><td>{String(r.employee_no || "")} · {String(r.full_name || "")}</td><td>{String(r.company || "")}</td><td>{String(r.ptkp_code || "")}</td><td>{money(r.gross_income)}</td><td>{money(r.pph21_amount)}</td></tr> : <tr key={i}><td>{String(r.entitas || "")}</td><td>{String(r.jumlah_karyawan || 0)}</td><td>{money(r.total_bruto)}</td><td>{money(Number(r.iuran_perusahaan_kesehatan || 0) + Number(r.iuran_perusahaan_ketenagakerjaan || 0))}</td><td>{money(Number(r.iuran_karyawan_kesehatan || 0) + Number(r.iuran_karyawan_ketenagakerjaan || 0))}</td><td>{money(r.deposit)}</td><td>{money(r.kasbon)}</td><td>{money(r.pph21)}</td><td>{money(r.total_netto)}</td></tr>)}</tbody></table></div>{!loading && !rows.length && <p>Belum ada baris laporan untuk periode ini.</p>}
     </section>
     {director && <section className="standalone-v17-panel"><h2>Payroll final untuk Direktur</h2><div className="payroll-table-scroll"><table><thead><tr><th>Periode</th><th>Status</th><th>Karyawan</th><th>Bruto</th><th>Potongan</th><th>PPh21</th><th>Netto</th></tr></thead><tbody>{final.map((r, i) => <tr key={i}><td>{String(r.period_start)} – {String(r.period_end)}</td><td>{String(r.status)}</td><td>{String(r.employee_count)}</td><td>{money(r.gross_total)}</td><td>{money(r.deduction_total)}</td><td>{money(r.pph21_total)}</td><td>{money(r.net_total)}</td></tr>)}</tbody></table></div></section>}
+    {director && <DirectorPayrollAccountability runs={final} />}
   </div>;
 }

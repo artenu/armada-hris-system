@@ -10,6 +10,8 @@
 .standalone-v17-app .standalone-status-value{font-size:17px;line-height:1.3}.standalone-v17-app .stats{margin-top:18px}.standalone-v17-app .standalone-admin-home .exec-hero{min-height:82px}
 .standalone-v17-login .standalone-activation-note{text-align:center;margin:9px 0 0;color:#57677b;font-size:10px;font-weight:700}.standalone-v17-login .login-version{margin-bottom:18px}
 @media(max-width:600px){.standalone-v17-app .stats{grid-template-columns:1fr}.standalone-v17-app .standalone-admin-home .exec-hero{flex-wrap:wrap}.standalone-v17-app .standalone-admin-home .exec-hero-actions{width:100%}}
+.standalone-v17-app .recruit-interview-edit{width:min(100%,720px);max-height:calc(100dvh - 32px);overflow:auto}
+.standalone-v17-app .recruit-interview-edit .recruit-field-grid{margin:16px 0}
 
 /* Standalone module content follows the original V17.37 cards and density. */
 .standalone-v17-app .standalone-leave,.standalone-v17-app .standalone-attendance,.standalone-v17-app .standalone-services{display:grid;gap:15px}

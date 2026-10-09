@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { recruitment } from "../api/recruitment.ts";
+import { InterviewEditDialog } from "./InterviewEditDialog.tsx";
 import { buildBiodataPdfBlob, fieldDate } from "../biodataPdf";
 import { buildTestReportPdfBlob, type TestReportModuleResult } from "../testReportPdf";
 import PdfBiodataViewer from "../PdfBiodataViewer";
@@ -1712,6 +1713,7 @@ function TestModulePanel({ candidate, readOnly, onMessage, onChanged }: { candid
 
 function ScoringPanel({ candidate, readOnly, employeeOptions, onMessage, onChanged }: { candidate: CandidateRow; readOnly: boolean; employeeOptions: EmployeeOption[]; onMessage: (m: string) => void; onChanged: () => void }) {
   const [starting, setStarting] = useState(false);
+  const [editingInterview, setEditingInterview] = useState(false);
   const [hcgaInterviewer, setHcgaInterviewer] = useState("");
   const [userInterviewer, setUserInterviewer] = useState("");
   const [interviewDate, setInterviewDate] = useState(todayIso());
@@ -1790,6 +1792,8 @@ function ScoringPanel({ candidate, readOnly, employeeOptions, onMessage, onChang
 
   return (
     <div className="recruit-detail-panel">
+      {!readOnly && interview.status === "in_progress" && <button type="button" className="outline-action" onClick={() => setEditingInterview(true)}>Ubah jadwal &amp; pewawancara</button>}
+      {editingInterview && interview.status === "in_progress" && <InterviewEditDialog interview={interview} employees={employeeOptions} onClose={() => setEditingInterview(false)} onSaved={onChanged} onMessage={onMessage} />}
       <div className="recruit-field-grid">
         <div className="recruit-field-row"><label>Pewawancara HCGA</label><div className="recruit-value">{interview.hcga_interviewer_name || "-"}</div></div>
         <div className="recruit-field-row"><label>Pewawancara User / Teknis</label><div className="recruit-value">{interview.user_interviewer_name || "-"}</div></div>

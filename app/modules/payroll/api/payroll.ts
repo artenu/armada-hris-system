@@ -21,6 +21,12 @@ export const payrollApi = {
   reopenLocked: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/runs/:p_run_id/reopen-locked"),
   reopenPaid: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/runs/:p_run_id/reopen-paid"),
   clone: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/runs/clone"),
+  deleteDraft: endpoint<unknown>(standaloneAuthClient, "DELETE", "/api/payroll/runs/:p_run_id/draft"),
+  removeEmployee: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/runs/:p_run_id/remove-employee"),
+  validationChoices: endpoint<unknown>(standaloneAuthClient, "PUT", "/api/payroll/runs/:p_run_id/validation-choices"),
+  override: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/overrides"),
+  reportGrants: endpoint<{ items: Array<{ id: string; employee_id: string; employee_name: string; employee_no: string; view_type: "PPH21" | "ENTITY_BREAKDOWN" }> }>(standaloneAuthClient, "GET", "/api/payroll/report-grants"),
+  setReportGrant: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/report-grants"),
   adjustment: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/adjustments"),
   paymentDecision: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/payment-decisions"),
   resultReview: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/result-reviews"),
@@ -40,4 +46,5 @@ export const payrollApi = {
   tax: endpoint<{ rows: Array<Record<string, unknown>>; available_periods: unknown[] }>(standaloneAuthClient, "GET", "/api/tax/runs/:p_run_id/pph21"),
   entityBreakdown: endpoint<{ rows: Array<Record<string, unknown>> }>(standaloneAuthClient, "GET", "/api/payroll/runs/:p_run_id/entity-breakdown"),
   directorFinal: endpoint<PayrollRun[]>(standaloneAuthClient, "GET", "/api/payroll/director/final"),
+  directorAccountability: endpoint<Array<{ employee_no: string; full_name: string; company: string; net_pay: number }>>(standaloneAuthClient, "GET", "/api/payroll/director/accountability"),
 };

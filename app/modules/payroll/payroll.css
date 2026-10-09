@@ -41,3 +41,13 @@
 .standalone-v17-app .payroll-tabs button{border-radius:9px;padding:9px 15px}
 @media(max-width:720px){.standalone-v17-app .payroll-settings-grid,.standalone-v17-app .payroll-slip-grid{grid-template-columns:1fr}.standalone-v17-app .payroll-adjustment>*{width:100%}}
 @media(max-width:720px){.standalone-v17-app .payroll-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.standalone-v17-app .payroll-report-filters{width:100%}.standalone-v17-app .payroll-report-filters label{flex:1 1 140px}.standalone-v17-app .payroll-report-filters input,.standalone-v17-app .payroll-report-filters select{width:100%}}
+.standalone-v17-app .payroll-grant-form{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:18px 0}
+.standalone-v17-app .payroll-grant-form label{display:grid;gap:6px;min-width:180px;flex:1;color:#475569;font-size:12px;font-weight:700}
+.standalone-v17-app .payroll-grant-form select{min-height:40px;padding:8px;border:1px solid #d8e0e9;border-radius:9px;background:#fff}
+.standalone-v17-app .payroll-action-dialog,.standalone-v17-app .payroll-director-accountability{width:min(100%,780px);max-height:calc(100dvh - 32px);overflow:auto}
+.standalone-v17-app .payroll-director-accountability{width:min(100%,980px)}
+.standalone-v17-app .payroll-action-dialog>label{display:grid;gap:7px;margin:14px 0}
+.standalone-v17-app .payroll-action-dialog input,.standalone-v17-app .payroll-action-dialog select,.standalone-v17-app .payroll-action-dialog textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid #d8e0e9;border-radius:9px}
+.standalone-v17-app .payroll-action-dialog .override-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.standalone-v17-app .payroll-action-dialog .override-grid label{display:grid;gap:7px}
+@media(max-width:600px){.standalone-v17-app .payroll-action-dialog .override-grid{grid-template-columns:1fr}.standalone-v17-app .payroll-grant-form{display:grid;grid-template-columns:minmax(0,1fr)}.standalone-v17-app .payroll-grant-form label{min-width:0;width:100%}.standalone-v17-app .payroll-grant-form select,.standalone-v17-app .payroll-grant-form button{width:100%;min-width:0}.standalone-v17-app .payroll-grant-form .primary-action{height:auto;overflow:visible;padding:10px 14px;font-size:12px}.standalone-v17-app .payroll-grant-form .primary-action:first-letter{font-size:inherit}}
