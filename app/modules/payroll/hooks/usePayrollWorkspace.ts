@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { payrollApi } from "../api/payroll.ts";
 import type { PayrollDetailResponse, PayrollWorkspace } from "../types.ts";
+import { useFocusPolling } from "../../../shared/useFocusPolling.ts";
 
 export function usePayrollWorkspace() {
   const [workspace, setWorkspace] = useState<PayrollWorkspace | null>(null);
@@ -22,6 +23,7 @@ export function usePayrollWorkspace() {
     } else setDetail(null);
   }, [selectedRun]);
   useEffect(() => { void reload(); }, []); // initial workspace load
+  useFocusPolling(async () => { if (!busy) await reload(selectedRun); });
   const selectRun = async (id: string) => {
     setSelectedRun(id); setMessage("");
     const result = await payrollApi.detail({ p_run_id: id });

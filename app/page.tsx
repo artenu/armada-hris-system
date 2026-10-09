@@ -6,10 +6,10 @@ import "./v1466.css";
 
 // LegacyHome owns the untouched V17.37 Supabase paths. Do not evaluate it in
 // standalone mode: even an unused top-level Supabase client can refresh a session.
-const LegacyHome = lazy(() => import("./LegacyHome"));
+const LegacyHome = import.meta.env.VITE_STANDALONE_AUTH === "true" ? null : lazy(() => import("./LegacyHome"));
 
 export default function Home() {
-  return import.meta.env?.VITE_STANDALONE_AUTH === "true"
+  return import.meta.env.VITE_STANDALONE_AUTH === "true"
     ? <StandaloneAuthShell />
-    : <Suspense fallback={<main className="auth-shell"><div className="auth-loading">Memeriksa akses aman</div></main>}><LegacyHome /></Suspense>;
+    : LegacyHome && <Suspense fallback={<main className="auth-shell"><div className="auth-loading">Memeriksa akses aman</div></main>}><LegacyHome /></Suspense>;
 }

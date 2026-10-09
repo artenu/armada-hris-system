@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { payrollApi } from "../api/payroll.ts";
 import type { Payslip } from "../types.ts";
+import { useFocusPolling } from "../../../shared/useFocusPolling.ts";
 
 const money = (value: unknown) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
 
@@ -10,7 +11,15 @@ export function PayslipWorkspace() {
   const [selected, setSelected] = useState("");
   const [showSalary, setShowSalary] = useState(false);
   const [message, setMessage] = useState("");
-  useEffect(() => { let active = true; void payrollApi.slips().then(({ data, error }) => { if (!active) return; if (error) setMessage(error.message); else { setRows(data || []); setSelected(data?.[0]?.result_id || ""); } }); return () => { active = false; }; }, []);
+  async function reload() {
+    const { data, error } = await payrollApi.slips();
+    if (error) { setMessage(error.message); return; }
+    const next = data || [];
+    setRows(next);
+    setSelected((current) => next.some((row) => row.result_id === current) ? current : next[0]?.result_id || "");
+  }
+  useEffect(() => { void reload(); }, []);
+  useFocusPolling(reload);
   const slip = rows.find((r) => r.result_id === selected);
   return <div className="payroll-page"><div className="employee-titlebar"><div><p className="eyebrow">EMPLOYEE SELF-SERVICE</p><h1>Slip Gaji</h1><p>Slip yang telah disetujui untuk akun Anda</p></div></div>
     {message && <div className="request-feedback" role="status">{message}</div>}

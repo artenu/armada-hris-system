@@ -20,7 +20,7 @@ function tokenFromPath(): string {
 
 // Standalone (Node API) builds load the token-scoped form; the legacy Supabase
 // form stays only for the feature-gated legacy build.
-const form = import.meta.env?.VITE_STANDALONE_AUTH === "true"
+const form = import.meta.env.VITE_STANDALONE_AUTH === "true"
   ? import("../../../app/recruitment/CandidateSelfFillForm")
   : import("../../../app/CandidateSelfFillForm");
 

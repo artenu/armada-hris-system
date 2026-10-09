@@ -1,5 +1,6 @@
 import { standaloneAuthClient } from "../../../auth/apiClient.ts";
 import { endpoint } from "../../../api/ops.ts";
+import { toResult } from "../../../api/result.ts";
 import type { PayrollDetailResponse, PayrollRun, PayrollWorkspace, Payslip } from "../types.ts";
 
 export const payrollApi = {
@@ -29,6 +30,10 @@ export const payrollApi = {
   updatePolicy: endpoint<unknown>(standaloneAuthClient, "PUT", "/api/payroll/policy"),
   accountability: endpoint<{ report: Record<string, unknown> | null; attachments: Array<Record<string, unknown>>; superseded_count: number }>(standaloneAuthClient, "GET", "/api/payroll/runs/:p_run_id/accountability"),
   saveAccountability: endpoint<unknown>(standaloneAuthClient, "PUT", "/api/payroll/runs/:p_run_id/accountability"),
+  attachmentLink: endpoint<{ url: string; expires_in: number }>(standaloneAuthClient, "POST", "/api/payroll/runs/:p_run_id/accountability/attachments/:p_attachment_id/link"),
+  deleteAttachment: endpoint<{ deleted: boolean }>(standaloneAuthClient, "DELETE", "/api/payroll/runs/:p_run_id/accountability/attachments/:p_attachment_id"),
+  uploadAttachment: (runId: string, file: File) => toResult(standaloneAuthClient.uploadOperation<{ id: string; file_name: string }>(
+    `/api/payroll/runs/${encodeURIComponent(runId)}/accountability/attachments`, file, file.name)),
   slips: endpoint<Payslip[]>(standaloneAuthClient, "GET", "/api/me/payroll/slips"),
   reportAccess: endpoint<string[]>(standaloneAuthClient, "GET", "/api/me/payroll/report-access"),
   tax: endpoint<{ rows: Array<Record<string, unknown>>; available_periods: unknown[] }>(standaloneAuthClient, "GET", "/api/tax/runs/:p_run_id/pph21"),

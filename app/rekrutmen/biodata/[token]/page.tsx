@@ -1,9 +1,10 @@
 "use client";
+import { lazy, Suspense } from "react";
 import { useParams } from "next/navigation";
-import LegacyCandidateSelfFillForm from "../../../CandidateSelfFillForm";
-import StandaloneCandidateSelfFillForm from "../../../recruitment/CandidateSelfFillForm";
 
-const CandidateSelfFillForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ? StandaloneCandidateSelfFillForm : LegacyCandidateSelfFillForm;
+const CandidateSelfFillForm = import.meta.env.VITE_STANDALONE_AUTH === "true"
+  ? lazy(() => import("../../../recruitment/CandidateSelfFillForm"))
+  : lazy(() => import("../../../CandidateSelfFillForm"));
 
 // Rute Next.js (dipakai saat dev/`vinext start`) untuk tautan isi biodata
 // mandiri kandidat. Logika & tampilan sesungguhnya ada di
@@ -12,5 +13,5 @@ const CandidateSelfFillForm = import.meta.env?.VITE_STANDALONE_AUTH === "true" ?
 export default function CandidateSelfFillRoute() {
   const params = useParams<{ token: string }>();
   const token = typeof params?.token === "string" ? params.token : Array.isArray(params?.token) ? params.token[0] : "";
-  return <CandidateSelfFillForm token={token} />;
+  return <Suspense fallback={<main className="auth-shell"><div className="auth-loading">Memuat formulir</div></main>}><CandidateSelfFillForm token={token} /></Suspense>;
 }
