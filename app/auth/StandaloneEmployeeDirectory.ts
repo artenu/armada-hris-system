@@ -73,7 +73,10 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
 
   return h("section", { className: "employee-master standalone-directory" },
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER DATA · TAHAP 1"),
-      h("h1", {}, "Database Karyawan"), h("p", {}, "Satu sumber data organisasi dan karyawan Armada Group."))),
+      h("h1", {}, "Database Karyawan"), h("p", {}, "Satu sumber data organisasi dan karyawan Armada Group.")),
+      h("div", { className: "employee-master-actions" },
+        h("button", { type: "button", className: "outline-action", disabled: true, title: "Laporan dinamis menunggu API standalone" }, "Laporan Dinamis"),
+        h("button", { type: "button", className: "primary-action", disabled: true, title: "Tambah karyawan menunggu API standalone" }, "+ Tambah Karyawan"))),
     denied ? h("p", { role: "alert" }, "Akses direktori hanya tersedia untuk admin HCGA dan Super Admin.") :
       h("div", {}, summary, h("div", { className: "employee-panel" }, toolbar, filters,
         error && h("div", { role: "alert", className: "request-feedback" }, h("p", {}, error), h("button", { type: "button", onClick: onRetry }, "Coba lagi")),

@@ -43,9 +43,9 @@ export function LeaveWorkflow({ onAuthError }: { onAuthError: (error: AuthApiErr
     h("button", { className: "primary-action", disabled: state.busy }, "Kirim Pengajuan")),
     h(RequestList, { title: "Pengajuan Saya", items: state.data?.own ?? [], busy: state.busy,
       onDetail: (id) => { void detail(id, false); },
-      onCancel: (id, reason) => { void state.run(() => cancelLeave(id, reason)).then(() => setSelected(null)); } }),
-    state.data?.summary.can_approve && h(RequestList, { title: "Inbox Persetujuan Cuti / Izin", items: state.data.inbox, busy: state.busy,
+      onCancel: (id, reason) => { void state.run(() => cancelLeave(id, reason)).then((ok) => { if (ok) setSelected(null); }); } }),
+    state.data?.summary.can_approve && h(RequestList, { title: "Inbox Persetujuan Cuti / Izin", items: state.data.inbox, busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); },
-      onDecide: (id, action, body) => { void state.run(() => decideLeave(id, action, body)).then(() => setSelected(null)); } }),
+      onDecide: (id, action, body) => state.run(() => decideLeave(id, action, body)) }),
     selected && h(RequestList, { title: "Detail Pengajuan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));
 }

@@ -9,6 +9,7 @@ export function DepositsWorkspace() {
   const [suggestions, setSuggestions] = useState<Array<Record<string, unknown>>>([]);
   const [refunds, setRefunds] = useState<{ ready: Array<{ employee_id?: string; full_name: string; balance: number }>; pending_finance: Array<{ employee_id?: string; full_name: string; balance: number }> }>({ ready: [], pending_finance: [] });
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [section, setSection] = useState<"deposits" | "loans" | "refunds">("deposits");
   const [query, setQuery] = useState("");
@@ -17,22 +18,24 @@ export function DepositsWorkspace() {
   const [loan, setLoan] = useState({ employee_id: "", principal_amount: "", repayment_type: "installment", installment_count: "5", installment_amount: "", start_period: "", note: "" });
   const [account, setAccount] = useState({ employee_id: "", amount_per_period: "", status: "active", start_period: "", note: "" });
   async function reload() {
+    setLoading(true);
     const [a, b, c, d] = await Promise.all([depositsApi.ledgers(), depositsApi.suggestions(), depositsApi.refundCandidates(), hcga.employeeOptions()]);
-    if (a.error || b.error || c.error) { setMessage(a.error?.message || b.error?.message || c.error?.message || "Data belum tersedia."); return; }
+    if (a.error || b.error || c.error) { setMessage(a.error?.message || b.error?.message || c.error?.message || "Data belum tersedia."); setLoading(false); return; }
     setLedger(a.data); setSuggestions(b.data || []); setRefunds(c.data || { ready: [], pending_finance: [] });
     setEmployees((d.data?.items || []) as typeof employees);
+    setLoading(false);
   }
   useEffect(() => { void reload(); }, []);
   async function perform(action: () => Promise<{ error: { message: string } | null }>, success: string) {
     setBusy(true); setMessage(""); try { const result = await action(); if (result.error) { setMessage(result.error.message); return false; } setMessage(success); await reload(); return true; } finally { setBusy(false); }
   }
   const matches = (row: { employee_no?: string; full_name?: string }) => `${row.employee_no || ""} ${row.full_name || ""}`.toLocaleLowerCase("id-ID").includes(query.toLocaleLowerCase("id-ID"));
-  return <div className="payroll-page"><div className="employee-titlebar"><div><p className="eyebrow">MANAJEMEN KEUANGAN</p><h1>Kasbon &amp; Deposit</h1><p>Saldo, kasbon, penyesuaian, dan pengembalian deposit</p></div></div>
+  return <div className="payroll-page"><div className="employee-titlebar"><div><p className="eyebrow">KONTROL POTONGAN KARYAWAN</p><h1>Kasbon &amp; Saldo Deposit</h1><p>Kasbon dicatat satu kali di master ini; payroll hanya mengambil cicilan periode yang sah.</p></div><div className="title-actions"><button type="button" className="outline-action" disabled={loading || busy} onClick={() => void reload()}>Perbarui laporan</button><button type="button" className="primary-action" onClick={() => setSection("loans")}>+ Tambah Kasbon</button></div></div>
     {message && <div className="request-feedback" role="status">{message}</div>}
-    <div className="payroll-rule-highlight"><span>SALDO DEPOSIT</span><strong>{money(ledger?.deposit_total)}</strong><p>Perubahan saldo dan angsuran diproses oleh aturan PostgreSQL.</p></div>
+    <div className="payroll-rule-highlight"><span>SALDO DEPOSIT</span><strong>{loading ? "Memuat…" : ledger ? money(ledger.deposit_total) : "—"}</strong><p>Saldo dan angsuran mengikuti catatan keuangan yang berlaku.</p></div>
     <div className="payroll-tabs" role="tablist" aria-label="Kasbon dan deposit"><button type="button" role="tab" aria-selected={section === "deposits"} className={section === "deposits" ? "active" : ""} onClick={() => setSection("deposits")}>Deposit</button><button type="button" role="tab" aria-selected={section === "loans"} className={section === "loans" ? "active" : ""} onClick={() => setSection("loans")}>Kasbon</button><button type="button" role="tab" aria-selected={section === "refunds"} className={section === "refunds" ? "active" : ""} onClick={() => setSection("refunds")}>Pengembalian</button></div>
     <label className="payroll-search">Cari karyawan<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nama atau nomor karyawan" /></label>
-    {section === "deposits" && <section className="standalone-v17-panel"><h2>Akun deposit</h2><div className="payroll-table-scroll"><table><thead><tr><th>Karyawan</th><th>Status</th><th>Setoran per periode</th><th>Saldo</th></tr></thead><tbody>{ledger?.deposits.filter(matches).map((row, i) => <tr key={i}><td>{row.employee_no} · {row.full_name}</td><td>{row.status}</td><td>{money(row.amount_per_period)}</td><td>{money(row.balance)}</td></tr>)}</tbody></table></div>
+    {section === "deposits" && <section className="standalone-v17-panel"><h2>Akun deposit</h2><div className="payroll-table-scroll"><table><thead><tr><th>Karyawan</th><th>Status</th><th>Setoran per periode</th><th>Saldo</th></tr></thead><tbody>{ledger?.deposits.filter(matches).map((row, i) => <tr key={i}><td>{row.employee_no} · {row.full_name}</td><td><span className={`status-pill ${row.status}`}>{row.status}</span></td><td>{money(row.amount_per_period)}</td><td>{money(row.balance)}</td></tr>)}</tbody></table></div>{!loading && ledger?.deposits.filter(matches).length === 0 && <p>Tidak ada akun deposit untuk filter ini.</p>}
       <h3>Atur akun deposit</h3><form className="payroll-adjustment" onSubmit={(e) => { e.preventDefault(); void perform(() => depositsApi.setAccount({ p_employee_id: account.employee_id, p_amount_per_period: Number(account.amount_per_period), p_status: account.status, p_start_period: account.start_period || null, p_note: account.note || null }), "Akun deposit tersimpan."); }}><select required value={account.employee_id} onChange={(e) => setAccount({ ...account, employee_id: e.target.value })}><option value="">Pilih karyawan</option>{employees.map((x) => <option key={x.id} value={x.id}>{x.employee_no} · {x.full_name}</option>)}</select><input required type="number" min="0" placeholder="Setoran per periode" value={account.amount_per_period} onChange={(e) => setAccount({ ...account, amount_per_period: e.target.value })} /><select value={account.status} onChange={(e) => setAccount({ ...account, status: e.target.value })}><option value="active">Aktif</option><option value="excluded">Dikecualikan</option></select><input type="date" value={account.start_period} onChange={(e) => setAccount({ ...account, start_period: e.target.value })} /><input placeholder="Catatan" value={account.note} onChange={(e) => setAccount({ ...account, note: e.target.value })} /><button disabled={busy}>Simpan</button></form>
     </section>}
     {section === "loans" && <section className="standalone-v17-panel"><h2>Kasbon aktif</h2><div className="payroll-table-scroll"><table><thead><tr><th>Referensi</th><th>Karyawan</th><th>Pokok</th><th>Sisa</th></tr></thead><tbody>{ledger?.loans.filter(matches).map((row, i) => <tr key={i}><td>{row.reference_no}</td><td>{row.employee_no} · {row.full_name}</td><td>{money(row.principal_amount)}</td><td>{money(row.balance)}</td></tr>)}</tbody></table></div>

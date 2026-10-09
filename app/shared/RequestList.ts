@@ -2,9 +2,10 @@ import { createElement as h, Fragment, useState } from "react";
 import type { OperationRequest, Decision } from "../api/client.ts";
 import { formValues } from "./operations.ts";
 
-export function RequestList({ title, items, busy, onDetail, onDecide, onCancel }: {
+export function RequestList({ title, items, busy, error, onDetail, onDecide, onCancel }: {
   title: string; items: OperationRequest[]; busy: boolean; onDetail: (id: string) => void;
-  onDecide?: (id: string, action: "approve" | "reject", body: Decision) => void;
+  error?: string;
+  onDecide?: (id: string, action: "approve" | "reject", body: Decision) => Promise<boolean>;
   onCancel?: (id: string, reason: string) => void;
 }) {
   const isDetail = title.startsWith("Detail");
@@ -37,10 +38,11 @@ export function RequestList({ title, items, busy, onDetail, onDecide, onCancel }
       onMouseDown: (event: { stopPropagation(): void }) => event.stopPropagation(),
       onSubmit: (event: Parameters<typeof formValues>[0]) => {
         const values = formValues(event);
-        onDecide?.(decision.request.id, decision.action, { note: values.note, takeover_reason: values.takeover_reason });
-        setDecision(null);
+        void onDecide?.(decision.request.id, decision.action, { note: values.note, takeover_reason: values.takeover_reason })
+          .then((ok) => { if (ok) setDecision(null); });
       } }, h("h2", {}, decision.action === "approve" ? "Setujui pengajuan" : "Tolak pengajuan"),
       h("p", {}, `${decision.request.request_no} · ${decision.request.title}`),
+      error && h("p", { role: "alert", className: "request-feedback" }, error),
       h("label", {}, "Catatan keputusan", h("textarea", { name: "note", maxLength: 5000 })),
       decision.request.takeover_required && h("label", {}, "Alasan ambil alih HCGA", h("textarea", { name: "takeover_reason", required: true, maxLength: 5000 })),
       h("div", { className: "standalone-attendance-actions" },

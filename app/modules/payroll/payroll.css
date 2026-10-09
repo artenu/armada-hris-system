@@ -29,6 +29,8 @@
 .standalone-v17-app .payroll-overview-card strong{font-size:19px;color:#132238;overflow-wrap:anywhere}
 .standalone-v17-app .payroll-table-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .standalone-v17-app .payroll-table-heading p{margin:5px 0 0;color:#64748b;font-size:13px}
+.standalone-v17-app .payroll-row-actions{display:flex;gap:6px;align-items:center}
+.standalone-v17-app .payroll-row-actions button{white-space:nowrap;min-height:34px;padding:6px 10px}
 .standalone-v17-app .payroll-report-filters label,.standalone-v17-app .payroll-search{display:grid;gap:5px;color:#475569;font-size:12px}
 .standalone-v17-app .payroll-tabs{border-bottom:1px solid #dce6e3;padding-bottom:7px}
 .standalone-v17-app .payroll-tabs button{border-radius:9px;padding:9px 15px}

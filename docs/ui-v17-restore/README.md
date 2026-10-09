@@ -2,6 +2,8 @@
 
 Pembaruan parity dan modularisasi 7 Oktober 2026: [laporan finalisasi](final-parity-2026-10-07.md).
 
+Pembaruan frontend-only Phase 4.5 pada 9 Oktober 2026: [audit dan validasi browser](phase45-audit-2026-10-09.md) serta [gap UI yang tersisa](phase45-gaps-2026-10-09.md).
+
 ## Sumber pembanding
 
 Sumber tampilan adalah `LegacyHome` di `app/LegacyHome.tsx`, `app/globals.css`, `app/v1466.css`, dan modul V17.37 yang sudah dipisah per domain. Referensi login diambil dari mode legacy lokal pada viewport 1365×768 dan 390×844. Semua request browser ke host selain localhost diblokir saat mengambil referensi; Supabase production tidak diakses.
@@ -25,7 +27,7 @@ UI asli memakai **topbar dan navigasi bawah pada mobile**, bukan sidebar permane
 - Dashboard standalone: [admin desktop](standalone-dashboard-desktop.png), [admin mobile](standalone-dashboard-mobile.png), dan [karyawan](standalone-employee-dashboard.png).
 - Tabel dan modal: [direktori karyawan](standalone-directory-desktop.png) dan [modal rekrutmen](standalone-recruitment-modal.png).
 
-Dashboard legacy yang terautentikasi tidak difoto karena memerlukan Supabase production. Perbandingan dashboard didasarkan pada komponen dan CSS V17.37 di snapshot lokal. Ringkasan standalone hanya menampilkan data yang tersedia dari Node API; beberapa widget V17.37, seperti people radar dan grafik kehadiran organisasi, belum dapat dipulihkan tanpa endpoint standalone tambahan. Modul yang belum dimigrasikan, misalnya Payroll dan Pengumuman, tetap berada di kode legacy dan tidak ditampilkan dalam mode standalone.
+Dashboard legacy yang terautentikasi tidak difoto karena memerlukan Supabase production. Perbandingan dashboard didasarkan pada komponen dan CSS V17.37 di snapshot lokal. Ringkasan standalone hanya menampilkan data yang tersedia dari Node API; beberapa widget V17.37, seperti people radar dan grafik kehadiran organisasi, belum dapat dipulihkan tanpa endpoint standalone tambahan. Payroll dan Deposit/Kasbon kini tampil di mode standalone melalui Node API; Pengumuman masih berada di kode legacy.
 
 ## Validasi lokal
 

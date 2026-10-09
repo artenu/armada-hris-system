@@ -39,8 +39,8 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
     h("button", { className: "primary-action", disabled: state.busy || !types.length }, "Kirim Request")),
     h(RequestList, { title: "Riwayat Layanan Saya", items: (state.data?.own ?? []).filter((request) => request.type_code !== "LEAVE"), busy: state.busy,
       onDetail: (id) => { void detail(id, false); } })),
-    reviewer && h(RequestList, { title: "Inbox Layanan HCGA", items: state.data?.inbox ?? [], busy: state.busy,
+    reviewer && h(RequestList, { title: "Inbox Layanan HCGA", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); },
-      onDecide: (id, action, body) => { void state.run(() => decideRequest(id, action, body)).then(() => setSelected(null)); } }),
+      onDecide: (id, action, body) => state.run(() => decideRequest(id, action, body)) }),
     selected && h(RequestList, { title: "Detail Layanan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));
 }

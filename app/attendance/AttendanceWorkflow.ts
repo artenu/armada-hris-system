@@ -45,9 +45,7 @@ export function AttendanceWorkflow({ reviewer, onAuthError }: { reviewer: boolea
     h("label", {}, "Alasan koreksi", h("textarea", { name: "reason", required: true, minLength: 5, maxLength: 5000 })),
     h("button", { className: "primary-action", disabled: state.busy }, "Kirim Koreksi")),
     h(RequestList, { title: "Koreksi Saya", items: state.data?.own ?? [], busy: state.busy, onDetail: (id) => { void detail(id, false); } }),
-    reviewer && h(RequestList, { title: "Inbox Koreksi HCGA", items: state.data?.inbox ?? [], busy: state.busy,
-      onDetail: (id) => { void detail(id, true); }, onDecide: (id, action, body) => {
-        void state.run(() => decideCorrection(id, action, body)).then(() => setSelected(null));
-      } }),
+    reviewer && h(RequestList, { title: "Inbox Koreksi HCGA", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,
+      onDetail: (id) => { void detail(id, true); }, onDecide: (id, action, body) => state.run(() => decideCorrection(id, action, body)) }),
     selected && h(RequestList, { title: "Detail Koreksi", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));
 }

@@ -7,14 +7,14 @@ import { StandaloneProfileView } from "./StandaloneProfileView";
 import { EmployeeDirectoryWorkspace } from "../employee/EmployeeDirectoryWorkspace";
 import { canViewDirectory } from "./StandaloneNavigation";
 import { StandaloneTopbar } from "../shell/StandaloneTopbar";
-import { StandaloneDashboard, type DashboardSummary } from "../dashboard/StandaloneDashboard";
+import { StandaloneDashboard } from "../dashboard/StandaloneDashboard";
+import { emptyDashboardSummary, loadDashboardSummary } from "../dashboard/api/dashboard";
 import { AttendanceWorkflow } from "../attendance/AttendanceWorkflow";
 import { LeaveWorkflow } from "../leave/LeaveWorkflow";
 import { RequestWorkflow } from "../requests/RequestWorkflow";
 import { StandaloneAttendance } from "./StandaloneAttendance";
 import { Phase2Workspace, phase2Screens, type Phase2Screen } from "../shared/Phase2Workspace";
 import { hcga, type Capabilities } from "../api/hcga.ts";
-import { getRequests } from "../api/requests.ts";
 import { payrollApi } from "../modules/payroll/api/payroll.ts";
 import { PayrollWorkspace } from "../modules/payroll/components/PayrollWorkspace.tsx";
 import { PayslipWorkspace } from "../modules/payroll/components/PayslipWorkspace.tsx";
@@ -60,7 +60,7 @@ export default function StandaloneAuthShell() {
   const [showPassword, setShowPassword] = useState(false);
   const [caps, setCaps] = useState<Capabilities | null>(null);
   const [payrollReportGrants, setPayrollReportGrants] = useState<string[]>([]);
-  const [dashboardSummary, setDashboardSummary] = useState<DashboardSummary>({ employees: null, pending: null, attendance: null, latestPayroll: null });
+  const [dashboardSummary, setDashboardSummary] = useState(emptyDashboardSummary);
 
   useEffect(() => {
     let mounted = true;
@@ -96,20 +96,7 @@ export default function StandaloneAuthShell() {
     if (!user || user.must_change_password) return;
     let active = true;
     const reviewer = canViewDirectory(user);
-    Promise.allSettled([
-      reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 20 }) : Promise.resolve(null),
-      reviewer ? getRequests(true) : Promise.resolve(null),
-      standaloneAuthClient.getAttendanceToday(),
-      payrollApi.slips(),
-    ]).then(([employees, requests, attendance, slips]) => {
-      if (!active) return;
-      setDashboardSummary({
-        employees: employees.status === "fulfilled" ? employees.value?.total ?? null : null,
-        pending: requests.status === "fulfilled" ? requests.value?.items.filter((item) => ["submitted", "in_review"].includes(item.status)).length ?? null : null,
-        attendance: attendance.status === "fulfilled" ? attendance.value.status || "Belum absen" : null,
-        latestPayroll: slips.status === "fulfilled" && !slips.value.error ? (slips.value.data?.[0] || null) : null,
-      });
-    });
+    void loadDashboardSummary(reviewer).then((summary) => { if (active) setDashboardSummary(summary); });
     return () => { active = false; };
   }, [user?.id, user?.must_change_password]);
 
