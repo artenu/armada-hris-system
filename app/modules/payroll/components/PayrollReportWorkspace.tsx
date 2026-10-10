@@ -35,8 +35,8 @@ export function PayrollReportWorkspace({ director, privileged, grants }: { direc
         director ? payrollApi.directorFinal() : Promise.resolve(null),
       ]);
       if (!active) return;
-      if (result.error) { setMessage(result.error.message); setLoading(false); return; }
       if (director && finalResult && !finalResult.error) setFinal(finalResult.data as Array<Record<string, unknown>> || []);
+      if (result.error) { setMessage(result.error.message); setLoading(false); return; }
       const options = result.data?.items || [];
       setPeriods(options);
       const first = options[0]?.run_id || "";
