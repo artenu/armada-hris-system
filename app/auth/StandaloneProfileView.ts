@@ -36,7 +36,8 @@ function details(employee: Employee): Array<[string, string]> {
   ];
 }
 
-export function StandaloneProfileView({ profile }: { profile: StandaloneProfile }) {
+export function StandaloneProfileView({ profile, summaryOnly = false, verified = false, extraDetails = [] }: {
+  profile: StandaloneProfile; summaryOnly?: boolean; verified?: boolean; extraDetails?: Array<[string, string]> }) {
   const employee = profile.employee;
   if (!employee) return h("div", { className: "ess-empty" }, "Akun ini belum terhubung ke data karyawan. Hubungi HCGA.");
 
@@ -48,14 +49,14 @@ export function StandaloneProfileView({ profile }: { profile: StandaloneProfile 
     h("div", { className: "ess-profile-overview ess-work-summary" },
       ([ ["Nama lengkap", employee.full_name], ["Nomor karyawan", employee.employee_no], ["Perusahaan", employee.company], ["Jabatan", employee.position] ] as const)
         .map(([label, value]) => h("article", { key: label }, h("span", null, label), h("strong", null, display(value))))),
-    h("div", { className: "verified-profile-view" },
+    !summaryOnly && h("div", { className: "verified-profile-view" },
       h("aside", { className: "profile-identity-card" },
         h("div", { className: "profile-photo" }, h("span", null, initials(employee.full_name))),
         h("div", null, h("h2", null, display(employee.full_name)),
           h("p", null, `${display(employee.employee_no)} · ${display(employee.position)}`),
-          h("strong", null, "Data master HCGA"))),
+          h("strong", null, verified ? "Terverifikasi HCGA" : "Data master HCGA"))),
       h("div", { className: "profile-facts" },
-        details(employee).map(([label, value]) => h("article", { key: label }, h("span", null, label), h("b", null, value)))),
+        [...details(employee), ...extraDetails].map(([label, value]) => h("article", { key: label }, h("span", null, label), h("b", null, value)))),
       profile.addresses.length > 0 && h("div", { className: "profile-addresses" },
         profile.addresses.map((address) => h("article", { key: address.address_type },
           h("span", null, address.address_type === "ktp" ? "Alamat KTP" : "Alamat domisili"),

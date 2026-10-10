@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile } from "./apiClient";
-import { StandaloneProfileView } from "./StandaloneProfileView";
+import { ProfileWorkflow, ProfileReviewWorkspace } from "./ProfileWorkflow";
 import { EmployeeDirectoryWorkspace } from "../employee/EmployeeDirectoryWorkspace";
 import { canViewDirectory } from "./StandaloneNavigation";
 import { StandaloneTopbar } from "../shell/StandaloneTopbar";
@@ -24,7 +24,7 @@ import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
 
-type Screen = "loading" | "login" | "landing" | "profile" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen;
+type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
 
 function errorScreen(error: unknown): Screen | null {
@@ -174,6 +174,7 @@ export default function StandaloneAuthShell() {
   const primaryItems: Array<[Screen, string]> = user ? [
     ["landing", "Beranda"],
     ["profile", "Profil Saya"],
+    ...(caps?.hcga ? [["profileReviews", "Verifikasi Profil"] as [Screen, string]] : []),
     ...(reviewer ? [["directory", "Karyawan"] as [Screen, string]] : []),
     ["attendance", reviewer ? "Absensi" : "Absensi Saya"],
     ["leave", "Cuti / Izin"],
@@ -217,7 +218,8 @@ export default function StandaloneAuthShell() {
     <section className="content standalone-v17-content">
       {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>←</button></span></div>}
       {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={reviewer} director={Boolean(caps?.director)} items={primaryItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)} />}
-      {screen === "profile" && (profile ? <StandaloneProfileView profile={profile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
+      {screen === "profile" && (profile ? <ProfileWorkflow profile={profile} onReload={loadProfile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
+      {screen === "profileReviews" && caps?.hcga && <ProfileReviewWorkspace />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
