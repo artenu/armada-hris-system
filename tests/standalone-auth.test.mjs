@@ -102,6 +102,12 @@ test('login sends identifier and password, then /me uses in-memory Bearer token'
   assert.equal(client.hasAccessToken, true);
 });
 
+test('successful DELETE with an empty 200 response does not report a client error', async () => {
+  const { client, calls } = mockedClient({ '/api/recruitment/candidates/test-id': { status: 200 } });
+  assert.equal(await client.requestOperation('/api/recruitment/candidates/test-id', 'DELETE'), undefined);
+  assert.equal(calls[0].init.method, 'DELETE');
+});
+
 test('invalid credentials, MFA and invited errors retain server codes', async () => {
   for (const [code, status] of [['INVALID_CREDENTIALS', 401], ['MFA_REQUIRED', 403], ['INVITED_LOGIN_PENDING_REVIEW', 403]]) {
     const { client } = mockedClient({ '/api/auth/login': { status, body: { error: code } } });

@@ -119,7 +119,9 @@ export class StandaloneAuthClient {
       const body = await response.json().catch(() => ({})) as { error?: string; message?: string };
       throw new AuthApiError(body.error || "REQUEST_FAILED", response.status, typeof body.message === "string" ? body.message : null);
     }
-    return response.status === 204 ? undefined as T : response.json() as Promise<T>;
+    if (response.status === 204) return undefined as T;
+    const body = await response.text();
+    return body ? JSON.parse(body) as T : undefined as T;
   }
 
   async login(identifier: string, password: string): Promise<AuthUser> {
