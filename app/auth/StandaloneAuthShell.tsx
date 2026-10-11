@@ -22,6 +22,7 @@ import { DepositsWorkspace } from "../modules/deposits/components/DepositsWorksp
 import { phase4Screens, type Phase4Screen } from "../modules/payroll/navigation.ts";
 import { isSuperAdmin, v17Screens, type V17Screen } from "../shared/v17Screens.ts";
 import { AttendanceAdminModule } from "../attendance/AttendanceAdminModule.tsx";
+import { MyAttendancePeriodView } from "../attendance/MyAttendancePeriodView.tsx";
 import { AccountsModule } from "../accounts/AccountsModule.tsx";
 import { OrganizationModule } from "../organization/OrganizationModule.tsx";
 import { TaskModule } from "../tasks/TaskModule.tsx";
@@ -243,7 +244,8 @@ export default function StandaloneAuthShell() {
       {screen === "profile" && (profile ? <ProfileWorkflow profile={profile} onReload={loadProfile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
       {screen === "profileReviews" && caps?.hcga && <ProfileReviewWorkspace />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
-      {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
+      {screen === "attendance" && <>{caps?.employee_linked && <MyAttendancePeriodView onCorrection={() => document.querySelector(".standalone-correction-form")?.scrollIntoView({ behavior: "smooth", block: "start" })} />}
+        <StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
       {screen === "accounts" && isSuperAdmin(user) && <AccountsModule />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
