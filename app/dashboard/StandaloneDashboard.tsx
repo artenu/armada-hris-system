@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { AuthUser, StandaloneProfile } from "../auth/apiClient";
 import type { DashboardSummary } from "./api/dashboard";
 import { APP_VERSION_LABEL } from "../version";
+import { peopleRadarApi, type EmploymentReminder, type PeopleRadar } from "./api/peopleRadar";
 
 export function StandaloneDashboard({ user, profile, reviewer, director, items, summary, loading, error, onRetry, onNavigate }: {
   user: AuthUser; profile: StandaloneProfile | null; reviewer: boolean; director: boolean; items: Array<[string, string]>;
@@ -10,6 +11,34 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
 }) {
   const initials = user.full_name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   const [showSalary, setShowSalary] = useState(false);
+  const [radar, setRadar] = useState<PeopleRadar | null>(summary.peopleRadar);
+  const [followup, setFollowup] = useState<EmploymentReminder | null>(null);
+  const [followupAction, setFollowupAction] = useState<"EXTENDED" | "PROMOTED_PERMANENT" | "NOT_RENEWED">("EXTENDED");
+  const [followupNote, setFollowupNote] = useState("");
+  const [followupDate, setFollowupDate] = useState("");
+  const [radarBusy, setRadarBusy] = useState(false);
+  const [radarError, setRadarError] = useState("");
+  useEffect(() => setRadar(summary.peopleRadar), [summary.peopleRadar]);
+  async function refreshRadar() {
+    setRadar(await peopleRadarApi.load());
+  }
+  async function submitFollowup(event: FormEvent) {
+    event.preventDefault(); if (!followup?.contract_id) return;
+    setRadarBusy(true); setRadarError("");
+    try {
+      await peopleRadarApi.followup(followup.contract_id, { action: followupAction,
+        note: followupNote.trim(), new_end_date: followupAction === "EXTENDED" ? followupDate : null });
+      await refreshRadar(); setFollowup(null); setFollowupNote(""); setFollowupDate("");
+    } catch (error) { setRadarError(error instanceof Error ? error.message : "Tindak lanjut belum tersimpan."); }
+    finally { setRadarBusy(false); }
+  }
+  async function confirmPermanent(item: EmploymentReminder) {
+    if (!item.pending_assessment_id || !window.confirm(`Konfirmasi ${item.full_name} menjadi karyawan tetap berdasarkan Assessment yang sudah disetujui?`)) return;
+    setRadarBusy(true); setRadarError("");
+    try { await peopleRadarApi.confirmPermanent(item.employee_id, item.pending_assessment_id); await refreshRadar(); }
+    catch (error) { setRadarError(error instanceof Error ? error.message : "Konfirmasi belum tersimpan."); }
+    finally { setRadarBusy(false); }
+  }
   const latestRequest = summary.myRequests?.slice(0, 3) || [];
   const pendingOwn = summary.myRequests?.filter((request) => ["submitted", "in_review"].includes(request.status)).length;
   const hasKpi = items.some(([screen]) => screen === "kpiSelf" || screen === "kpi");
@@ -46,6 +75,33 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       <article><span>Kehadiran Saya Hari Ini</span><strong className="standalone-status-value">{summary.attendance ?? "—"}</strong><small>Status absensi pribadi</small></article>
       {summary.hcgaAttendance && <article><span>Kehadiran organisasi bulan ini</span><strong>{summary.hcgaAttendance.present}</strong><small>{summary.hcgaAttendance.late} terlambat · {summary.hcgaAttendance.absent} absen · {summary.hcgaAttendance.leave} cuti/izin</small></article>}
     </div>}
+    {reviewer && <section className="panel people-radar"><div className="section-heading compact"><div>
+      <p className="eyebrow">PEOPLE RADAR · 30 HARI</p><h2>Momen penting karyawan</h2></div>
+      <button type="button" onClick={() => onNavigate("directory")}>Buka karyawan</button></div>
+      {radarError && <p role="alert" className="request-feedback">{radarError}</p>}
+      {!radar && <p>Pengingat belum dapat dimuat. <button type="button" onClick={() => void refreshRadar().catch(() => setRadarError("Pengingat belum dapat dimuat."))}>Coba lagi</button></p>}
+      <div className="people-event-list">
+        {radar?.birthdays.map(item => <article key={`birthday-${item.employee_id}`}><i className="birthday">HBD</i><div><b>{item.full_name}</b>
+          <small>Ulang tahun · {item.due_date}</small></div><em>{item.days_remaining === 0 ? "Hari ini" : `H-${item.days_remaining}`}</em></article>)}
+        {radar?.employment_reminders.map(item => <article key={`${item.reminder_type}-${item.employee_id}`}><i className={item.reminder_type} />
+          <div><b>{item.full_name}</b><small>{item.reminder_type === "probation" ? "Probation berakhir" : "Kontrak berakhir"} · {item.due_date}</small></div>
+          <em>{item.days_remaining < 0 ? `Terlambat ${Math.abs(item.days_remaining)} hari` : `H-${item.days_remaining}`}</em>
+          {item.contract_id ? <button type="button" className="radar-followup-btn" disabled={radarBusy} onClick={() => { setFollowup(item); setRadarError(""); }}>Kelola</button>
+            : item.pending_assessment_id ? <button type="button" className="radar-followup-btn confirm" disabled={radarBusy} onClick={() => void confirmPermanent(item)}>Konfirmasi Tetap</button>
+            : <button type="button" className="radar-followup-btn" onClick={() => onNavigate("assessment")}>Nilai</button>}</article>)}
+        {radar && !radar.birthdays.length && !radar.employment_reminders.length && <p className="empty-dashboard-note">Tidak ada ulang tahun, probation, atau kontrak berakhir dalam 30 hari.</p>}
+      </div></section>}
+    {followup && <div className="modal-backdrop" onMouseDown={() => setFollowup(null)}><form className="employee-modal" role="dialog" aria-modal="true" aria-label="Tindak lanjut kontrak"
+      onMouseDown={event => event.stopPropagation()} onSubmit={event => void submitFollowup(event)}>
+      <div className="modal-heading"><div><p className="eyebrow">PEOPLE RADAR</p><h2>Tindak lanjut kontrak</h2><small>{followup.employee_no} · {followup.full_name}</small></div>
+        <button type="button" aria-label="Tutup" onClick={() => setFollowup(null)}>×</button></div>
+      <label>Aksi<select value={followupAction} onChange={event => setFollowupAction(event.target.value as typeof followupAction)}>
+        <option value="EXTENDED">Perpanjang kontrak</option><option value="PROMOTED_PERMANENT">Jadikan tetap</option><option value="NOT_RENEWED">Tidak diperpanjang</option></select></label>
+      {followupAction === "EXTENDED" && <label>Tanggal akhir kontrak baru<input type="date" required value={followupDate} onChange={event => setFollowupDate(event.target.value)} /></label>}
+      <label>Catatan tindak lanjut<textarea required minLength={3} value={followupNote} onChange={event => setFollowupNote(event.target.value)} /></label>
+      {radarError && <p role="alert" className="request-feedback">{radarError}</p>}
+      <div className="modal-actions"><button type="button" onClick={() => setFollowup(null)}>Batal</button><button className="primary-action" disabled={radarBusy}>Simpan</button></div>
+    </form></div>}
     {director && summary.director && <div className="stats" aria-label="Ringkasan Direktur">
       <article><span>Karyawan aktif</span><strong>{summary.director.headcount.active}</strong><small>{summary.director.headcount.direct_reports} bawahan langsung</small></article>
       <article><span>Kehadiran periode KPI</span><strong>{summary.director.attendance.present}</strong><small>{summary.director.attendance.late} terlambat · {summary.director.attendance.absent} absen</small></article>

@@ -3,13 +3,16 @@ import { useEffect, useState } from "react";
 import { payrollApi } from "../api/payroll.ts";
 import type { Payslip } from "../types.ts";
 import { useFocusPolling } from "../../../shared/useFocusPolling.ts";
+import { standaloneAuthClient, type StandaloneProfile } from "../../../auth/apiClient.ts";
+import { PayslipDocument } from "./PayslipDocument.tsx";
+import { downloadPayslipPng } from "./payslipPng.ts";
 
-const money = (value: unknown) => `Rp ${Number(value || 0).toLocaleString("id-ID")}`;
 
 export function PayslipWorkspace() {
   const [rows, setRows] = useState<Payslip[]>([]);
   const [selected, setSelected] = useState("");
   const [showSalary, setShowSalary] = useState(false);
+  const [employee, setEmployee] = useState<StandaloneProfile["employee"]>(null);
   const [message, setMessage] = useState("");
   async function reload() {
     const { data, error } = await payrollApi.slips();
@@ -18,13 +21,16 @@ export function PayslipWorkspace() {
     setRows(next);
     setSelected((current) => next.some((row) => row.result_id === current) ? current : next[0]?.result_id || "");
   }
-  useEffect(() => { void reload(); }, []);
+  useEffect(() => { void reload(); void standaloneAuthClient.getProfile().then(profile => setEmployee(profile.employee)).catch(() => {}); }, []);
   useFocusPolling(reload);
   const slip = rows.find((r) => r.result_id === selected);
-  return <div className="payroll-page"><div className="employee-titlebar"><div><p className="eyebrow">EMPLOYEE SELF-SERVICE</p><h1>Slip Gaji</h1><p>Slip yang telah disetujui untuk akun Anda</p></div></div>
+  return <div className="payroll-page payslip-page">
+    <div className="employee-titlebar"><div><p className="eyebrow">SLIP GAJI</p><h1>Penghasilan saya</h1><p>Proforma tersedia setelah payroll disetujui. Slip final diterbitkan setelah transfer.</p></div>
+      {slip && <div className="payslip-export-actions no-print"><button type="button" className="outline-action" onClick={() => downloadPayslipPng(slip, employee)}>Unduh PNG</button><button type="button" className="outline-action" onClick={() => { setShowSalary(true); requestAnimationFrame(() => requestAnimationFrame(() => window.print())); }}>Cetak / Simpan PDF</button></div>}</div>
     {message && <div className="request-feedback" role="status">{message}</div>}
-    <section className="standalone-v17-panel"><label>Periode <select value={selected} onChange={(e) => { setSelected(e.target.value); setShowSalary(false); }}><option value="">Pilih periode</option>{rows.map((r) => <option key={r.result_id} value={r.result_id}>{r.period_start} – {r.period_end} · {r.status}</option>)}</select></label>
-      {!rows.length && <p>Slip gaji yang disetujui belum tersedia.</p>}
-      {slip && <><button type="button" className="outline-action" onClick={() => setShowSalary(!showSalary)}>{showSalary ? "Sembunyikan nominal" : "Lihat nominal"}</button><div className="payroll-slip-grid">{[["Penghasilan bruto", slip.gross_income], ["PPh21", slip.pph21_amount], ["BPJS Kesehatan", slip.bpjs_health_amount], ["BPJS Ketenagakerjaan", slip.bpjs_employment_amount], ["Deposit", slip.deposit_amount], ["Kasbon", slip.cash_advance], ["Total potongan", slip.total_deduction], ["Gaji bersih", slip.net_pay]].map(([label, value]) => <div key={String(label)}><span>{label}</span><strong>{showSalary ? money(value) : "Rp x.xxx.xxx"}</strong></div>)}</div><p>Transfer: {slip.bank_name || "—"} · {slip.bank_account_masked || "—"}</p></>}
-    </section></div>;
+    {!slip ? <div className="ess-empty">Slip gaji belum tersedia. Slip akan muncul setelah payroll disetujui.</div> : <div className="payslip-layout">
+      <aside className="payslip-history no-print"><h2>Riwayat penghasilan</h2>{rows.map(row => <button type="button" key={row.result_id} className={row.result_id === selected ? "active" : ""} onClick={() => { setSelected(row.result_id); setShowSalary(false); }}><span>{new Date(row.period_end + "T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span><small>{row.status === "paid" ? "Slip gaji terbit" : "Proforma tersedia"}</small></button>)}</aside>
+      <PayslipDocument slip={slip} employee={employee} revealed={showSalary} onReveal={() => setShowSalary(value => !value)} />
+    </div>}
+  </div>;
 }

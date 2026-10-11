@@ -1,9 +1,13 @@
-import { createElement as h, useState, type FormEvent } from "react";
+import { createElement as h, useEffect, useState, type FormEvent } from "react";
 import type { DirectoryEmployee, DirectoryPage, DirectoryQuery, ReferenceKind, ReferenceOption } from "./apiClient";
-import { employeeApi, type EmployeeDetail } from "./employeeApi.ts";
+import { employeeApi, type EmployeeDetail, type EmployeeReport, type EmployeeReportDimension, type EmployeeReportRow } from "./employeeApi.ts";
 import { EmployeeEditor } from "./EmployeeEditor.ts";
 
 export type DirectoryReferences = Record<ReferenceKind, ReferenceOption[]>;
+const reportDimensions: Array<[EmployeeReportDimension, string]> = [
+  ["company", "Perusahaan"], ["department", "Departemen"], ["division", "Divisi"], ["position", "Jabatan"],
+  ["education", "Pendidikan"], ["gender", "Jenis kelamin"], ["employment", "Status kerja"],
+  ["location", "Lokasi kerja"], ["ptkp", "PTKP"], ["status", "Status karyawan"]];
 
 type Props = {
   query: DirectoryQuery; data: DirectoryPage | null; references: DirectoryReferences;
@@ -18,13 +22,48 @@ const statusLabel = (status: DirectoryEmployee["status"]) => status === "active"
 export function StandaloneEmployeeDirectory({ query, data, references, counts, loading, error, denied, onChange, onPage, onRetry }: Props) {
   const [searchDraft, setSearchDraft] = useState(query.search || "");
   const [advanced, setAdvanced] = useState(false);
-  const [selected, setSelected] = useState<DirectoryEmployee | null>(null);
+  const [selected, setSelected] = useState<Pick<DirectoryEmployee, "id" | "full_name" | "employee_no"> | null>(null);
   const [detailData, setDetailData] = useState<EmployeeDetail | null>(null);
   const [detailError, setDetailError] = useState("");
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportDimension, setReportDimension] = useState<EmployeeReportDimension>("company");
+  const [reportGroup, setReportGroup] = useState<string | null>(null);
+  const [reportPage, setReportPage] = useState(1);
+  const [report, setReport] = useState<EmployeeReport | null>(null);
+  const [reportError, setReportError] = useState("");
+  const [reportBusy, setReportBusy] = useState(false);
+  useEffect(() => {
+    if (!reportOpen) return;
+    let active = true; setReportBusy(true); setReportError("");
+    void employeeApi.report(reportDimension, reportGroup, reportPage).then(value => { if (active) setReport(value); })
+      .catch(error => { if (active) setReportError(error instanceof Error ? error.message : "Laporan belum tersedia."); })
+      .finally(() => { if (active) setReportBusy(false); });
+    return () => { active = false; };
+  }, [reportOpen, reportDimension, reportGroup, reportPage]);
+  const exportReport = async () => {
+    if (!report) return;
+    setReportBusy(true); setReportError("");
+    try {
+      const pages = Math.ceil(report.total / 100);
+      if (pages > 200) throw new Error("Hasil terlalu besar untuk ekspor browser. Pilih kelompok terlebih dahulu.");
+      const rows: EmployeeReportRow[] = [];
+      for (let page = 1; page <= pages; page++) rows.push(...(await employeeApi.report(reportDimension, reportGroup, page, 100)).items);
+      const columns: Array<[string, keyof EmployeeReportRow]> = [["NIK","employee_no"],["Nama","full_name"],["Perusahaan","company"],
+        ["Jabatan","position"],["Departemen","department"],["Pendidikan","education_level"],["Jenis Kelamin","gender"],
+        ["Lokasi","work_location"],["Status Kerja","employment_type"],["PTKP","ptkp_code"],["Status","status"]];
+      const cell = (value: unknown) => `"${String(value ?? "").replace(/^([=+\-@])/, "'$1").replaceAll('"', '""')}"`;
+      const csv = [columns.map(([label]) => cell(label)).join(","),
+        ...rows.map(row => columns.map(([,key]) => cell(row[key])).join(","))].join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a"); link.href = url; link.download = `armada-laporan-karyawan-${reportDimension}.csv`;
+      link.click(); URL.revokeObjectURL(url);
+    } catch (error) { setReportError(error instanceof Error ? error.message : "Ekspor belum tersedia."); }
+    finally { setReportBusy(false); }
+  };
   const exportList = async () => {
     setExporting(true); setExportError("");
     try {
@@ -46,7 +85,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     } catch (cause) { setExportError(cause instanceof Error ? cause.message : "Ekspor belum tersedia."); }
     finally { setExporting(false); }
   };
-  const openDetail = (employee: DirectoryEmployee) => {
+  const openDetail = (employee: Pick<DirectoryEmployee, "id" | "full_name" | "employee_no">) => {
     setSelected(employee); setDetailData(null); setDetailError("");
     void employeeApi.detail(employee.id).then((result) => setDetailData(result.employee))
       .catch((cause) => setDetailError(cause instanceof Error ? cause.message : "Detail belum tersedia."));
@@ -120,11 +159,37 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER DATA · TAHAP 1"),
       h("h1", {}, "Database Karyawan"), h("p", {}, "Satu sumber data organisasi dan karyawan Armada Group.")),
       h("div", { className: "employee-master-actions" },
-        h("button", { type: "button", className: "outline-action", disabled: true, title: "Laporan dinamis menunggu API standalone" }, "Laporan Dinamis"),
+        h("button", { type: "button", className: "outline-action", "aria-expanded": reportOpen,
+          onClick: () => setReportOpen(value => !value) }, "Laporan Dinamis"),
         h("button", { type: "button", className: "outline-action", disabled: exporting, onClick: () => void exportList() }, exporting ? "Menyiapkan…" : "Ekspor hasil"),
         h("button", { type: "button", className: "primary-action", onClick: () => setCreating(true) }, "+ Tambah Karyawan"))),
     denied ? h("p", { role: "alert" }, "Akses direktori hanya tersedia untuk admin HCGA dan Super Admin.") :
-      h("div", {}, summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError), h("div", { className: "employee-panel" }, toolbar, filters,
+      h("div", {}, reportOpen && h("section", { className: "employee-report-builder" },
+        h("div", { className: "employee-report-head" }, h("div", {}, h("p", { className: "eyebrow" }, "LAPORAN DINAMIS"),
+          h("h2", {}, "Panggil data karyawan sesuai kebutuhan"), h("p", {}, "Pilih kategori, lalu klik kelompok untuk menampilkan rincian.")),
+          h("div", { className: "employee-report-controls" }, h("label", {}, "Kelompokkan berdasarkan",
+            h("select", { value: reportDimension, onChange: (event: { target: { value: string } }) => {
+              setReportDimension(event.target.value as EmployeeReportDimension); setReportGroup(null); setReportPage(1); } },
+              ...reportDimensions.map(([value,label]) => h("option", { key: value, value }, label)))),
+            h("button", { type: "button", className: "outline-action", disabled: reportBusy, onClick: () => void exportReport() }, "Ekspor hasil"))),
+        reportError && h("p", { role: "alert", className: "request-feedback" }, reportError),
+        reportBusy && h("p", { role: "status" }, "Memuat laporan…"),
+        report && h("div", { className: "employee-report-groups" },
+          h("button", { className: reportGroup === null ? "active" : "", onClick: () => { setReportGroup(null); setReportPage(1); } },
+            h("span", {}, "Semua karyawan"), h("b", {}, report.groups.reduce((sum,item) => sum + item.count,0))),
+          ...report.groups.map(item => h("button", { key: item.label, className: reportGroup === item.label ? "active" : "",
+            onClick: () => { setReportGroup(item.label); setReportPage(1); } }, h("span", {}, item.label), h("b", {}, item.count)))),
+        report && h("div", { className: "employee-report-result" }, h("div", {}, h("b", {}, reportGroup || "Semua karyawan"),
+          h("span", {}, `${report.total} karyawan ditemukan`)),
+          h("div", { className: "employee-report-mini-list" }, ...report.items.map(item => h("button", { key: item.id,
+            onClick: () => openDetail(item) }, h("b", {}, `${item.employee_no} · ${item.full_name}`),
+            h("span", {}, `${item.company} · ${item.position}`))))),
+        report && report.total > report.page_size && h("div", { className: "standalone-directory-pages" },
+          h("button", { type: "button", disabled: reportPage <= 1 || reportBusy, onClick: () => setReportPage(page => page-1) }, "Sebelumnya"),
+          h("span", {}, `Halaman ${reportPage} dari ${Math.ceil(report.total/report.page_size)}`),
+          h("button", { type: "button", disabled: reportPage*report.page_size >= report.total || reportBusy,
+            onClick: () => setReportPage(page => page+1) }, "Berikutnya"))),
+      summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError), h("div", { className: "employee-panel" }, toolbar, filters,
         error && h("div", { role: "alert", className: "request-feedback" }, h("p", {}, error), h("button", { type: "button", onClick: onRetry }, "Coba lagi")),
         table, pages)), detail,
     (creating || editing) && h(EmployeeEditor, { employee: editing ? detailData : null, references,

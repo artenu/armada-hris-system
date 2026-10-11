@@ -13,6 +13,9 @@ export function EmployeeEditor({ employee, references, onClose, onSaved }: {
     employment_type_id: employee?.employment_type_id || "", join_date: employee?.join_date || null,
     work_email: employee?.work_email || null, status: employee?.status || "active",
     inactive_date: employee?.inactive_date || null, note: null,
+    employment_relationship: employee?.employment_relationship === "pkwt" ? "pkwt" : "pkwtt",
+    probation_months: 3, contract_start: null, contract_end: null, contract_no: null,
+    ptkp_code: "TK/0", education_level: employee?.education_level || null,
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -23,10 +26,22 @@ export function EmployeeEditor({ employee, references, onClose, onSaved }: {
       const base = { full_name: draft.full_name, position_id: draft.position_id,
         work_location_id: draft.work_location_id, employment_type_id: draft.employment_type_id,
         join_date: draft.join_date, work_email: draft.work_email };
+      const join = draft.join_date || new Date().toISOString().slice(0, 10);
+      const probationEnd = new Date(`${join}T00:00:00`);
+      probationEnd.setMonth(probationEnd.getMonth() + (draft.probation_months || 3));
+      probationEnd.setDate(probationEnd.getDate() - 1);
+      const probationDate = `${probationEnd.getFullYear()}-${String(probationEnd.getMonth() + 1).padStart(2, "0")}-${String(probationEnd.getDate()).padStart(2, "0")}`;
       const result = employee
         ? await employeeApi.update(employee.id, { ...base, status: draft.status,
-          inactive_date: draft.status === "inactive" ? draft.inactive_date : null, note: draft.note })
-        : await employeeApi.create({ ...base, employee_no: draft.employee_no });
+          inactive_date: draft.status === "inactive" ? draft.inactive_date : null, note: draft.note,
+          education_level: draft.education_level })
+        : await employeeApi.create({ ...base, employee_no: draft.employee_no, join_date: join,
+          employment_relationship: draft.employment_relationship,
+          probation_end: draft.employment_relationship === "pkwtt" ? probationDate : null,
+          contract_start: draft.employment_relationship === "pkwt" ? draft.contract_start : null,
+          contract_end: draft.employment_relationship === "pkwt" ? draft.contract_end : null,
+          contract_no: draft.employment_relationship === "pkwt" ? draft.contract_no : null,
+          ptkp_code: draft.ptkp_code, education_level: draft.education_level });
       onSaved(result.employee);
     } catch (cause) {
       setError(cause instanceof AuthApiError
@@ -54,6 +69,23 @@ export function EmployeeEditor({ employee, references, onClose, onSaved }: {
       select("positions", draft.position_id, "Jabatan", (position_id) => set({ position_id })),
       select("work-locations", draft.work_location_id, "Lokasi kerja", (work_location_id) => set({ work_location_id })),
       select("employment-types", draft.employment_type_id, "Jenis pegawai", (employment_type_id) => set({ employment_type_id })),
+      !employee && h("label", {}, "Hubungan kerja", h("select", { value: draft.employment_relationship,
+        onChange: (event: ChangeEvent<HTMLSelectElement>) => set({ employment_relationship: event.target.value as "pkwtt" | "pkwt" }) },
+        h("option", { value: "pkwtt" }, "PKWTT · mulai Probation"), h("option", { value: "pkwt" }, "PKWT · Karyawan Kontrak"))),
+      !employee && draft.employment_relationship === "pkwtt" && h("label", {}, "Masa probation (bulan)",
+        h("input", { type: "number", min: 1, max: 12, required: true, value: draft.probation_months,
+          onChange: (event: ChangeEvent<HTMLInputElement>) => set({ probation_months: Number(event.target.value) }) })),
+      !employee && draft.employment_relationship === "pkwt" && h("label", {}, "No. kontrak",
+        h("input", { value: draft.contract_no || "", onChange: (event: ChangeEvent<HTMLInputElement>) => set({ contract_no: event.target.value || null }) })),
+      !employee && draft.employment_relationship === "pkwt" && input("Awal Kontrak I", "date", draft.contract_start || "", value => set({ contract_start: value || null }), true),
+      !employee && draft.employment_relationship === "pkwt" && input("Akhir Kontrak I", "date", draft.contract_end || "", value => set({ contract_end: value || null }), true),
+      !employee && h("label", {}, "PTKP", h("select", { value: draft.ptkp_code || "TK/0",
+        onChange: (event: ChangeEvent<HTMLSelectElement>) => set({ ptkp_code: event.target.value }) },
+        ...["TK/0","K/0","K/1","K/2","K/3"].map(value => h("option", { key: value, value }, value)))),
+      h("label", {}, "Pendidikan terakhir", h("select", { value: draft.education_level || "",
+        onChange: (event: ChangeEvent<HTMLSelectElement>) => set({ education_level: event.target.value || null }) },
+        h("option", { value: "" }, "Belum diisi"),
+        ...["SD","SMP","SMA/SMK","D1","D2","D3","D4","S1","S2","S3"].map(value => h("option", { key: value, value }, value)))),
       input("Tanggal masuk", "date", draft.join_date || "", (join_date) => set({ join_date: join_date || null })),
       input("Email kerja", "email", draft.work_email || "", (work_email) => set({ work_email: work_email || null })),
       employee && h("label", {}, "Status", h("select", { value: draft.status,

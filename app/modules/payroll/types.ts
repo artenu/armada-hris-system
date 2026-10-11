@@ -2,5 +2,9 @@ export type PayrollRun = { payroll_run_id: string; period_start: string; period_
 export type PayrollDetail = { id: string; employee_id: string; employee_no: string; full_name: string; company: string; gross_income: number; total_deduction: number; net_pay: number; pph21_amount: number; bpjs_health_amount: number; bpjs_employment_amount: number; deposit_amount: number; cash_advance: number; status: string; workflow_step?: string; reviewed?: boolean; chargeable_late_occurrences?: number };
 export type PayrollOption = { start_date: string; end_date: string; label: string; available: boolean; reason: string };
 export type PayrollWorkspace = { runs: PayrollRun[]; policy: Record<string, unknown> | null; creation_options: PayrollOption[] };
-export type Payslip = { payroll_run_id: string; result_id: string; period_start: string; period_end: string; status: string; gross_income: number; pph21_amount: number; bpjs_health_amount: number; bpjs_employment_amount: number; deposit_amount: number; cash_advance: number; total_deduction: number; net_pay: number; bank_name: string | null; bank_account_masked: string | null };
+export type Payslip = { payroll_run_id: string; result_id: string; period_start: string; period_end: string; status: string; gross_income: number; pph21_amount: number; bpjs_health_amount: number; bpjs_employment_amount: number; deposit_amount: number; cash_advance: number; total_deduction: number; net_pay: number; bank_name: string | null; bank_account_masked: string | null;
+  base_salary?: number; attendance_allowance?: number; fixed_allowance?: number; meal_allowance?: number; attendance_deduction?: number;
+  payable_days?: number; standard_work_days?: number; maternity_leave_days?: number; maternity_pay_amount?: number;
+  regular_pay_amount?: number; regular_pay_days?: number; loan_installment_no?: number; loan_total_installments?: number;
+  loan_principal?: number; loan_balance_after?: number };
 export type PayrollDetailResponse = { run: { id: string; status: string; workflow_step?: string }; details: PayrollDetail[]; overrides: unknown[] };
