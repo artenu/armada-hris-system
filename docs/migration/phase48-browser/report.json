@@ -1,0 +1,207 @@
+{
+  "results": [
+    {
+      "step": "desktop hcga dashboard",
+      "ok": true,
+      "overflow": -15,
+      "modalFits": true
+    },
+    {
+      "step": "desktop hcga pusat absensi",
+      "ok": true,
+      "overflow": -15,
+      "matrixRows": 4,
+      "shiftFits": true,
+      "manualFits": true
+    },
+    {
+      "step": "desktop hcga full profile",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "desktop hcga publish announcement",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "desktop hcga assign task",
+      "ok": true,
+      "overflow": 0,
+      "note": "HCGA has no team; create skipped"
+    },
+    {
+      "step": "desktop hcga topbar bell and menus",
+      "ok": true,
+      "overflow": -15,
+      "screen": "Layanan Saya"
+    },
+    {
+      "step": "desktop employee dashboard",
+      "ok": true,
+      "overflow": -15,
+      "attendanceButtons": 2,
+      "chat": true
+    },
+    {
+      "step": "desktop employee absensi saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "desktop employee penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "desktop employee pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "desktop employee pengaturan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "desktop employee chat",
+      "ok": true,
+      "overflow": -15,
+      "panelFits": true
+    },
+    {
+      "step": "desktop employee leave and requests",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "desktop director dashboard",
+      "ok": true,
+      "overflow": -15,
+      "kpiRows": 3
+    },
+    {
+      "step": "desktop director organisasi",
+      "ok": true,
+      "overflow": -15,
+      "addFormHidden": true
+    },
+    {
+      "step": "desktop director pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "desktop superadmin akun",
+      "ok": true,
+      "overflow": 0,
+      "accounts": 5,
+      "modalFits": true
+    },
+    {
+      "step": "desktop superadmin organisasi",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "mobile hcga dashboard",
+      "ok": true,
+      "overflow": 0,
+      "modalFits": true
+    },
+    {
+      "step": "mobile hcga pusat absensi",
+      "ok": true,
+      "overflow": 0,
+      "matrixRows": 4,
+      "shiftFits": true,
+      "manualFits": true
+    },
+    {
+      "step": "mobile hcga full profile",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile hcga topbar bell and menus",
+      "ok": true,
+      "overflow": 0,
+      "screen": "Layanan Saya"
+    },
+    {
+      "step": "mobile employee dashboard",
+      "ok": true,
+      "overflow": 0,
+      "attendanceButtons": 2,
+      "chat": true
+    },
+    {
+      "step": "mobile employee absensi saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile employee penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile employee pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile employee pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile employee chat",
+      "ok": true,
+      "overflow": 0,
+      "panelFits": true
+    },
+    {
+      "step": "mobile employee leave and requests",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile director dashboard",
+      "ok": true,
+      "overflow": 0,
+      "kpiRows": 3
+    },
+    {
+      "step": "mobile director organisasi",
+      "ok": true,
+      "overflow": 0,
+      "addFormHidden": true
+    },
+    {
+      "step": "mobile director pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "mobile superadmin akun",
+      "ok": true,
+      "overflow": 0,
+      "accounts": 5,
+      "modalFits": true
+    },
+    {
+      "step": "mobile superadmin organisasi",
+      "ok": true,
+      "overflow": 0
+    }
+  ],
+  "supabase": 0,
+  "unexpectedSockets": [],
+  "apiErrors": [],
+  "notFound": [],
+  "failures": [],
+  "exceptions": [],
+  "requests": 2157,
+  "apiCalls": 571
+}
