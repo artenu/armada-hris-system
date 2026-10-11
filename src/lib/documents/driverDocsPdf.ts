@@ -633,8 +633,8 @@ export async function buildDriverGuarantorStatementPdf(input: { driver: DriverDo
   if (y > pageHeight - 55) { doc.addPage(); y = 20; }
   signatureBlock(
     doc, marginX, pageWidth, y,
-    { top: "........................, ........................... 20......", caption: "Yang membuat pernyataan,", name: g?.full_name },
-    { top: "", caption: "Penanggung Jawab Pengemudi", name: g?.full_name, materai: true },
+    { top: "........................, ........................... 20......", caption: "Yang membuat pernyataan,", name: g?.full_name ?? undefined },
+    { top: "", caption: "Penanggung Jawab Pengemudi", name: g?.full_name ?? undefined, materai: true },
   );
 
   drawFooters(doc, marginX, pageWidth, pageHeight);
