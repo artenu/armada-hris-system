@@ -25,6 +25,7 @@ import { AttendanceAdminModule } from "../attendance/AttendanceAdminModule.tsx";
 import { AccountsModule } from "../accounts/AccountsModule.tsx";
 import { OrganizationModule } from "../organization/OrganizationModule.tsx";
 import { TaskModule } from "../tasks/TaskModule.tsx";
+import { AnnouncementModule } from "../announcements/AnnouncementModule.tsx";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
@@ -232,6 +233,7 @@ export default function StandaloneAuthShell() {
       {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
       {screen === "accounts" && isSuperAdmin(user) && <AccountsModule />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
+      {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga} />}
       {screen === "tasks" && caps && <TaskModule myEmployeeId={user.employee_id} adminView={caps.hcga || caps.director} employeeView={caps.employee_linked && !caps.director} canCreateAsAdmin={isSuperAdmin(user)} canSetManager={caps.hcga} />}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
       {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
