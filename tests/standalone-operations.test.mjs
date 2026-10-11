@@ -7,13 +7,26 @@ import { StandaloneAuthClient,AuthApiError } from '../app/api/client.ts';
 import { getSchedule,getCorrections,submitCorrection,correctionDetail,decideCorrection } from '../app/api/attendance.ts';
 import { getLeaveSummary,previewLeave,submitLeave,getLeaveRequests,leaveDetail,cancelLeave,decideLeave } from '../app/api/leave.ts';
 import { getRequestTypes,getRequests,submitRequest,requestDetail,decideRequest } from '../app/api/requests.ts';
-import { AttendanceWorkflow } from '../app/attendance/AttendanceWorkflow.ts';
+import { AttendanceWorkflow, attendancePeriodNavigation } from '../app/attendance/AttendanceWorkflow.ts';
 import { LeaveWorkflow } from '../app/leave/LeaveWorkflow.ts';
 import { RequestWorkflow } from '../app/requests/RequestWorkflow.ts';
 import { RequestList } from '../app/shared/RequestList.ts';
 import { operationMessage } from '../app/shared/operations.ts';
 import { StandaloneNavigation } from '../app/auth/StandaloneNavigation.ts';
 const id='00000000-0000-4000-8000-000000000001';
+test('attendance period navigation orders periods and disables both boundaries',()=>{
+ const periods=[
+  {id:'b',code:'DEV-B',start_date:'2026-10-16',end_date:'2026-10-31',status:'open'},
+  {id:'a',code:'DEV-A',start_date:'2026-10-01',end_date:'2026-10-15',status:'locked'},
+  {id:'c',code:'DEV-C',start_date:'2026-11-01',end_date:'2026-11-15',status:'open'}];
+ const first=attendancePeriodNavigation(periods,'2026-10-06');
+ assert.equal(first.current.code,'DEV-A');assert.equal(first.previous,null);assert.equal(first.next.code,'DEV-B');
+ const middle=attendancePeriodNavigation(periods,'2026-10-20');
+ assert.equal(middle.current.code,'DEV-B');assert.equal(middle.previous.code,'DEV-A');assert.equal(middle.next.code,'DEV-C');
+ const last=attendancePeriodNavigation(periods,'2026-11-05');
+ assert.equal(last.current.code,'DEV-C');assert.equal(last.next,null);
+ assert.equal(attendancePeriodNavigation([], '2026-10-06').current,null);
+});
 function mocked(handler=()=>({body:{items:[]}})) {
  const calls=[];const client=new StandaloneAuthClient('http://localhost:3001',async(url,init)=>{
   calls.push({url,init});const result=handler(url,init,calls);return new Response(JSON.stringify(result.body),{status:result.status??200,headers:{'Content-Type':'application/json'}});

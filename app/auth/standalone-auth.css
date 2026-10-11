@@ -48,6 +48,9 @@
 .standalone-v17-app .standalone-attendance-workflow{display:grid;gap:14px;margin-top:25px}
 .standalone-v17-app .standalone-schedule-picker{grid-template-columns:minmax(170px,240px) auto;align-items:end;max-width:480px;margin:0}
 .standalone-v17-app .standalone-schedule-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.standalone-v17-app .standalone-period-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.standalone-v17-app .standalone-period-navigation span{font-size:12px;font-weight:700;color:#172b47}
+.standalone-v17-app .standalone-period-navigation button:disabled{opacity:.5;cursor:not-allowed}
 .standalone-v17-app .standalone-schedule-overview article{display:grid;gap:6px;padding:17px;border:1px solid #e0e6ef;border-radius:15px;background:#fff}
 .standalone-v17-app .standalone-schedule-overview small{color:#6a788d;font-size:10px;font-weight:800;letter-spacing:.08em}
 .standalone-v17-app .standalone-schedule-overview strong{color:#172b47;font-size:17px}

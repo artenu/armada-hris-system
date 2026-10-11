@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StandaloneProfileView } from '../app/auth/StandaloneProfileView.ts';
+import { normalizeAddress } from '../app/auth/profileAddress.ts';
 import { StandaloneEmployeeDirectory } from '../app/auth/StandaloneEmployeeDirectory.ts';
 import { StandaloneNavigation, canViewDirectory } from '../app/auth/StandaloneNavigation.ts';
 import { AttendanceView, StandaloneAttendance, loadAttendance, attendanceLocation, attendanceMessage } from '../app/auth/StandaloneAttendance.ts';
@@ -13,6 +14,13 @@ import { AttendanceView, StandaloneAttendance, loadAttendance, attendanceLocatio
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
   mfa_required: false, roles: [{ role: 'employee' }] };
+
+test('profile address read model omits address_type from strict draft payload', () => {
+  const address = normalizeAddress({ address_type: 'ktp', street_address: 'DEV Lane', province_code: 'DEV-PROVINCE-01' });
+  assert.deepEqual(Object.keys(address), ['street_address', 'province_code', 'city_code', 'district_code', 'village_code', 'postal_code', 'same_as_ktp']);
+  assert.equal(address.province_code, 'DEV-PROVINCE-01');
+  assert.equal(address.same_as_ktp, false);
+});
 
 test('attendance loads today and own month history through Node only', async () => {
   const today = { date: '2026-10-06', timezone: 'Asia/Jakarta', first_in: null, last_out: null, status: null, shift_name: null };

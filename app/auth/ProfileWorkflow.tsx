@@ -3,9 +3,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AuthApiError, standaloneAuthClient, type StandaloneProfile } from "./apiClient";
 import { StandaloneProfileView } from "./StandaloneProfileView";
+import { normalizeAddress, type ProfileAddress } from "./profileAddress";
 
-type Address = { street_address: string | null; province_code: string | null; city_code: string | null;
-  district_code: string | null; village_code: string | null; postal_code: string | null; same_as_ktp: boolean };
+type Address = ProfileAddress;
 type EditData = { status: string; missing_fields: string[]; verification_note: string | null;
   employee: Record<string, string | null>; addresses: Array<Address & { address_type: string }> };
 type Option = { code: string; name: string; postal_code?: string | null };
@@ -20,7 +20,6 @@ const fields = [
 ] as const;
 const emptyAddress = (): Address => ({ street_address: "", province_code: "", city_code: "",
   district_code: "", village_code: "", postal_code: "", same_as_ktp: false });
-const normalizeAddress = (value?: Address) => ({ ...emptyAddress(), ...value });
 const region = (level: string, parent?: string) => standaloneAuthClient.requestOperation<{ items: Option[] }>(
   `/api/me/profile/regions?${new URLSearchParams({ level, ...(parent ? { parent } : {}) })}`);
 const errorText = (error: unknown, fallback: string) => error instanceof AuthApiError
@@ -119,7 +118,8 @@ export function ProfileWorkflow({ profile, onReload }: { profile: StandaloneProf
 
 type Review = { employee_id: string; employee_no: string; full_name: string; company: string; position: string;
   status: string; employee_submitted_at: string | null; missing_fields: string[]; verification_note: string | null;
-  personal_email: string | null; mobile_phone: string | null; id_number: string | null };
+  personal_email: string | null; mobile_phone: string | null; id_number: string | null;
+  npwp_number: string | null; bpjs_health: string | null; bpjs_employment: string | null };
 export function ProfileReviewWorkspace() {
   const [items, setItems] = useState<Review[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -144,12 +144,16 @@ export function ProfileReviewWorkspace() {
     <p className="eyebrow">HCGA</p><h1>Verifikasi Profil Karyawan</h1><p>Periksa data yang dikirim karyawan.</p></div></div>
     {message && <div className="request-feedback" role="status">{message}</div>}
     <div className="approval-list">{items.length === 0 ? <div className="ess-empty">Belum ada profil menunggu verifikasi.</div> : items.map(row =>
-      <article className="approval-card" key={row.employee_id}><div className="approval-main"><b>{row.full_name} · {row.employee_no}</b>
-        <p>{row.company} · {row.position}</p><small>{row.personal_email} · {row.mobile_phone} · NIK {row.id_number}</small>
+      <article className="approval-card" key={row.employee_id}><div className="approval-main"><b>{row.employee_no} · {row.full_name}</b>
+        <p>{row.position} · {row.company}</p>
+        <div className="profile-review-data">{([
+          ["Email pribadi", row.personal_email], ["Telepon", row.mobile_phone], ["NIK", row.id_number],
+          ["NPWP", row.npwp_number], ["BPJS Kesehatan", row.bpjs_health], ["BPJS TK", row.bpjs_employment]
+        ] as const).map(([label, value]) => <span key={label}>{label}<strong>{value || "Belum diisi"}</strong></span>)}</div>
         <label>Field belum lengkap<input value={missing[row.employee_id] || ""} onChange={event => setMissing(current => ({ ...current, [row.employee_id]: event.target.value }))} placeholder="Pisahkan dengan koma" /></label>
         <label>Catatan HCGA<textarea value={notes[row.employee_id] || ""} onChange={event => setNotes(current => ({ ...current, [row.employee_id]: event.target.value }))} /></label>
-      </div><div className="profile-review-actions"><button disabled={busy} onClick={() => void decide(row.employee_id, "verified_complete")}>Lengkap</button>
-        <button disabled={busy} onClick={() => void decide(row.employee_id, "verified_incomplete")}>Belum lengkap</button>
-        <button disabled={busy} onClick={() => void decide(row.employee_id, "revision_requested")}>Minta revisi</button></div></article>)}</div>
+      </div><div className="profile-review-actions"><button className="approve-button" disabled={busy} onClick={() => void decide(row.employee_id, "verified_complete")}>Verifikasi Lengkap</button>
+        <button className="outline-action" disabled={busy} onClick={() => void decide(row.employee_id, "verified_incomplete")}>Verifikasi dengan Data Kosong</button>
+        <button className="reject-button" disabled={busy} onClick={() => void decide(row.employee_id, "revision_requested")}>Minta Revisi</button></div></article>)}</div>
   </section>;
 }
