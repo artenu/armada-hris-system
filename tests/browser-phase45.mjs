@@ -85,7 +85,7 @@ const groups = {
   'Assessment': 'SDM & Kinerja', 'Assessment Organisasi': 'SDM & Kinerja',
   'KPI Saya': 'SDM & Kinerja', 'Assessment Saya': 'SDM & Kinerja', 'Assessment Organisasi Saya': 'SDM & Kinerja',
   'Absensi': 'Operasional', 'Absensi Saya': 'Operasional', 'Cuti / Izin': 'Operasional', 'Perjalanan Dinas': 'Operasional',
-  'Payroll': 'Keuangan', 'Kasbon & Deposit': 'Keuangan', 'Slip Gaji': 'Keuangan', 'Laporan Payroll': 'Keuangan',
+  'Payroll': 'Keuangan', 'Kasbon & Deposit': 'Keuangan', 'Slip Gaji': 'Keuangan', 'Laporan Payroll': 'Keuangan', 'Laporan Eksekutif': 'Lainnya',
   'Aset Management': 'Aset & Inventaris', 'Inventaris Kantor': 'Aset & Inventaris',
   'Inventaris Karyawan': 'Aset & Inventaris', 'Inventaris Saya': 'Aset & Inventaris', 'Tanda Terima': 'Aset & Inventaris',
   'Layanan Saya': 'Lainnya', 'Profil Saya': 'Lainnya',
@@ -116,9 +116,9 @@ try {
   await send('Page.navigate', { url: baseUrl });
   await until(`!!document.querySelector('input[autocomplete=username]')`);
   const roleMenus = {
-    'dev.employee': ['Profil Saya', 'Absensi Saya', 'Cuti / Izin', 'Layanan Saya', 'Slip Gaji', 'Pelatihan & Pengembangan', 'Perjalanan Dinas'],
-    'dev.hcga': ['Karyawan', 'Absensi', 'Cuti / Izin', 'Layanan Saya', 'Rekrutmen', 'HCGA Command Center', 'Inventaris Karyawan', 'Pelatihan & Pengembangan', 'Payroll', 'Kasbon & Deposit', 'Aset Management'],
-    'dev.director': ['Perjalanan Dinas', 'KPI', 'Assessment', 'Laporan Payroll'],
+    'dev.employee': ['Profil Saya', 'Absensi Saya', 'Layanan Saya', 'Slip Gaji', 'Pelatihan & Pengembangan', 'Perjalanan Dinas'],
+    'dev.hcga': ['Karyawan', 'Absensi', 'Persetujuan', 'Layanan Saya', 'Rekrutmen', 'HCGA Command Center', 'Inventaris Karyawan', 'Pelatihan & Pengembangan', 'Payroll', 'Kasbon & Deposit', 'Aset Management'],
+    'dev.director': ['Perjalanan Dinas', 'KPI', 'Assessment', 'Laporan Eksekutif'],
   };
   for (const [role, labels] of Object.entries(roleMenus)) {
     await fill('input[autocomplete=username]', role);
@@ -176,7 +176,7 @@ try {
       if (role === 'dev.hcga' && label === 'Rekrutmen') await screenshot('phase45-recruitment-desktop.png');
     }
     await viewport(390, 844);
-    const mobileLabels = role === 'dev.hcga' ? ['Karyawan', 'Absensi', 'Payroll', 'Kasbon & Deposit', 'Rekrutmen', 'Aset Management'] : role === 'dev.employee' ? ['Absensi Saya', 'Cuti / Izin', 'Slip Gaji', 'Pelatihan & Pengembangan'] : ['KPI', 'Assessment'];
+    const mobileLabels = role === 'dev.hcga' ? ['Karyawan', 'Absensi', 'Payroll', 'Kasbon & Deposit', 'Rekrutmen', 'Aset Management'] : role === 'dev.employee' ? ['Absensi Saya', 'Layanan Saya', 'Slip Gaji', 'Pelatihan & Pengembangan'] : ['KPI', 'Assessment'];
     for (const label of mobileLabels) {
       roleResult.mobile[label] = await navigate(label);
       if (role === 'dev.hcga' && label === 'Payroll') await screenshot('phase45-payroll-mobile.png');

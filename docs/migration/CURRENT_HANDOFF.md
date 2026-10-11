@@ -4,66 +4,89 @@ Updated 2026-10-11. Read the root and child `AGENTS.md` first; this file is the 
 
 ## Phase
 
-**Phase 4.8 complete; integration promoted to `main`; post-integration functional closure complete.** The four former business-decision rows are implemented and verified. **Phase 5 (historical storage) has not been started.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 (historical storage) has not been started.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
 
 ## Branches
 
 | Branch | Worktree | Role |
 | --- | --- | --- |
-| `main` | `C:\ArmadaSystem\ASS` | **Verified baseline**: fast-forwarded to the integration checkpoint `415b544`, then the closure commits |
-| `integration/v17-functional-baseline-20261011` | — | `415b544` (now contained in `main`) |
-| `ui-v17-parity-20261009` | `C:\ArmadaSystem\ASS-ui-v17-parity-20261009` | `2c4d837` (merged) |
+| `frontend-finalization-20261011` | `C:\ArmadaSystem\ASS` | **Current work**: `main` (`d5e8a93`) plus the frontend finalization commits. Not merged into `main`. |
+| `main` | — | `d5e8a93`: verified functional baseline (integration + closure, migrations 001–031) |
+| `ui-v17-parity-20261009` | `C:\ArmadaSystem\ASS-ui-v17-parity-20261009` | `2c4d837` (merged earlier) |
 
-Nothing has been pushed. The UI worktree's `node_modules` is a junction to the frontend `node_modules` in `C:\ArmadaSystem\ASS`. The integration merge `c325f02` kept main's backend tree and the UI branch's frontend; migrations 001–031 are unique and ordered.
+Nothing has been pushed. Fast-forward `main` to the finalization branch after review.
 
-## Post-integration closure (migration 031, applied to `armada_ass_dev` only)
+## Frontend architecture (finalization)
 
-| Feature | Decision | Implementation |
-| --- | --- | --- |
-| Account ↔ employee linking | No login-time auto-link | Runtime EXECUTE on `claim_employee_account` revoked. `POST /api/accounts/:id/employee-link` (Super Admin) → `api_link_account_to_employee`: a login/work email mismatch needs `confirm_identity`; suspended/disabled accounts, already-linked accounts or employees and inactive employees are rejected; audited `account_employee_link_verified`. |
-| Login email change | Admin-only, no employee self-service, no OTP | `PUT /api/accounts/:id/email` (Super Admin) → `api_change_login_email`: validated and unique; changes the login email only (`employees.work_email` unchanged); revokes all refresh sessions; audited `account_login_email_change`. |
-| Chat presence | No realtime dependency | `POST /api/me/presence` (authenticated, every 60 s while the tab is visible) → `api_touch_presence` writes `app_users.last_seen_at` (at most every 30 s). `GET /api/me/chat/coworkers` → `api_my_chat_coworkers` adds `last_seen_at` and `online` (seen within 2 minutes). |
-| WhatsApp QR | Local generation | `app/shared/whatsappQr.ts`: V17 `whatsappUrl()` normalization; QR rendered with `qrcode` in the V17 ID-card slot. No third-party QR service. |
+```
+app/                 framework routes only: layout.tsx, page.tsx, rekrutmen/{biodata,test}/[token]/page.tsx
+src/features/<m>/    business modules with their components/, api/, types.ts, utils.ts
+                     (accounts, announcements, approvals, assessment, attendance, chat, dashboard,
+                      deposits, employee, fleet, hcga, inventory, kpi, leave, office-vehicle,
+                      organization, payroll, profile, recruitment, requests, settings, tasks,
+                      training, travel)
+src/layouts/         StandaloneAuthShell, StandaloneTopbar, Phase2Workspace, navigation/ (menus, portal mode)
+src/lib/             api/ (HTTP client and shared endpoint clients), documents/ (PDF/DOCX), utilities
+src/hooks/           useWorkflow, useFocusPolling, useNotificationCenter, usePresenceHeartbeat
+src/components/      RequestList, PdfBiodataViewer
+src/styles/          globals.css (V17), v1466.css (V17), standalone-auth.css
+src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app/page.tsx and
+                     recruitment route pages may import it (architecture test)
+```
+
+- Imports were rewritten by resolving every target file, with 0 unresolved.
+- Tailwind scans `app/` and `src/` explicitly; the built CSS is byte-identical to `main`.
+- Fleet, Recruitment and Office Vehicle top-level types, helpers, icons and panels moved unchanged into feature files. `RecruitmentModule` went from 2256 to 575 lines, `OfficeVehicleModule` from 1585 to 1157, `FleetModule` from 3758 to 3102.
+- Two dead files were removed.
+
+## V17 UI parity changes
+
+- **Portals:**
+  - HCGA admins with an employee record can switch between "Portal Karyawan" and "Mode Admin".
+  - Admin, employee and Director menus follow V17 `LegacyHome.tsx:6070-6094`.
+  - Own-record screens are hidden for accounts without an employee record.
+  - The Director report is labelled "Laporan Eksekutif".
+- **Persetujuan:** a V17 approval queue covering leave decisions, the service inbox and HCGA profile verification, replacing the separate "Verifikasi Profil" menu. The bell opens it.
+- **Header:** V17 profile menu (portal switch, Pengaturan Akun, Keluar, with icons and captions), SVG chevron, and nav item/group badges.
+- **Layanan Saya:** the catalog opens on Cuti / Izin with the dedicated leave form and includes Koreksi Kehadiran, as in V17. The separate "Cuti / Izin" menu was removed. The generic catalog still excludes both types, as before.
+- **Employee dashboard:** the V17 profile submit banner, using the V17 completion formula.
 
 ## Verification
 
-- **DEV API E2E:** 31/31.
-  - HCGA and employee get 403 on the link and email routes.
-  - Rejected: conflicting link, suspended account, relink to another employee, duplicate or invalid email.
-  - Identity confirmation is required on an email mismatch.
-  - Audit rows are written and sessions revoked.
-  - The old email returns 401 and the new email logs in.
-  - Cross-employee profile access returns 403.
-  - Presence goes online → offline → online. Chat send and read still work. Anonymous heartbeat returns 401.
-- **Browser** (standalone confirmed before any login; Supabase hosts blocked): 13/13 steps.
-  - Super Admin: link with the mismatch confirmation; conflicting link rejected; login email change.
-  - Renamed account: logs in with the new email; opens its own profile; the ID-card QR decodes to the normalized `wa.me` number; no admin menus.
-  - Employee: heartbeat 200; coworker Online → "Terakhir aktif 5 menit lalu"; chat message sent.
-  - Network: 0 Supabase HTTP/WebSocket, 0 unexpected WebSockets, 0 HTTP 404, 0 API errors, 0 page exceptions.
-  - Evidence: `docs/migration/closure-evidence/`.
-- **Backend:** 34 files / **302/302**. `GET /health` → `armada_ass_dev` / `armada_app_dev`.
-- **Frontend:** **59/59**. TypeScript shows only the 4 historical errors (`driverDocsPdf.ts`, `FleetModule.tsx` ×2, `LegacyHome.tsx`).
-- **Builds:** cPanel standalone and Vinext pass; 0 Supabase-host references in the cPanel bundle. `git diff --check` clean.
-- **DEV data:** the E2E runs left synthetic records in `armada_ass_dev`. They are employees `DEV-CL-*`/`DEV-UI-*` and accounts `dev.closure.*`/`dev.ui.*`/`dev.unlinked.*@example.test`. They appear in DEV chat contacts and can be deleted or deactivated if they get in the way.
+- **Browser** (standalone login confirmed before every sign-in; Supabase hosts blocked): 195/195 steps.
+  - Coverage: every menu item for employee, HCGA (both portals), Director and Super Admin at 1365×768 and 390×844, plus the profile menus, Persetujuan, the Karyawan detail modal, the Layanan Saya leave form and mobile nav panels.
+  - Draft-profile banner checked with a fresh synthetic employee.
+  - Network: 0 Supabase HTTP/WebSocket, 0 404s, 0 API errors, 0 exceptions, 0 px overflow.
+  - Evidence: `docs/migration/finalization-browser/`.
+- **Frontend:** **67/67** (adds the architecture and UI-parity tests).
+- **Backend:** **302/302**, unchanged.
+- **TypeScript:** 0 errors outside `src/legacy/v17`; 3 pre-existing errors remain inside the frozen snapshot.
+- **Builds:** cPanel standalone and Vinext pass; 0 Supabase-host references in the cPanel bundle. Hooks lint: 0 errors. `git diff --check` clean.
+- **Earlier closure evidence** (account linking, login email, presence, QR): `docs/migration/closure-evidence/`.
+- **DEV data:** synthetic records from the E2E runs remain in `armada_ass_dev`: employees `DEV-CL-*`/`DEV-UI-*`/`DEV-BN-*` and accounts `dev.closure.*`/`dev.ui.*`/`dev.unlinked.*`/`dev.banner.*@example.test`.
 
 ## Feature matrix
 
-264 rows: 246 COMPLETE · 10 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 4 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
+267 rows: 252 COMPLETE · 10 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 1 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
 
 | Metric | Value |
 | --- | --- |
-| Functional implementation | 246/260 = 94.6% |
+| Functional implementation | 252/263 = 95.8% |
 | Historical storage | 41.2% |
-| Visual parity (by row) | 98.5% |
-| Browser-exercised rows | 20.4% desktop / 17.7% mobile |
+| Visual parity (by row) | 99.6% (not a pixel comparison) |
+| Browser-exercised rows | 22.1% desktop / 19.4% mobile (every menu screen was opened; the column counts row-specific actions) |
 | Formal UAT | 0% |
 | Production cutover | not done |
 
-No product decisions remain open for the functional baseline. The remaining 14 non-complete rows are 10 BLOCKED_STORAGE (Phase 5) and 4 VISUAL_ONLY.
+## Remaining
 
-## Storage (Phase 5)
-
-Still BLOCKED_STORAGE: historical employee photos, training materials, travel files/photos, fleet documents, office-vehicle photos, payroll accountability files and announcement attachments. New uploads work via Node storage.
+- **Unverified pixel parity (1 VISUAL_ONLY row).** Screens rebuilt for standalone (shell, dashboards, Profil Saya, Absensi Saya, Layanan Saya, Persetujuan) were compared with the V17 source structure, not with authenticated V17 screenshots. Such screenshots would need V17 production access.
+- **Known small differences.**
+  - No unread announcement or KPI nav badges, because there is no standalone counter.
+  - Persetujuan cards use the standalone inbox list.
+  - An unlinked Super Admin has no Layanan Saya or Perjalanan Dinas, because those backends need an employee record.
+- **Oversized components.** `FleetModule.tsx` (one 3083-line component), `OfficeVehicleModule.tsx`, `TravelModule.tsx` and `EmployeeInventoryModule.tsx` are V17 ports whose single component body holds all state. Splitting them further needs module-level UAT coverage first.
+- **Phase 5:** historical storage (10 BLOCKED_STORAGE rows).
 
 ## Running locally
 
@@ -76,9 +99,10 @@ Still BLOCKED_STORAGE: historical employee photos, training materials, travel fi
 
 ## Next recommended action
 
-1. Start Phase 5 historical storage from `main` (not started automatically).
-2. Then run formal UAT, followed by the cutover plan.
-3. Migration 031 must be applied to any other environment through the normal reviewed migration process; production was not touched.
+1. Review `frontend-finalization-20261011`, then fast-forward `main`.
+2. Run formal UAT on the standalone frontend: role walkthroughs and same-data visual sign-off.
+3. Start Phase 5 historical storage (not started automatically).
+4. Apply migration 031 to any other environment through the reviewed migration process; production was not touched.
 
 ## Safety constraints
 
