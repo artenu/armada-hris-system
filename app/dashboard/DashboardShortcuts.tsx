@@ -9,8 +9,8 @@ const V17_TO_STANDALONE: Record<string, string> = { Persetujuan: "Layanan Saya",
 const map = (labels: string[]) => labels.map(label => V17_TO_STANDALONE[label] ?? label);
 const storageKey = (userId: string) => `armada-dashboard-shortcuts:${userId}`;
 
-export function DashboardShortcuts({ userId, portal, items, onNavigate }: {
-  userId: string; portal: "employee" | "director" | "admin"; items: Array<[string, string]>; onNavigate: (screen: string) => void;
+export function DashboardShortcuts({ userId, portal, items, onNavigate, pendingCount = 0 }: {
+  userId: string; portal: "employee" | "director" | "admin"; items: Array<[string, string]>; onNavigate: (screen: string) => void; pendingCount?: number;
 }) {
   const labels = items.filter(([screen]) => screen !== "landing").map(([, label]) => label);
   const screenFor = new Map(items.map(([screen, label]) => [label, screen]));
@@ -32,12 +32,15 @@ export function DashboardShortcuts({ userId, portal, items, onNavigate }: {
     const next = [...customShortcuts]; [next[current], next[target]] = [next[target], next[current]]; persist(next);
   };
   const admin = portal !== "employee";
+  // V17 admin home subtitles.
+  const subtitle = (item: string) => item === "Absensi" ? "Laporan kehadiran & koreksi" : item === "Payroll" ? "Proses, revisi & slip" : item === "Karyawan" ? "Biodata & terminasi"
+    : item === V17_TO_STANDALONE.Persetujuan ? `${pendingCount} menunggu` : "Buka modul";
   return <section className={`dashboard-shortcuts ${admin ? "admin" : "employee"}`}>
     <div className="shortcut-heading"><div><p className="eyebrow">{admin ? "AKSES PALING SERING" : "SHORTCUT SAYA"}</p><h2>{admin ? "Shortcut saya" : "Akses sekali klik"}</h2>
       <small>Shortcut bawaan terkunci. Shortcut pilihan dapat dipasang, dilepas, dan diurutkan.</small></div>
       <button type="button" className="shortcut-manage" onClick={() => setEditorOpen(value => !value)}>{editorOpen ? "Selesai" : "Atur Shortcut"}</button></div>
     <div className="shortcut-grid">{shortcuts.map((item, index) => <article className={`shortcut-card ${fixed.includes(item) ? "fixed" : ""}`} key={item}>
-      <button className="shortcut-open" onClick={() => onNavigate(screenFor.get(item)!)}><i>{item.slice(0, 1)}</i><span>{item}</span><b>→</b></button>
+      <button className="shortcut-open" onClick={() => onNavigate(screenFor.get(item)!)}><i>{item.slice(0, 1)}</i><span>{item}{admin && <small>{subtitle(item)}</small>}</span><b>→</b></button>
       {fixed.includes(item) ? <span className="shortcut-lock" title="Shortcut bawaan" aria-label="Shortcut bawaan"><i aria-hidden="true" /></span>
         : editorOpen ? <div className="shortcut-order"><button type="button" disabled={index <= fixed.length} onClick={() => move(item, -1)} aria-label={`Geser ${item} ke kiri`}>←</button>
           <button type="button" disabled={index === shortcuts.length - 1} onClick={() => move(item, 1)} aria-label={`Geser ${item} ke kanan`}>→</button>

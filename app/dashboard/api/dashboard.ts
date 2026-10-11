@@ -6,6 +6,7 @@ import { peopleRadarApi, type PeopleRadar } from "./peopleRadar.ts";
 import { essApi, type BirthdayToday, type PortalSettings } from "../../api/ess.ts";
 import { tasksApi } from "../../api/tasks.ts";
 import type { AttendanceToday } from "../../auth/apiClient.ts";
+import type { DashboardAttendanceDetail } from "../AttendanceWidgets.tsx";
 
 export type DashboardSummary = {
   employees: number | null;
@@ -26,12 +27,16 @@ export type DashboardSummary = {
   photoUrl: string | null;
   birthdays: BirthdayToday[];
   newTaskCount: number;
+  attendanceDetail: DashboardAttendanceDetail | null;
+  submittedProfiles: number;
+  inactiveEmployees: number | null;
 };
 
 export const emptyDashboardSummary = (): DashboardSummary => ({
   employees: null, pending: null, attendance: null, attendanceCount: null,
   lastAttendance: null, myRequests: null, latestPayroll: null, hcgaAttendance: null, director: null, peopleRadar: null,
   today: null, attendanceItems: null, portal: null, photoUrl: null, birthdays: [], newTaskCount: 0,
+  attendanceDetail: null, submittedProfiles: 0, inactiveEmployees: null,
 });
 
 export async function loadDashboardSummary(reviewer: boolean, director: boolean, myEmployeeId: string | null = null): Promise<DashboardSummary> {
@@ -39,20 +44,25 @@ export async function loadDashboardSummary(reviewer: boolean, director: boolean,
   const date = (value: Date) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
   const start = date(new Date(today.getFullYear(), today.getMonth(), 1));
   const ess = essApi();
-  const [employees, inbox, attendance, history, requests, slips, hcgaAttendance, directorData, peopleRadar, portal, photo, birthdays, tasks] = await Promise.allSettled([
+  const [employees, inbox, attendance, history, requests, slips, hcgaAttendance, directorData, peopleRadar, portal, photo, birthdays, tasks, attendanceDetail, profiles, inactive] = await Promise.allSettled([
     reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 1 }) : Promise.resolve(null),
     reviewer ? getRequests(true) : Promise.resolve(null),
     standaloneAuthClient.getAttendanceToday(),
     standaloneAuthClient.getAttendanceHistory(start, date(today)),
     getRequests(false),
     payrollApi.slips(),
-    reviewer ? standaloneAuthClient.requestOperation<DashboardSummary["hcgaAttendance"]>("/api/dashboard/hcga-attendance") : Promise.resolve(null),
-    director ? standaloneAuthClient.requestOperation<DashboardSummary["director"]>("/api/dashboard/director-summary") : Promise.resolve(null),
+    // Superseded by /api/dashboard/attendance-detail (V17 active-period chart).
+    Promise.resolve(null),
+    // Directors load the V17 workspace in DirectorDashboard (/api/dashboard/director).
+    Promise.resolve(null),
     reviewer ? peopleRadarApi.load() : Promise.resolve(null),
     ess.portalSettings(),
     myEmployeeId ? ess.profilePhotoLink() : Promise.resolve(null),
     ess.birthdaysToday(),
     myEmployeeId ? tasksApi().workspace() : Promise.resolve(null),
+    reviewer || director ? standaloneAuthClient.requestOperation<DashboardAttendanceDetail>("/api/dashboard/attendance-detail") : Promise.resolve(null),
+    reviewer ? standaloneAuthClient.requestOperation<{ items: Array<{ status: string }> }>("/api/profile-reviews") : Promise.resolve(null),
+    reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 1, status: "inactive" }) : Promise.resolve(null),
   ]);
   const attendanceItems = history.status === "fulfilled" ? history.value.items : null;
   const newestAttendance = attendanceItems?.reduce<AttendanceItem | null>((latest, item) =>
@@ -75,6 +85,9 @@ export async function loadDashboardSummary(reviewer: boolean, director: boolean,
     portal: portal.status === "fulfilled" ? portal.value.data : null,
     photoUrl: photo.status === "fulfilled" ? photo.value?.data?.url ?? null : null,
     birthdays: birthdays.status === "fulfilled" ? birthdays.value.data ?? [] : [],
+    attendanceDetail: attendanceDetail.status === "fulfilled" ? attendanceDetail.value : null,
+    submittedProfiles: profiles.status === "fulfilled" ? profiles.value?.items.filter(item => item.status === "submitted").length ?? 0 : 0,
+    inactiveEmployees: inactive.status === "fulfilled" ? inactive.value?.total ?? null : null,
     newTaskCount: tasks.status === "fulfilled" ? (tasks.value?.data?.tasks ?? []).filter(task => task.assignee_id === myEmployeeId && task.status === "assigned").length : 0,
   };
 }

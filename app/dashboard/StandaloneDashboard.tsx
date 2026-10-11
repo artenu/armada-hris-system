@@ -5,6 +5,8 @@ import type { DashboardSummary } from "./api/dashboard";
 import { APP_VERSION_LABEL } from "../version";
 import { peopleRadarApi, type EmploymentReminder, type PeopleRadar } from "./api/peopleRadar";
 import { DashboardShortcuts } from "./DashboardShortcuts.tsx";
+import { DirectorDashboard } from "./DirectorDashboard.tsx";
+import { HcgaAttendanceChart, attendancePercent } from "./AttendanceWidgets.tsx";
 import { standaloneAuthClient } from "../auth/apiClient";
 import { attendanceLocation } from "../auth/StandaloneAttendance";
 
@@ -75,6 +77,8 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
   const latestRequest = summary.myRequests?.slice(0, 3) || [];
   const pendingOwn = summary.myRequests?.filter((request) => ["submitted", "in_review"].includes(request.status)).length;
   const hasKpi = items.some(([screen]) => screen === "kpiSelf" || screen === "kpi");
+  // V17: Directors always see the executive workspace (isEmployeePortal is false).
+  if (director) return <DirectorDashboard onNavigate={onNavigate} photoUrl={summary.photoUrl} attendanceDetail={summary.attendanceDetail} />;
   return <section className={reviewer || director ? "standalone-admin-home" : `ess-home theme-${theme} ${compact ? "compact" : ""}`}>
     {reviewer || director ? <div className={`exec-hero ${director ? "theme-director" : "theme-admin"}`}><div className="exec-hero-photo">{summary.photoUrl ? <img src={summary.photoUrl} alt="Foto profil" /> : initials}</div>
       <div className="exec-hero-copy"><small>{director ? "Executive workspace" : new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</small>
@@ -101,7 +105,7 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       {!summary.birthdays.some(person => person.is_me) && onBirthdayWish && <button onClick={onBirthdayWish}>Ucapkan Selamat</button>}</section>}
     {loading && <p>Memuat dashboard pribadi…</p>}
     {error && <div role="alert" className="request-feedback">{error} <button type="button" onClick={onRetry}>Coba lagi</button></div>}
-    <DashboardShortcuts userId={user.id} portal={director ? "director" : reviewer ? "admin" : "employee"} items={items} onNavigate={onNavigate} />
+    <DashboardShortcuts userId={user.id} portal={reviewer ? "admin" : "employee"} items={items} onNavigate={onNavigate} pendingCount={(summary.pending ?? 0) + summary.submittedProfiles} />
     {summary.newTaskCount > 0 && <button className="new-task-alert" onClick={() => onNavigate("tasks")}><span>{summary.newTaskCount}</span>
       <div><b>Anda memiliki {summary.newTaskCount} tugas baru</b><small>Buka Penugasan untuk membaca instruksi dari atasan.</small></div><strong>Lihat tugas →</strong></button>}
     {!reviewer && !director && <><div className="ess-summary-grid" aria-label="Ringkasan saya">
@@ -114,12 +118,12 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       <article className="ess-request-card"><p className="eyebrow">PENGAJUAN TERBARU</p><h2>Status layanan</h2>{latestRequest.length ? latestRequest.map((request) => <div key={request.id}><span>{request.type_name}</span><b>{request.title}</b><em className={`request-status ${request.status}`}>{request.status}</em></div>) : <p>{summary.myRequests ? "Belum ada pengajuan." : "Status pengajuan belum tersedia."}</p>}<button type="button" className="outline-action" onClick={() => onNavigate("requests")}>Buat Pengajuan</button></article>
     </div></>}
     {reviewer && <div className="stats" aria-label="Ringkasan utama">
-      <article><span>Total Karyawan</span><strong>{summary.employees ?? "—"}</strong><small>Karyawan terdaftar</small></article>
-      <article><span>Menunggu Persetujuan</span><strong>{summary.pending ?? "—"}</strong><small>Inbox layanan HCGA</small></article>
-      <article><span>Kehadiran Saya Hari Ini</span><strong className="standalone-status-value">{summary.attendance ?? "—"}</strong><small>Status absensi pribadi</small></article>
-      {summary.hcgaAttendance && <article><span>Kehadiran organisasi bulan ini</span><strong>{summary.hcgaAttendance.present}</strong><small>{summary.hcgaAttendance.late} terlambat · {summary.hcgaAttendance.absent} absen · {summary.hcgaAttendance.leave} cuti/izin</small></article>}
+      <article><span>Total Karyawan</span><strong>{summary.employees ?? "—"}</strong>
+        <small>{summary.employees === null || summary.inactiveEmployees === null ? "Karyawan terdaftar" : `${summary.employees - summary.inactiveEmployees} aktif · ${summary.inactiveEmployees} nonaktif`}</small></article>
+      <article><span>Menunggu Persetujuan</span><strong>{summary.pending === null ? "—" : summary.pending + summary.submittedProfiles}</strong><small className="warning">Data langsung dari workflow</small></article>
+      <article><span>Kehadiran Hari Ini</span><strong>{summary.attendanceDetail ? `${attendancePercent(summary.attendanceDetail.rows)}%` : "—"}</strong><small>Periode operasional aktif</small></article>
     </div>}
-    {reviewer && <section className="panel people-radar"><div className="section-heading compact"><div>
+    {reviewer && <div className="dashboard-intelligence-grid"><section className="panel people-radar"><div className="section-heading compact"><div>
       <p className="eyebrow">PEOPLE RADAR · 30 HARI</p><h2>Momen penting karyawan</h2></div>
       <button type="button" onClick={() => onNavigate("directory")}>Buka karyawan</button></div>
       {radarError && <p role="alert" className="request-feedback">{radarError}</p>}
@@ -134,7 +138,8 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
             : item.pending_assessment_id ? <button type="button" className="radar-followup-btn confirm" disabled={radarBusy} onClick={() => void confirmPermanent(item)}>Konfirmasi Tetap</button>
             : <button type="button" className="radar-followup-btn" onClick={() => onNavigate("assessment")}>Nilai</button>}</article>)}
         {radar && !radar.birthdays.length && !radar.employment_reminders.length && <p className="empty-dashboard-note">Tidak ada ulang tahun, probation, atau kontrak berakhir dalam 30 hari.</p>}
-      </div></section>}
+      </div></section>
+      <HcgaAttendanceChart detail={summary.attendanceDetail} /></div>}
     {followup && <div className="modal-backdrop" onMouseDown={() => setFollowup(null)}><form className="employee-modal" role="dialog" aria-modal="true" aria-label="Tindak lanjut kontrak"
       onMouseDown={event => event.stopPropagation()} onSubmit={event => void submitFollowup(event)}>
       <div className="modal-heading"><div><p className="eyebrow">PEOPLE RADAR</p><h2>Tindak lanjut kontrak</h2><small>{followup.employee_no} · {followup.full_name}</small></div>
@@ -146,10 +151,5 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       {radarError && <p role="alert" className="request-feedback">{radarError}</p>}
       <div className="modal-actions"><button type="button" onClick={() => setFollowup(null)}>Batal</button><button className="primary-action" disabled={radarBusy}>Simpan</button></div>
     </form></div>}
-    {director && summary.director && <div className="stats" aria-label="Ringkasan Direktur">
-      <article><span>Karyawan aktif</span><strong>{summary.director.headcount.active}</strong><small>{summary.director.headcount.direct_reports} bawahan langsung</small></article>
-      <article><span>Kehadiran periode KPI</span><strong>{summary.director.attendance.present}</strong><small>{summary.director.attendance.late} terlambat · {summary.director.attendance.absent} absen</small></article>
-      <article><span>Menunggu persetujuan</span><strong>{summary.director.pending_requests}</strong><small>Pengajuan yang ditugaskan kepada Direktur</small></article>
-    </div>}
   </section>;
 }
