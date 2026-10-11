@@ -2,9 +2,6 @@ import { createElement as h, useEffect, useState, type FormEvent } from "react";
 import type { DirectoryEmployee, DirectoryPage, DirectoryQuery, ReferenceKind, ReferenceOption } from "./apiClient";
 import { employeeApi, type EmployeeDetail, type EmployeeReport, type EmployeeReportDimension, type EmployeeReportRow } from "./employeeApi.ts";
 import { EmployeeEditor } from "./EmployeeEditor.ts";
-import { EmployeeProfileEditor, buildEmployeeBiodata } from "../employee/EmployeeProfileEditor.tsx";
-import { employeeProfileApi } from "../api/employeeProfile.ts";
-import PdfBiodataViewer from "../PdfBiodataViewer.tsx";
 
 export type DirectoryReferences = Record<ReferenceKind, ReferenceOption[]>;
 const reportDimensions: Array<[EmployeeReportDimension, string]> = [
@@ -18,11 +15,13 @@ type Props = {
   loading: boolean; error: string; denied: boolean;
   onChange: (patch: Partial<DirectoryQuery>) => void;
   onPage: (page: number) => void; onRetry: () => void;
+  /** V17 HCGA "Profil Karyawan" and biodata PDF, provided by the TSX workspace. */
+  onFullProfile?: (id: string) => void; onBiodata?: (id: string) => void; biodataBusy?: boolean;
 };
 
 const statusLabel = (status: DirectoryEmployee["status"]) => status === "active" ? "Aktif" : status === "inactive" ? "Nonaktif" : "Cuti";
 
-export function StandaloneEmployeeDirectory({ query, data, references, counts, loading, error, denied, onChange, onPage, onRetry }: Props) {
+export function StandaloneEmployeeDirectory({ query, data, references, counts, loading, error, denied, onChange, onPage, onRetry, onFullProfile, onBiodata, biodataBusy = false }: Props) {
   const [searchDraft, setSearchDraft] = useState(query.search || "");
   const [advanced, setAdvanced] = useState(false);
   const [selected, setSelected] = useState<Pick<DirectoryEmployee, "id" | "full_name" | "employee_no"> | null>(null);
@@ -33,20 +32,6 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const [reportOpen, setReportOpen] = useState(false);
-  const [fullProfileId, setFullProfileId] = useState<string | null>(null);
-  const [biodata, setBiodata] = useState<{ title: string; blobUrl: string; fileName: string } | null>(null);
-  const [biodataBusy, setBiodataBusy] = useState(false);
-  // V17: the employee name opened the biodata PDF built from the full HCGA profile.
-  const openBiodata = async (id: string) => {
-    setBiodataBusy(true); setDetailError("");
-    const { data: full, error: loadError } = await employeeProfileApi().load(id);
-    try {
-      if (loadError || !full) throw new Error(loadError?.message || "Biodata belum tersedia.");
-      const blob = await buildEmployeeBiodata(full.profile);
-      setBiodata({ title: `Biodata — ${full.profile.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${full.profile.full_name.replace(/s+/g, "_")}.pdf` });
-    } catch (cause) { setDetailError(cause instanceof Error ? cause.message : "Gagal menyiapkan PDF biodata."); }
-    finally { setBiodataBusy(false); }
-  };
   const [reportDimension, setReportDimension] = useState<EmployeeReportDimension>("company");
   const [reportGroup, setReportGroup] = useState<string | null>(null);
   const [reportPage, setReportPage] = useState(1);
@@ -171,12 +156,9 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
         ...detailData.addresses.map((address) => [`Alamat ${address.address_type}`, [address.street_address, address.village, address.district, address.city, address.province, address.postal_code].filter(Boolean).join(", ")]),
       ] as Array<[string, string | null]>).map(([label, value]) => h("div", { key: label }, h("span", {}, label), h("strong", {}, value || "—")))),
       detailData && h("div", { className: "modal-actions" },
-        h("button", { type: "button", className: "outline-action", disabled: biodataBusy, onClick: () => void openBiodata(detailData.id) }, biodataBusy ? "Menyiapkan PDF…" : "Biodata PDF"),
+        onBiodata && h("button", { type: "button", className: "outline-action", disabled: biodataBusy, onClick: () => onBiodata(detailData.id) }, biodataBusy ? "Menyiapkan PDF…" : "Biodata PDF"),
         h("button", { type: "button", className: "outline-action", onClick: () => { setSelected(null); setEditing(true); } }, "Edit karyawan"),
-        h("button", { type: "button", className: "primary-action", onClick: () => { setSelected(null); setFullProfileId(detailData.id); } }, "Profil Lengkap"))));
-  const biodataViewer = biodata && h(PdfBiodataViewer, { title: biodata.title, blobUrl: biodata.blobUrl, fileName: biodata.fileName,
-    onClose: () => { URL.revokeObjectURL(biodata.blobUrl); setBiodata(null); } });
-  if (fullProfileId) return h(EmployeeProfileEditor, { employeeId: fullProfileId, references, onBack: () => setFullProfileId(null), onSaved: onRetry });
+        onFullProfile && h("button", { type: "button", className: "primary-action", onClick: () => { setSelected(null); onFullProfile(detailData.id); } }, "Profil Lengkap"))));
 
   return h("section", { className: "employee-master standalone-directory" },
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER DATA · TAHAP 1"),
@@ -214,7 +196,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
             onClick: () => setReportPage(page => page+1) }, "Berikutnya"))),
       summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError), h("div", { className: "employee-panel" }, toolbar, filters,
         error && h("div", { role: "alert", className: "request-feedback" }, h("p", {}, error), h("button", { type: "button", onClick: onRetry }, "Coba lagi")),
-        table, pages)), detail, biodataViewer,
+        table, pages)), detail,
     (creating || editing) && h(EmployeeEditor, { employee: editing ? detailData : null, references,
       onClose: () => { setCreating(false); setEditing(false); },
       onSaved: () => { setCreating(false); setEditing(false); setSelected(null); setDetailData(null); onRetry(); } }));

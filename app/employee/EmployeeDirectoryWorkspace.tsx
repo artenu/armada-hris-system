@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { AuthApiError, standaloneAuthClient, type DirectoryPage, type DirectoryQuery, type ReferenceKind } from "../auth/apiClient";
 import { StandaloneEmployeeDirectory, type DirectoryReferences } from "../auth/StandaloneEmployeeDirectory";
+import { EmployeeProfileEditor, buildEmployeeBiodata } from "./EmployeeProfileEditor.tsx";
+import { employeeProfileApi } from "../api/employeeProfile.ts";
+import PdfBiodataViewer from "../PdfBiodataViewer.tsx";
 
 const referenceKinds: ReferenceKind[] = ["companies", "departments", "divisions", "positions", "work-locations", "employment-types"];
 const emptyReferences = (): DirectoryReferences => ({ companies: [], departments: [], divisions: [], positions: [], "work-locations": [], "employment-types": [] });
@@ -16,6 +19,20 @@ export function EmployeeDirectoryWorkspace({ onAuthError }: { onAuthError: (erro
   const [error, setError] = useState("");
   const [denied, setDenied] = useState(false);
   const [reload, setReload] = useState(0);
+  const [fullProfileId, setFullProfileId] = useState<string | null>(null);
+  const [biodata, setBiodata] = useState<{ title: string; blobUrl: string; fileName: string } | null>(null);
+  const [biodataBusy, setBiodataBusy] = useState(false);
+  // V17: the employee name opened the biodata PDF built from the full HCGA profile.
+  async function openBiodata(id: string) {
+    setBiodataBusy(true);
+    try {
+      const { data: full, error: loadError } = await employeeProfileApi().load(id);
+      if (loadError || !full) throw new Error(loadError?.message || "Biodata belum tersedia.");
+      const blob = await buildEmployeeBiodata(full.profile);
+      setBiodata({ title: `Biodata — ${full.profile.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${full.profile.full_name.replace(/s+/g, "_")}.pdf` });
+    } catch (cause) { window.alert(cause instanceof Error ? cause.message : "Gagal menyiapkan PDF biodata."); }
+    finally { setBiodataBusy(false); }
+  }
 
   useEffect(() => {
     let active = true;
@@ -55,7 +72,12 @@ export function EmployeeDirectoryWorkspace({ onAuthError }: { onAuthError: (erro
     });
   }
 
-  return <StandaloneEmployeeDirectory query={query} data={data} references={references} counts={counts}
-    loading={loading} error={error} denied={denied} onChange={changeQuery}
-    onPage={(page) => setQuery((current) => ({ ...current, page }))} onRetry={() => setReload((value) => value + 1)} />;
+  if (fullProfileId) return <EmployeeProfileEditor employeeId={fullProfileId} references={references} onBack={() => setFullProfileId(null)} onSaved={() => setReload((value) => value + 1)} />;
+  return <>
+    <StandaloneEmployeeDirectory query={query} data={data} references={references} counts={counts}
+      loading={loading} error={error} denied={denied} onChange={changeQuery}
+      onPage={(page) => setQuery((current) => ({ ...current, page }))} onRetry={() => setReload((value) => value + 1)}
+      onFullProfile={setFullProfileId} onBiodata={(id) => void openBiodata(id)} biodataBusy={biodataBusy} />
+    {biodata && <PdfBiodataViewer title={biodata.title} blobUrl={biodata.blobUrl} fileName={biodata.fileName} onClose={() => { URL.revokeObjectURL(biodata.blobUrl); setBiodata(null); }} />}
+  </>;
 }
