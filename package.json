@@ -10,7 +10,7 @@
     "build": "vinext build",
     "start": "vinext start",
     "test": "npm run build && npm run test:auth",
-    "test:auth": "node --experimental-strip-types --test tests/standalone-auth.test.mjs tests/standalone-operations.test.mjs tests/standalone-phase2.test.mjs tests/standalone-phase3.test.mjs tests/standalone-phase4.test.mjs",
+    "test:auth": "node --experimental-strip-types --test tests/standalone-auth.test.mjs tests/standalone-operations.test.mjs tests/standalone-phase2.test.mjs tests/standalone-phase3.test.mjs tests/standalone-phase4.test.mjs tests/standalone-phase48.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },
