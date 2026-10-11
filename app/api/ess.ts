@@ -21,7 +21,7 @@ export function essApi(client: StandaloneAuthClient = standaloneAuthClient) {
     savePreferences: endpoint<PortalPreferences>(client, "PUT", "/api/me/portal-preferences"),
     setPreferredName: endpoint<string>(client, "PUT", "/api/me/preferred-name"),
     birthdaysToday: endpoint<BirthdayToday[]>(client, "GET", "/api/me/birthdays-today"),
-    profilePhotoLink: () => toResult(client.requestOperation<FileLink>("/api/me/profile-photo-link")),
+    profilePhotoLink: () => toResult(client.requestOperation<{ url: string | null }>("/api/me/profile-photo-link")),
     uploadProfilePhoto: (file: File) => toResult(client.uploadOperation<{ path: string }>("/api/me/profile-photo", file, file.name)),
     chatCoworkers: endpoint<ChatCoworker[]>(client, "GET", "/api/me/chat/coworkers"),
     chatMessages: (peerId: string) => toResult(client.requestOperation<{ result: ChatMessage[] }>(`/api/me/chat/${enc(peerId)}/messages`).then(body => body.result)),

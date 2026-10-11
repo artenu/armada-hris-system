@@ -25,15 +25,16 @@ const region = (level: string, parent?: string) => standaloneAuthClient.requestO
 const errorText = (error: unknown, fallback: string) => error instanceof AuthApiError
   ? error.detail || error.code : error instanceof Error ? error.message : fallback;
 
-function AddressFields({ label, value, onChange }: { label: string; value: Address; onChange: (value: Address) => void }) {
+export function AddressFields({ label, value, onChange, loadRegion = region }: { label: string; value: Address; onChange: (value: Address) => void;
+  loadRegion?: (level: string, parent?: string) => Promise<{ items: Option[] }> }) {
   const [provinces, setProvinces] = useState<Option[]>([]);
   const [cities, setCities] = useState<Option[]>([]);
   const [districts, setDistricts] = useState<Option[]>([]);
   const [villages, setVillages] = useState<Option[]>([]);
-  useEffect(() => { void region("provinces").then(x => setProvinces(x.items)); }, []);
-  useEffect(() => { if (value.province_code) void region("cities", value.province_code).then(x => setCities(x.items)); }, [value.province_code]);
-  useEffect(() => { if (value.city_code) void region("districts", value.city_code).then(x => setDistricts(x.items)); }, [value.city_code]);
-  useEffect(() => { if (value.district_code) void region("villages", value.district_code).then(x => setVillages(x.items)); }, [value.district_code]);
+  useEffect(() => { void loadRegion("provinces").then(x => setProvinces(x.items)); }, []);
+  useEffect(() => { if (value.province_code) void loadRegion("cities", value.province_code).then(x => setCities(x.items)); }, [value.province_code]);
+  useEffect(() => { if (value.city_code) void loadRegion("districts", value.city_code).then(x => setDistricts(x.items)); }, [value.city_code]);
+  useEffect(() => { if (value.district_code) void loadRegion("villages", value.district_code).then(x => setVillages(x.items)); }, [value.district_code]);
   function select(key: "province_code" | "city_code" | "district_code" | "village_code", choices: Option[]) {
     const next = { province_code: ["city_code", "district_code", "village_code"], city_code: ["district_code", "village_code"],
       district_code: ["village_code"], village_code: [] }[key];
