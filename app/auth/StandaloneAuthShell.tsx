@@ -27,7 +27,7 @@ import { AccountsModule } from "../accounts/AccountsModule.tsx";
 import { OrganizationModule } from "../organization/OrganizationModule.tsx";
 import { TaskModule } from "../tasks/TaskModule.tsx";
 import { AnnouncementModule } from "../announcements/AnnouncementModule.tsx";
-import { SettingsModule } from "../settings/SettingsModule.tsx";
+import { SettingsModule, promptPreferredName } from "../settings/SettingsModule.tsx";
 import { EmployeeChat, type EmployeeChatHandle } from "../chat/EmployeeChat.tsx";
 import { useNotificationCenter } from "../shell/useNotificationCenter.ts";
 import { APP_VERSION_LABEL } from "../version";
@@ -247,7 +247,7 @@ export default function StandaloneAuthShell() {
       {screen === "attendance" && <>{caps?.employee_linked && <MyAttendancePeriodView onCorrection={() => document.querySelector(".standalone-correction-form")?.scrollIntoView({ behavior: "smooth", block: "start" })} />}
         <StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
-      {screen === "accounts" && isSuperAdmin(user) && <AccountsModule />}
+      {screen === "accounts" && isSuperAdmin(user) && <AccountsModule onGreeting={() => promptPreferredName(dashboardSummary.portal?.preferred_name || user.full_name.split(" ")[0], reloadDashboard, (text) => window.alert(text))} />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
       {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga} />}
       {screen === "settings" && caps && (caps.employee_linked || caps.director) && <SettingsModule director={caps.director} displayName={profile?.employee?.full_name || user.full_name}

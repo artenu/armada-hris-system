@@ -46,11 +46,13 @@ export async function loadDashboardSummary(reviewer: boolean, director: boolean,
   const ess = essApi();
   const [employees, inbox, attendance, history, requests, slips, hcgaAttendance, directorData, peopleRadar, portal, photo, birthdays, tasks, attendanceDetail, profiles, inactive] = await Promise.allSettled([
     reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 1 }) : Promise.resolve(null),
-    reviewer ? getRequests(true) : Promise.resolve(null),
-    standaloneAuthClient.getAttendanceToday(),
-    standaloneAuthClient.getAttendanceHistory(start, date(today)),
-    getRequests(false),
-    payrollApi.slips(),
+    // Inbox, self-service attendance, requests and slips need an employee link
+    // (an unlinked Super Admin would only receive EMPLOYEE_NOT_LINKED).
+    reviewer && myEmployeeId ? getRequests(true) : Promise.resolve(null),
+    myEmployeeId ? standaloneAuthClient.getAttendanceToday() : Promise.resolve(null),
+    myEmployeeId ? standaloneAuthClient.getAttendanceHistory(start, date(today)) : Promise.resolve(null),
+    myEmployeeId ? getRequests(false) : Promise.resolve(null),
+    myEmployeeId ? payrollApi.slips() : Promise.resolve(null),
     // Superseded by /api/dashboard/attendance-detail (V17 active-period chart).
     Promise.resolve(null),
     // Directors load the V17 workspace in DirectorDashboard (/api/dashboard/director).
@@ -64,23 +66,23 @@ export async function loadDashboardSummary(reviewer: boolean, director: boolean,
     reviewer ? standaloneAuthClient.requestOperation<{ items: Array<{ status: string }> }>("/api/profile-reviews") : Promise.resolve(null),
     reviewer ? standaloneAuthClient.getDirectory({ page: 1, page_size: 1, status: "inactive" }) : Promise.resolve(null),
   ]);
-  const attendanceItems = history.status === "fulfilled" ? history.value.items : null;
+  const attendanceItems = history.status === "fulfilled" ? history.value?.items ?? null : null;
   const newestAttendance = attendanceItems?.reduce<AttendanceItem | null>((latest, item) =>
     !latest || item.attendance_date > latest.attendance_date ? item : latest, null) || null;
-  const ownRequests = requests.status === "fulfilled"
+  const ownRequests = requests.status === "fulfilled" && requests.value
     ? [...requests.value.items].sort((a, b) => b.submitted_at.localeCompare(a.submitted_at)) : null;
   return {
     employees: employees.status === "fulfilled" ? employees.value?.total ?? null : null,
     pending: inbox.status === "fulfilled" ? inbox.value?.items.filter((item) => ["submitted", "in_review"].includes(item.status)).length ?? null : null,
-    attendance: attendance.status === "fulfilled" ? attendance.value.status || "Belum absen" : null,
+    attendance: attendance.status === "fulfilled" && attendance.value ? attendance.value.status || "Belum absen" : null,
     attendanceCount: attendanceItems?.length ?? null,
     lastAttendance: newestAttendance,
     myRequests: ownRequests,
-    latestPayroll: slips.status === "fulfilled" && !slips.value.error ? slips.value.data?.[0] || null : null,
+    latestPayroll: slips.status === "fulfilled" && slips.value && !slips.value.error ? slips.value.data?.[0] || null : null,
     hcgaAttendance: hcgaAttendance.status === "fulfilled" ? hcgaAttendance.value : null,
     director: directorData.status === "fulfilled" ? directorData.value : null,
     peopleRadar: peopleRadar.status === "fulfilled" ? peopleRadar.value : null,
-    today: attendance.status === "fulfilled" ? attendance.value : null,
+    today: attendance.status === "fulfilled" ? attendance.value ?? null : null,
     attendanceItems,
     portal: portal.status === "fulfilled" ? portal.value.data : null,
     photoUrl: photo.status === "fulfilled" ? photo.value?.data?.url ?? null : null,

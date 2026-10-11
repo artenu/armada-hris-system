@@ -19,7 +19,7 @@ export function useNotificationCenter({ enabled, admin, hcga, myEmployeeId, onNa
   async function refresh() {
     const [notices, pending, profiles, tasks, leave] = await Promise.allSettled([
       ess.notifications(),
-      admin && hcga ? getRequests(true) : Promise.resolve(null),
+      admin && hcga && myEmployeeId ? getRequests(true) : Promise.resolve(null),
       hcga ? standaloneAuthClient.requestOperation<{ items: Array<{ status?: string }> }>("/api/profile-reviews") : Promise.resolve(null),
       !admin && myEmployeeId ? tasksApi().workspace() : Promise.resolve(null),
       !admin && myEmployeeId ? getLeaveSummary(new Date().getFullYear()).then(summary => summary.can_approve ? getLeaveRequests(true) : null) : Promise.resolve(null),
