@@ -20,8 +20,9 @@ import { PayslipWorkspace } from "../modules/payroll/components/PayslipWorkspace
 import { PayrollReportWorkspace } from "../modules/payroll/components/PayrollReportWorkspace.tsx";
 import { DepositsWorkspace } from "../modules/deposits/components/DepositsWorkspace.tsx";
 import { phase4Screens, type Phase4Screen } from "../modules/payroll/navigation.ts";
-import { v17Screens, type V17Screen } from "../shared/v17Screens.ts";
+import { isSuperAdmin, v17Screens, type V17Screen } from "../shared/v17Screens.ts";
 import { AttendanceAdminModule } from "../attendance/AttendanceAdminModule.tsx";
+import { AccountsModule } from "../accounts/AccountsModule.tsx";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
@@ -184,6 +185,7 @@ export default function StandaloneAuthShell() {
     ["requests", "Layanan Saya"],
     ...phase4Screens(caps, payrollReportGrants),
     ...extraScreens,
+    ...v17Screens(caps, user).filter(([item]) => item !== "attendanceAdmin"),
   ] : [];
   const navigate = (item: Screen) => setScreen(item);
 
@@ -226,6 +228,7 @@ export default function StandaloneAuthShell() {
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
       {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
+      {screen === "accounts" && isSuperAdmin(user) && <AccountsModule />}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
       {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
       {screen === "payroll" && caps?.hcga && <PayrollWorkspace />}
