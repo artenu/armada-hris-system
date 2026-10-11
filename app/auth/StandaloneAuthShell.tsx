@@ -20,11 +20,13 @@ import { PayslipWorkspace } from "../modules/payroll/components/PayslipWorkspace
 import { PayrollReportWorkspace } from "../modules/payroll/components/PayrollReportWorkspace.tsx";
 import { DepositsWorkspace } from "../modules/deposits/components/DepositsWorkspace.tsx";
 import { phase4Screens, type Phase4Screen } from "../modules/payroll/navigation.ts";
+import { v17Screens, type V17Screen } from "../shared/v17Screens.ts";
+import { AttendanceAdminModule } from "../attendance/AttendanceAdminModule.tsx";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
 
-type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen;
+type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen | V17Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
 
 function errorScreen(error: unknown): Screen | null {
@@ -176,7 +178,8 @@ export default function StandaloneAuthShell() {
     ["profile", "Profil Saya"],
     ...(caps?.hcga ? [["profileReviews", "Verifikasi Profil"] as [Screen, string]] : []),
     ...(reviewer ? [["directory", "Karyawan"] as [Screen, string]] : []),
-    ["attendance", reviewer ? "Absensi" : "Absensi Saya"],
+    ...v17Screens(caps, user).filter(([item]) => item === "attendanceAdmin"),
+    ["attendance", "Absensi Saya"],
     ["leave", "Cuti / Izin"],
     ["requests", "Layanan Saya"],
     ...phase4Screens(caps, payrollReportGrants),
@@ -222,6 +225,7 @@ export default function StandaloneAuthShell() {
       {screen === "profileReviews" && caps?.hcga && <ProfileReviewWorkspace />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <><StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
+      {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
       {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
       {screen === "payroll" && caps?.hcga && <PayrollWorkspace />}
