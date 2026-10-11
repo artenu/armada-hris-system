@@ -4,11 +4,44 @@ import type { AuthUser, StandaloneProfile } from "../auth/apiClient";
 import type { DashboardSummary } from "./api/dashboard";
 import { APP_VERSION_LABEL } from "../version";
 import { peopleRadarApi, type EmploymentReminder, type PeopleRadar } from "./api/peopleRadar";
+import { DashboardShortcuts } from "./DashboardShortcuts.tsx";
+import { standaloneAuthClient } from "../auth/apiClient";
+import { attendanceLocation } from "../auth/StandaloneAttendance";
 
-export function StandaloneDashboard({ user, profile, reviewer, director, items, summary, loading, error, onRetry, onNavigate }: {
+// V17 summarizeAttendanceRows(): official status, not raw late minutes.
+function summarizeAttendance(rows: Array<{ attendance_date: string; status: string }>) {
+  const unique = Array.from(new Map(rows.map(row => [row.attendance_date, row])).values());
+  const present = unique.filter(row => row.status === "present").length, late = unique.filter(row => row.status === "late").length;
+  const duty = unique.filter(row => row.status === "duty_outside").length;
+  return { present, late, duty, total: present + late + duty };
+}
+
+export function StandaloneDashboard({ user, profile, reviewer, director, items, summary, loading, error, onRetry, onNavigate, onReload, onBirthdayWish }: {
   user: AuthUser; profile: StandaloneProfile | null; reviewer: boolean; director: boolean; items: Array<[string, string]>;
   summary: DashboardSummary; loading: boolean; error: string; onRetry: () => void; onNavigate: (screen: string) => void;
+  onReload?: () => void; onBirthdayWish?: () => void;
 }) {
+  const [punchMessage, setPunchMessage] = useState("");
+  const [punchBusy, setPunchBusy] = useState(false);
+  const theme = summary.portal?.preferences?.theme || "armada";
+  const compact = Boolean(summary.portal?.preferences?.compact_mode);
+  const greetingName = summary.portal?.preferred_name || user.full_name.split(" ")[0];
+  const today = summary.today?.first_in || summary.today?.last_out ? summary.today : null;
+  const monthSummary = summarizeAttendance(summary.attendanceItems ?? []);
+  async function punch(action: "check-in" | "check-out") {
+    setPunchBusy(true); setPunchMessage("Memeriksa lokasi kerja");
+    try {
+      const device = window.matchMedia("(min-width: 901px) and (pointer: fine)").matches ? "desktop" : "mobile";
+      const result = await standaloneAuthClient.punchAttendance(action, await attendanceLocation(navigator.geolocation, device));
+      setPunchMessage(`Jam ${action === "check-in" ? "masuk" : "pulang"} berhasil dicatat pukul ${new Date(result.time).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}.`);
+      onReload?.();
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : "";
+      setPunchMessage(code === "LOCATION_DENIED" ? `Izin lokasi ditolak. Aktifkan lokasi browser/HP untuk absen ${action === "check-in" ? "masuk" : "pulang"}.`
+        : code === "LOCATION_UNAVAILABLE" ? "Lokasi belum dapat diperoleh. Coba lagi di area dengan sinyal lokasi lebih baik."
+        : (cause as { detail?: string })?.detail || "Absensi belum dapat dicatat. Silakan coba lagi.");
+    } finally { setPunchBusy(false); }
+  }
   const initials = user.full_name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   const [showSalary, setShowSalary] = useState(false);
   const [radar, setRadar] = useState<PeopleRadar | null>(summary.peopleRadar);
@@ -42,26 +75,37 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
   const latestRequest = summary.myRequests?.slice(0, 3) || [];
   const pendingOwn = summary.myRequests?.filter((request) => ["submitted", "in_review"].includes(request.status)).length;
   const hasKpi = items.some(([screen]) => screen === "kpiSelf" || screen === "kpi");
-  return <section className={reviewer || director ? "standalone-admin-home" : "ess-home"}>
-    {reviewer || director ? <div className={`exec-hero ${director ? "theme-director" : "theme-admin"}`}><div className="exec-hero-photo">{initials}</div>
+  return <section className={reviewer || director ? "standalone-admin-home" : `ess-home theme-${theme} ${compact ? "compact" : ""}`}>
+    {reviewer || director ? <div className={`exec-hero ${director ? "theme-director" : "theme-admin"}`}><div className="exec-hero-photo">{summary.photoUrl ? <img src={summary.photoUrl} alt="Foto profil" /> : initials}</div>
       <div className="exec-hero-copy"><small>{director ? "Executive workspace" : new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</small>
-        <h2>{director ? user.full_name : `Selamat datang, ${user.full_name.split(" ")[0]}.`}</h2>
+        <h2>{director ? user.full_name : `Selamat datang, ${greetingName}.`}</h2>
         <p>{director ? "Direktur" : "Pusat kendali HCGA"} · {APP_VERSION_LABEL}</p></div>
       {!director && <div className="exec-hero-actions"><button type="button" onClick={() => onNavigate("requests")}>+ Pengajuan</button></div>}</div>
-      : <div className="dashboard-id-card id-card-slim id-theme-armada"><div className="id-card-photo"><span>{initials}</span></div>
+      : <div className={`dashboard-id-card id-card-slim id-theme-${theme}`}><div className="id-card-photo">{summary.photoUrl ? <img src={summary.photoUrl} alt="Foto karyawan" /> : <span>{initials}</span>}</div>
         <div className="id-card-copy"><small>ARMADA GROUP · DIGITAL EMPLOYEE ID</small>
           <h2>{profile?.employee?.full_name || user.full_name}</h2>
-          <p>{[profile?.employee?.employee_no, profile?.employee?.position, profile?.employee?.department].filter(Boolean).join(" · ") || user.email}</p></div></div>}
+          <p>{[profile?.employee?.employee_no, profile?.employee?.position, profile?.employee?.department].filter(Boolean).join(" · ") || user.email}</p></div>
+        {profile?.employee && <div className="id-card-attendance">
+          <button type="button" className={`att-btn att-in ${today?.first_in ? "done" : ""}`} onClick={() => void punch("check-in")} disabled={punchBusy || Boolean(today?.first_in)} aria-label="Absen masuk" title={today?.first_in ? "Sudah absen masuk hari ini" : "Absen masuk"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg>
+            <span>{today?.first_in ? new Date(today.first_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "Masuk"}</span></button>
+          <button type="button" className={`att-btn att-out ${today?.last_out ? "done" : ""}`} onClick={() => void punch("check-out")} disabled={punchBusy || !today?.first_in || Boolean(today?.last_out)} aria-label="Absen pulang" title={!today?.first_in ? "Absen masuk dahulu" : today?.last_out ? "Sudah absen pulang hari ini" : "Absen pulang"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+            <span>{today?.last_out ? new Date(today.last_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "Pulang"}</span></button></div>}
+      </div>}
+    {punchMessage && <div className="request-feedback" role="status">{punchMessage}</div>}
+    {!reviewer && !director && summary.birthdays.length > 0 && <section className={`birthday-employee-banner ${summary.birthdays.some(person => person.is_me) ? "mine" : ""}`}>
+      <div><span>HBD</span><div><small>{summary.birthdays.some(person => person.is_me) ? "HARI SPESIAL ANDA" : "ULANG TAHUN HARI INI"}</small>
+        <h2>{summary.birthdays.some(person => person.is_me) ? `Selamat ulang tahun, ${profile?.employee?.full_name || user.full_name}!` : `Selamat ulang tahun, ${summary.birthdays.map(person => person.full_name).join(", ")}!`}</h2>
+        <p>{summary.birthdays.some(person => person.is_me) ? "Semoga selalu sehat, bahagia, dan sukses bersama Armada Group." : "Mari berikan ucapan terbaik untuk rekan kita."}</p></div></div>
+      {!summary.birthdays.some(person => person.is_me) && onBirthdayWish && <button onClick={onBirthdayWish}>Ucapkan Selamat</button>}</section>}
     {loading && <p>Memuat dashboard pribadi…</p>}
     {error && <div role="alert" className="request-feedback">{error} <button type="button" onClick={onRetry}>Coba lagi</button></div>}
-    <section className={`dashboard-shortcuts ${reviewer || director ? "admin" : "employee"}`}><div className="shortcut-heading"><div>
-      <p className="eyebrow">{reviewer || director ? "AKSES PALING SERING" : "SHORTCUT SAYA"}</p>
-      <h2>{reviewer || director ? "Shortcut saya" : "Akses sekali klik"}</h2></div></div>
-      <div className="shortcut-grid">{items.filter(([screen]) => screen !== "landing").slice(0, 8).map(([screen, label]) =>
-        <article className="shortcut-card" key={screen}><button className="shortcut-open" onClick={() => onNavigate(screen)}>
-          <i>{label.slice(0, 1)}</i><span>{label}<small>Buka modul</small></span><b>→</b></button></article>)}</div></section>
+    <DashboardShortcuts userId={user.id} portal={director ? "director" : reviewer ? "admin" : "employee"} items={items} onNavigate={onNavigate} />
+    {summary.newTaskCount > 0 && <button className="new-task-alert" onClick={() => onNavigate("tasks")}><span>{summary.newTaskCount}</span>
+      <div><b>Anda memiliki {summary.newTaskCount} tugas baru</b><small>Buka Penugasan untuk membaca instruksi dari atasan.</small></div><strong>Lihat tugas →</strong></button>}
     {!reviewer && !director && <><div className="ess-summary-grid" aria-label="Ringkasan saya">
-      <button type="button" onClick={() => onNavigate("attendance")}><span>Kehadiran bulan ini</span><strong>{summary.attendanceCount === null ? "—" : `${summary.attendanceCount} catatan`}</strong><small>{summary.attendance ?? "Status hari ini belum tersedia"}</small></button>
+      <button type="button" onClick={() => onNavigate("attendance")}><span>Kehadiran bulan ini</span><strong>{summary.attendanceItems === null ? "—" : `${monthSummary.total} hari`}</strong><small>{summary.attendanceItems === null ? "Status hari ini belum tersedia" : `${monthSummary.present} hadir · ${monthSummary.late} terlambat · ${monthSummary.duty} dinas`}</small></button>
       {items.some(([screen]) => screen === "payslip") && <article className="salary-summary"><span>Slip gaji terbaru</span><strong>{summary.latestPayroll ? (showSalary ? `Rp ${Number(summary.latestPayroll.net_pay).toLocaleString("id-ID")}` : "Rp x.xxx.xxx") : "Belum tersedia"}</strong><small>{summary.latestPayroll ? `Periode s.d. ${new Date(summary.latestPayroll.period_end).toLocaleDateString("id-ID")}` : "Muncul setelah payroll disetujui"}</small>{summary.latestPayroll && <button type="button" className="salary-visibility" onClick={() => setShowSalary((value) => !value)}>{showSalary ? "Sembunyikan" : "Lihat nominal"}</button>}</article>}
       {hasKpi && <button type="button" onClick={() => onNavigate(items.some(([screen]) => screen === "kpiSelf") ? "kpiSelf" : "kpi")}><span>KPI &amp; performa</span><strong>Lihat hasil</strong><small>Buka workspace KPI</small></button>}
       <button type="button" onClick={() => onNavigate("requests")}><span>Pengajuan saya</span><strong>{pendingOwn === undefined ? "—" : `${pendingOwn} diproses`}</strong><small>Layanan yang menunggu tindak lanjut</small></button>

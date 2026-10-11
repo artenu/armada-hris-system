@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { AuthApiError, AuthConfigurationError, AuthNetworkError, standaloneAuthClient, type AuthUser, type StandaloneProfile } from "./apiClient";
 import { ProfileWorkflow, ProfileReviewWorkspace } from "./ProfileWorkflow";
 import { EmployeeDirectoryWorkspace } from "../employee/EmployeeDirectoryWorkspace";
@@ -26,6 +26,9 @@ import { AccountsModule } from "../accounts/AccountsModule.tsx";
 import { OrganizationModule } from "../organization/OrganizationModule.tsx";
 import { TaskModule } from "../tasks/TaskModule.tsx";
 import { AnnouncementModule } from "../announcements/AnnouncementModule.tsx";
+import { SettingsModule } from "../settings/SettingsModule.tsx";
+import { EmployeeChat, type EmployeeChatHandle } from "../chat/EmployeeChat.tsx";
+import { useNotificationCenter } from "../shell/useNotificationCenter.ts";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
@@ -66,6 +69,9 @@ export default function StandaloneAuthShell() {
   const [caps, setCaps] = useState<Capabilities | null>(null);
   const [payrollReportGrants, setPayrollReportGrants] = useState<string[]>([]);
   const [dashboardSummary, setDashboardSummary] = useState(emptyDashboardSummary);
+  const [dashboardVersion, setDashboardVersion] = useState(0);
+  const reloadDashboard = () => setDashboardVersion((value) => value + 1);
+  const chatRef = useRef<EmployeeChatHandle | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -101,9 +107,9 @@ export default function StandaloneAuthShell() {
     if (!user || user.must_change_password) return;
     let active = true;
     const reviewer = canViewDirectory(user);
-    void loadDashboardSummary(reviewer, Boolean(caps?.director)).then((summary) => { if (active) setDashboardSummary(summary); });
+    void loadDashboardSummary(reviewer, Boolean(caps?.director), user.employee_id).then((summary) => { if (active) setDashboardSummary(summary); });
     return () => { active = false; };
-  }, [user?.id, user?.must_change_password, caps?.director]);
+  }, [user?.id, user?.must_change_password, caps?.director, dashboardVersion]);
 
   async function loadProfile() {
     setProfileLoading(true); setProfileError("");
@@ -191,6 +197,11 @@ export default function StandaloneAuthShell() {
     ...v17Screens(caps, user).filter(([item]) => item !== "attendanceAdmin"),
   ] : [];
   const navigate = (item: Screen) => setScreen(item);
+  // V17 isEmployeePortal: Directors always use the admin portal; the employee
+  // chat and employee bell belong to the employee portal.
+  const employeePortal = Boolean(caps?.employee_linked && !caps?.director && !reviewer);
+  const notificationCenter = useNotificationCenter({ enabled: Boolean(user && caps && !user.must_change_password), admin: Boolean(caps?.director || reviewer),
+    hcga: Boolean(caps?.hcga), myEmployeeId: user?.employee_id ?? null, onNavigate: (item) => navigate(item as Screen) });
 
   if (!user || ["loading", "login", "password", "mfa", "invited"].includes(screen)) return <main className="auth-shell standalone-v17-login">
     <section className="auth-brand-panel">
@@ -222,10 +233,13 @@ export default function StandaloneAuthShell() {
 
   return <main className="app-shell standalone-v17-app">
     <div className="brand-line" />
-    <StandaloneTopbar user={user} items={primaryItems} active={screen} busy={busy} onNavigate={(item) => navigate(item as Screen)} onLogout={() => void logout()} />
+    <StandaloneTopbar user={user} items={primaryItems} active={screen} busy={busy} onNavigate={(item) => navigate(item as Screen)} onLogout={() => void logout()}
+      notificationCount={notificationCenter.count} onNotifications={notificationCenter.open} avatarUrl={dashboardSummary.photoUrl}
+      settingsScreen={primaryItems.some(([item]) => item === "settings") ? "settings" : primaryItems.some(([item]) => item === "accounts") ? "accounts" : null} />
     <section className="content standalone-v17-content">
       {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>←</button></span></div>}
-      {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={reviewer} director={Boolean(caps?.director)} items={primaryItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)} />}
+      {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={reviewer} director={Boolean(caps?.director)} items={primaryItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)}
+        onReload={reloadDashboard} onBirthdayWish={employeePortal && user.employee_id ? () => chatRef.current?.open() : undefined} />}
       {screen === "profile" && (profile ? <ProfileWorkflow profile={profile} onReload={loadProfile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
       {screen === "profileReviews" && caps?.hcga && <ProfileReviewWorkspace />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
@@ -234,6 +248,8 @@ export default function StandaloneAuthShell() {
       {screen === "accounts" && isSuperAdmin(user) && <AccountsModule />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
       {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga} />}
+      {screen === "settings" && caps && (caps.employee_linked || caps.director) && <SettingsModule director={caps.director} displayName={profile?.employee?.full_name || user.full_name}
+        greetingFallback={user.full_name.split(" ")[0]} onChanged={reloadDashboard} onSignOut={() => void logout()} />}
       {screen === "tasks" && caps && <TaskModule myEmployeeId={user.employee_id} adminView={caps.hcga || caps.director} employeeView={caps.employee_linked && !caps.director} canCreateAsAdmin={isSuperAdmin(user)} canSetManager={caps.hcga} />}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
       {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
@@ -243,5 +259,6 @@ export default function StandaloneAuthShell() {
       {screen === "payrollReport" && (caps?.hcga || caps?.director || payrollReportGrants.length > 0) && <PayrollReportWorkspace director={Boolean(caps?.director)} privileged={Boolean(caps?.hcga || caps?.director)} grants={payrollReportGrants} />}
       {caps && extraScreens.some(([item]) => item === screen) && <Phase2Workspace screen={screen as Phase2Screen} caps={caps} />}
     </section>
+    {employeePortal && user.employee_id && <EmployeeChat ref={chatRef} myEmployeeId={user.employee_id} />}
   </main>;
 }
