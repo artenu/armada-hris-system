@@ -58,10 +58,21 @@ export function AccountsModule({ onGreeting }: { onGreeting?: () => void }) {
     setAccountModal(false); setAccountEmployeeId(""); setAccountPassword(""); setAccountRole("employee");
     await reload();
   }
+  // Explicit link only (login never links accounts). Identities are compared
+  // and a differing login/work email must be confirmed by the Super Admin.
   async function linkExistingAccount(userId: string) {
     const employeeId = accountEmployeeLinks[userId];
     if (!employeeId) { setRequestMessage("Pilih karyawan yang akan dihubungkan."); return; }
-    const { error } = await api.linkEmployee({ p_id: userId, employee_id: employeeId });
+    const account = accounts.find(row => row.user_id === userId);
+    const employee = employees.find(row => row.id === employeeId);
+    const matched = Boolean(account && employee?.work_email && account.email.toLowerCase() === employee.work_email.toLowerCase());
+    const prompt = matched
+      ? `Hubungkan akun ${account?.email} ke ${employee?.employee_no} · ${employee?.full_name}?`
+      : `Email login akun (${account?.email}) berbeda dengan email kerja karyawan (${employee?.work_email || "belum diisi"}).
+
+Pastikan akun ini benar milik ${employee?.employee_no} · ${employee?.full_name} sebelum menghubungkan.`;
+    if (!window.confirm(prompt)) return;
+    const { error } = await api.linkEmployee({ p_id: userId, employee_id: employeeId, confirm_identity: !matched });
     setRequestMessage(error ? `Akun belum terhubung: ${error.message}` : "Akun berhasil dihubungkan ke master karyawan.");
     if (!error) await reload();
   }
@@ -74,12 +85,13 @@ export function AccountsModule({ onGreeting }: { onGreeting?: () => void }) {
   }
   async function saveAccountEmail(account: AccountRow) {
     const value = (emailEditDrafts[account.user_id] ?? account.email).trim();
-    if (!value) return;
+    if (!value || value.toLowerCase() === account.email.toLowerCase()) return;
+    if (!window.confirm(`Ubah email login ${account.email} menjadi ${value}? Email biodata karyawan tidak berubah, dan sesi aktif akun ini akan diakhiri.`)) return;
     setSavingAccountEmail(account.user_id); setAccountActionMessage(current => ({ ...current, [account.user_id]: "" }));
-    const { error } = await api.setEmail({ p_id: account.user_id, new_email: value });
+    const { data, error } = await api.setEmail({ p_id: account.user_id, new_email: value }) as { data: { sessions_revoked?: number } | null; error: { message: string } | null };
     setSavingAccountEmail(null);
     if (error) { setAccountActionMessage(current => ({ ...current, [account.user_id]: error.message })); return; }
-    setAccountActionMessage(current => ({ ...current, [account.user_id]: "Email login berhasil diperbarui." }));
+    setAccountActionMessage(current => ({ ...current, [account.user_id]: `Email login berhasil diperbarui. ${data?.sessions_revoked ?? 0} sesi aktif diakhiri; gunakan email baru untuk masuk.` }));
     await reload();
   }
   async function resetAccountPassword(account: AccountRow) {
@@ -122,7 +134,7 @@ export function AccountsModule({ onGreeting }: { onGreeting?: () => void }) {
           : <div className="identity-link-controls"><input aria-label="Nomor fingerprint" value={fingerprintDrafts[account.user_id] ?? account.fingerprint_no ?? ""} onChange={e => setFingerprintDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="No. fingerprint" />
             <button className="outline-action" onClick={() => void saveFingerprint(account)}>Simpan Fingerprint</button></div>}
         {account.employee_id && <div className="account-credential-controls">
-          <div className="account-email-edit"><input type="email" aria-label="Email login" value={emailEditDrafts[account.user_id] ?? account.email} onChange={e => setEmailEditDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="Email login" />
+          <div className="account-email-edit"><small>Email login (berbeda dari email biodata/kontak)</small><input type="email" aria-label="Email login" value={emailEditDrafts[account.user_id] ?? account.email} onChange={e => setEmailEditDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="Email login" />
             <button type="button" className="outline-action" disabled={savingAccountEmail === account.user_id} onClick={() => void saveAccountEmail(account)}>{savingAccountEmail === account.user_id ? "Menyimpan" : "Ubah Email Login"}</button></div>
           <button type="button" className="outline-action account-reset-password" disabled={resettingPassword === account.user_id} onClick={() => void resetAccountPassword(account)}>{resettingPassword === account.user_id ? "Memproses" : "Reset Password Sementara"}</button>
           {accountActionMessage[account.user_id] && <small className="account-action-feedback">{accountActionMessage[account.user_id]}</small>}</div>}

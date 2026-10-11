@@ -10,7 +10,7 @@
     "build": "vinext build",
     "start": "vinext start",
     "test": "npm run build && npm run test:auth",
-    "test:auth": "node --experimental-strip-types --test tests/standalone-auth.test.mjs tests/standalone-operations.test.mjs tests/standalone-phase2.test.mjs tests/standalone-phase3.test.mjs tests/standalone-phase4.test.mjs tests/standalone-phase48.test.mjs",
+    "test:auth": "node --experimental-strip-types --test tests/standalone-auth.test.mjs tests/standalone-operations.test.mjs tests/standalone-phase2.test.mjs tests/standalone-phase3.test.mjs tests/standalone-phase4.test.mjs tests/standalone-phase48.test.mjs tests/standalone-closure.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },
@@ -21,6 +21,7 @@
     "jspdf": "4.2.1",
     "next": "16.2.6",
     "pizzip": "^3.3.0",
+    "qrcode": "^1.5.4",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -28,6 +29,7 @@
     "@cloudflare/vite-plugin": "1.37.1",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
@@ -35,6 +37,7 @@
     "drizzle-kit": "0.31.10",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
+    "jsqr": "^1.4.0",
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",

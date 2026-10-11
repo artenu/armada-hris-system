@@ -9,6 +9,7 @@ import { DirectorDashboard } from "./DirectorDashboard.tsx";
 import { HcgaAttendanceChart, attendancePercent } from "./AttendanceWidgets.tsx";
 import { standaloneAuthClient } from "../auth/apiClient";
 import { attendanceLocation } from "../auth/StandaloneAttendance";
+import { whatsappQrDataUrl, whatsappUrl } from "../shared/whatsappQr.ts";
 
 // V17 summarizeAttendanceRows(): official status, not raw late minutes.
 function summarizeAttendance(rows: Array<{ attendance_date: string; status: string }>) {
@@ -25,6 +26,14 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
 }) {
   const [punchMessage, setPunchMessage] = useState("");
   const [punchBusy, setPunchBusy] = useState(false);
+  // V17 ID card WhatsApp QR, generated locally (no third-party QR service).
+  const waUrl = whatsappUrl(profile?.employee?.phone);
+  const [waQr, setWaQr] = useState("");
+  useEffect(() => {
+    let active = true; setWaQr("");
+    if (waUrl) void whatsappQrDataUrl(waUrl).then(url => { if (active) setWaQr(url); }).catch(() => {});
+    return () => { active = false; };
+  }, [waUrl]);
   const theme = summary.portal?.preferences?.theme || "armada";
   const compact = Boolean(summary.portal?.preferences?.compact_mode);
   const greetingName = summary.portal?.preferred_name || user.full_name.split(" ")[0];
@@ -96,6 +105,7 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
           <button type="button" className={`att-btn att-out ${today?.last_out ? "done" : ""}`} onClick={() => void punch("check-out")} disabled={punchBusy || !today?.first_in || Boolean(today?.last_out)} aria-label="Absen pulang" title={!today?.first_in ? "Absen masuk dahulu" : today?.last_out ? "Sudah absen pulang hari ini" : "Absen pulang"}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
             <span>{today?.last_out ? new Date(today.last_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "Pulang"}</span></button></div>}
+        {profile?.employee && <div className="id-card-qr">{waQr ? <img src={waQr} alt="QR WhatsApp" title="Hubungi via WA" data-wa-url={waUrl} /> : <small>WA belum ada</small>}</div>}
       </div>}
     {punchMessage && <div className="request-feedback" role="status">{punchMessage}</div>}
     {!reviewer && !director && summary.birthdays.length > 0 && <section className={`birthday-employee-banner ${summary.birthdays.some(person => person.is_me) ? "mine" : ""}`}>

@@ -30,6 +30,7 @@ import { AnnouncementModule } from "../announcements/AnnouncementModule.tsx";
 import { SettingsModule, promptPreferredName } from "../settings/SettingsModule.tsx";
 import { EmployeeChat, type EmployeeChatHandle } from "../chat/EmployeeChat.tsx";
 import { useNotificationCenter } from "../shell/useNotificationCenter.ts";
+import { usePresenceHeartbeat } from "../shell/usePresenceHeartbeat.ts";
 import { APP_VERSION_LABEL } from "../version";
 import "./standalone-auth.css";
 import "../modules/payroll/payroll.css";
@@ -201,6 +202,7 @@ export default function StandaloneAuthShell() {
   // V17 isEmployeePortal: Directors always use the admin portal; the employee
   // chat and employee bell belong to the employee portal.
   const employeePortal = Boolean(caps?.employee_linked && !caps?.director && !reviewer);
+  usePresenceHeartbeat(Boolean(user && caps && !user.must_change_password));
   const notificationCenter = useNotificationCenter({ enabled: Boolean(user && caps && !user.must_change_password), admin: Boolean(caps?.director || reviewer),
     hcga: Boolean(caps?.hcga), myEmployeeId: user?.employee_id ?? null, onNavigate: (item) => navigate(item as Screen) });
 

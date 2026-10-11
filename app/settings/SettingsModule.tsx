@@ -3,8 +3,9 @@
 // Director). Photo, theme/compact, greeting, password and sign-out are ported
 // onto Node routes. V17's email card is not rendered: it called
 // update_my_contact_email()/sync_my_verified_email(), which do not exist in the
-// V17 production schema, and Supabase email verification (Phase 4.8 matrix:
-// BLOCKED_BUSINESS_DECISION).
+// V17 production schema, and Supabase email verification. By decision there is
+// no employee self-service email change; the Super Admin changes the login
+// email in Akun (PUT /api/accounts/:id/email).
 import { useEffect, useState, type FormEvent } from "react";
 import { essApi, type PortalPreferences } from "../api/ess.ts";
 

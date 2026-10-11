@@ -8,7 +8,8 @@ export type ArmadaNotification = { id: number; category: string; title: string; 
 export type PortalPreferences = { theme: "armada" | "ocean" | "forest" | "graphite"; avatar_url: string | null; compact_mode: boolean; avatar_position_y?: number | null };
 export type PortalSettings = { preferences: PortalPreferences | null; preferred_name: string | null };
 export type BirthdayToday = { employee_id: string; full_name: string; employee_no: string; is_me: boolean };
-export type ChatCoworker = { employee_id: string; employee_no: string; full_name: string; position: string; avatar_url: string | null; unread_count: number };
+export type ChatCoworker = { employee_id: string; employee_no: string; full_name: string; position: string; avatar_url: string | null; unread_count: number;
+  last_seen_at?: string | null; online?: boolean };
 export type ChatMessage = { id: string; sender_id: string; recipient_id: string; body: string; created_at: string; read_at: string | null };
 export type FileLink = { url: string; expires_in: number };
 
