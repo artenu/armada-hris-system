@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "step": "employee dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "employee profile",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "employee attendance",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "employee logout",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "hcga dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "hcga employee detail",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "hcga profile review",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "hcga pusat absensi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "director dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "director payroll report",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "superadmin accounts",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "superadmin organization",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "superadmin mobile organization",
+      "ok": true,
+      "overflow": 0
+    }
+  ],
+  "supabase": 0,
+  "unexpectedSockets": [],
+  "apiErrors": [],
+  "notFound": [],
+  "failures": [],
+  "exceptions": [],
+  "requests": 1020,
+  "apiCalls": 233
+}
