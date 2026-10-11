@@ -11,7 +11,7 @@ test('financial menu follows legacy roles and explicit report grants', () => {
   assert.deepEqual(phase4Screens(caps), [['payslip', 'Slip Gaji']]);
   assert.deepEqual(phase4Screens(caps, ['PPH21']), [['payslip', 'Slip Gaji'], ['payrollReport', 'Laporan Payroll']]);
   assert.deepEqual(phase4Screens({ ...caps, hcga: true }).map(([, label]) => label), ['Payroll', 'Kasbon & Deposit', 'Slip Gaji', 'Laporan Payroll']);
-  assert.deepEqual(phase4Screens({ ...caps, director: true }).map(([, label]) => label), ['Slip Gaji', 'Laporan Payroll']);
+  assert.deepEqual(phase4Screens({ ...caps, director: true }).map(([, label]) => label), ['Slip Gaji', 'Laporan Eksekutif']);
   const menu = groupNavigation(phase4Screens({ ...caps, hcga: true }).map(([, label]) => label), true);
   assert.deepEqual(menu.groups.find((group) => group.key === 'keu')?.items, ['Payroll', 'Kasbon & Deposit', 'Slip Gaji', 'Laporan Payroll']);
 });

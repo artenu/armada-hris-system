@@ -29,13 +29,16 @@ import { TaskModule } from "../features/tasks/TaskModule.tsx";
 import { AnnouncementModule } from "../features/announcements/AnnouncementModule.tsx";
 import { SettingsModule, promptPreferredName } from "../features/settings/SettingsModule.tsx";
 import { EmployeeChat, type EmployeeChatHandle } from "../features/chat/EmployeeChat.tsx";
+import { ApprovalQueue } from "../features/approvals/ApprovalQueue.tsx";
+import { getLeaveSummary } from "../lib/api/leave.ts";
+import { canSwitchPortal, portalItems, portalSwitchLabel, type PortalMode } from "./navigation/portalMode.ts";
 import { useNotificationCenter } from "../hooks/useNotificationCenter.ts";
 import { usePresenceHeartbeat } from "../hooks/usePresenceHeartbeat.ts";
 import { APP_VERSION_LABEL } from "../lib/version";
 import "../styles/standalone-auth.css";
 import "../features/payroll/payroll.css";
 
-type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen | V17Screen;
+type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "approvals" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen | V17Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
 
 function errorScreen(error: unknown): Screen | null {
@@ -72,6 +75,10 @@ export default function StandaloneAuthShell() {
   const [payrollReportGrants, setPayrollReportGrants] = useState<string[]>([]);
   const [dashboardSummary, setDashboardSummary] = useState(emptyDashboardSummary);
   const [dashboardVersion, setDashboardVersion] = useState(0);
+  // V17 portalMode: HCGA admins start in the admin portal on every sign-in.
+  const [portalMode, setPortalMode] = useState<PortalMode>("admin");
+  // V17 shows Persetujuan to employees who approve leave for direct reports.
+  const [canApproveLeave, setCanApproveLeave] = useState(false);
   const reloadDashboard = () => setDashboardVersion((value) => value + 1);
   const chatRef = useRef<EmployeeChatHandle | null>(null);
 
@@ -99,6 +106,14 @@ export default function StandaloneAuthShell() {
   }, [user?.id, user?.must_change_password]);
 
   useEffect(() => {
+    if (!user || !caps?.employee_linked) { setCanApproveLeave(false); return; }
+    let active = true;
+    getLeaveSummary(new Date().getFullYear()).then((summary) => { if (active) setCanApproveLeave(Boolean(summary.can_approve)); })
+      .catch(() => { if (active) setCanApproveLeave(false); });
+    return () => { active = false; };
+  }, [caps?.employee_linked, user?.id]);
+
+  useEffect(() => {
     if (!user || user.must_change_password) { setPayrollReportGrants([]); return; }
     let active = true;
     void payrollApi.reportAccess().then(({ data }) => { if (active) setPayrollReportGrants(data || []); });
@@ -108,10 +123,10 @@ export default function StandaloneAuthShell() {
   useEffect(() => {
     if (!user || user.must_change_password) return;
     let active = true;
-    const reviewer = canViewDirectory(user);
-    void loadDashboardSummary(reviewer, Boolean(caps?.director), user.employee_id).then((summary) => { if (active) setDashboardSummary(summary); });
+    const adminHome = canViewDirectory(user) && !(canSwitchPortal(caps) && portalMode === "employee");
+    void loadDashboardSummary(adminHome, Boolean(caps?.director), user.employee_id).then((summary) => { if (active) setDashboardSummary(summary); });
     return () => { active = false; };
-  }, [user?.id, user?.must_change_password, caps?.director, dashboardVersion]);
+  }, [user?.id, user?.must_change_password, caps?.director, caps?.hcga, caps?.employee_linked, portalMode, dashboardVersion]);
 
   async function loadProfile() {
     setProfileLoading(true); setProfileError("");
@@ -155,7 +170,7 @@ export default function StandaloneAuthShell() {
     catch { /* Local session still ends when the server is unavailable. */ }
     setUser(null); setProfile(null); setProfileError("");
     setPassword(""); setConfirmation(""); setMessage("");
-    setScreen("login"); setBusy(false);
+    setScreen("login"); setPortalMode("admin"); setBusy(false);
   }
 
   async function changePassword(event: FormEvent<HTMLFormElement>) {
@@ -185,25 +200,31 @@ export default function StandaloneAuthShell() {
 
   const extraScreens = phase2Screens(caps);
   const reviewer = canViewDirectory(user);
+  const switchable = canSwitchPortal(caps);
+  const adminPortal = reviewer && !(switchable && portalMode === "employee");
+  const approvals = adminPortal || Boolean(caps?.director) || canApproveLeave;
   const primaryItems: Array<[Screen, string]> = user ? [
     ["landing", "Beranda"],
     ["profile", "Profil Saya"],
-    ...(caps?.hcga ? [["profileReviews", "Verifikasi Profil"] as [Screen, string]] : []),
     ...(reviewer ? [["directory", "Karyawan"] as [Screen, string]] : []),
     ...v17Screens(caps, user).filter(([item]) => item === "attendanceAdmin"),
     ["attendance", "Absensi Saya"],
-    ["leave", "Cuti / Izin"],
     ["requests", "Layanan Saya"],
+    // V17 "Persetujuan" (admin portal and Director); profile verification is part of it.
+    ...(approvals ? [["approvals", "Persetujuan"] as [Screen, string]] : []),
     ...phase4Screens(caps, payrollReportGrants),
     ...extraScreens,
     ...v17Screens(caps, user).filter(([item]) => item !== "attendanceAdmin"),
   ] : [];
   const navigate = (item: Screen) => setScreen(item);
-  // V17 isEmployeePortal: Directors always use the admin portal; the employee
-  // chat and employee bell belong to the employee portal.
-  const employeePortal = Boolean(caps?.employee_linked && !caps?.director && !reviewer);
+  // V17 isEmployeePortal: Directors always use the admin portal; HCGA admins
+  // with an employee record can switch; the employee chat and employee bell
+  // belong to the employee portal.
+  const visibleItems = portalItems(primaryItems, portalMode, caps, payrollReportGrants.length);
+  const switchPortal = () => { setPortalMode(mode => mode === "admin" ? "employee" : "admin"); setScreen("landing"); };
+  const employeePortal = Boolean(caps?.employee_linked && !caps?.director && !adminPortal);
   usePresenceHeartbeat(Boolean(user && caps && !user.must_change_password));
-  const notificationCenter = useNotificationCenter({ enabled: Boolean(user && caps && !user.must_change_password), admin: Boolean(caps?.director || reviewer),
+  const notificationCenter = useNotificationCenter({ enabled: Boolean(user && caps && !user.must_change_password), admin: Boolean(caps?.director || adminPortal),
     hcga: Boolean(caps?.hcga), myEmployeeId: user?.employee_id ?? null, onNavigate: (item) => navigate(item as Screen) });
 
   if (!user || ["loading", "login", "password", "mfa", "invited"].includes(screen)) return <main className="auth-shell standalone-v17-login">
@@ -236,27 +257,29 @@ export default function StandaloneAuthShell() {
 
   return <main className="app-shell standalone-v17-app">
     <div className="brand-line" />
-    <StandaloneTopbar user={user} items={primaryItems} active={screen} busy={busy} onNavigate={(item) => navigate(item as Screen)} onLogout={() => void logout()}
+    <StandaloneTopbar user={user} items={visibleItems} active={screen} busy={busy} onNavigate={(item) => navigate(item as Screen)} onLogout={() => void logout()}
       notificationCount={notificationCenter.count} onNotifications={notificationCenter.open} avatarUrl={dashboardSummary.photoUrl}
-      settingsScreen={primaryItems.some(([item]) => item === "settings") ? "settings" : primaryItems.some(([item]) => item === "accounts") ? "accounts" : null} />
+      settingsScreen={visibleItems.some(([item]) => item === "settings") ? "settings" : visibleItems.some(([item]) => item === "accounts") ? "accounts" : caps?.employee_linked ? "settings" : null}
+      badges={notificationCenter.badges} portalSwitch={switchable ? { label: portalSwitchLabel(portalMode), onSwitch: switchPortal } : null} />
     <section className="content standalone-v17-content">
       {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>←</button></span></div>}
-      {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={reviewer} director={Boolean(caps?.director)} items={primaryItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)}
+      {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={adminPortal} director={Boolean(caps?.director)} items={visibleItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)}
         onReload={reloadDashboard} onBirthdayWish={employeePortal && user.employee_id ? () => chatRef.current?.open() : undefined} />}
       {screen === "profile" && (profile ? <ProfileWorkflow profile={profile} onReload={loadProfile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}
       {screen === "profileReviews" && caps?.hcga && <ProfileReviewWorkspace />}
+      {screen === "approvals" && approvals && <ApprovalQueue employeeLinked={Boolean(caps?.employee_linked)} reviewer={adminPortal} hcga={Boolean(caps?.hcga && adminPortal)} onAuthError={handleOperationAuthError} />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <>{caps?.employee_linked && <MyAttendancePeriodView onCorrection={() => document.querySelector(".standalone-correction-form")?.scrollIntoView({ behavior: "smooth", block: "start" })} />}
-        <StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} /></>}
-      {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("requests")} />}
+        <StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={adminPortal} onAuthError={handleOperationAuthError} /></>}
+      {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("approvals")} />}
       {screen === "accounts" && isSuperAdmin(user) && <AccountsModule onGreeting={() => promptPreferredName(dashboardSummary.portal?.preferred_name || user.full_name.split(" ")[0], reloadDashboard, (text) => window.alert(text))} />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
-      {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga} />}
+      {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga && adminPortal} />}
       {screen === "settings" && caps && (caps.employee_linked || caps.director) && <SettingsModule director={caps.director} displayName={profile?.employee?.full_name || user.full_name}
         greetingFallback={user.full_name.split(" ")[0]} onChanged={reloadDashboard} onSignOut={() => void logout()} />}
-      {screen === "tasks" && caps && <TaskModule myEmployeeId={user.employee_id} adminView={caps.hcga || caps.director} employeeView={caps.employee_linked && !caps.director} canCreateAsAdmin={isSuperAdmin(user)} canSetManager={caps.hcga} />}
+      {screen === "tasks" && caps && <TaskModule myEmployeeId={user.employee_id} adminView={(caps.hcga && adminPortal) || caps.director} employeeView={caps.employee_linked && !caps.director && !adminPortal} canCreateAsAdmin={isSuperAdmin(user)} canSetManager={caps.hcga} />}
       {screen === "leave" && <LeaveWorkflow onAuthError={handleOperationAuthError} />}
-      {screen === "requests" && <RequestWorkflow reviewer={reviewer} onAuthError={handleOperationAuthError} />}
+      {screen === "requests" && <RequestWorkflow reviewer={adminPortal} onAuthError={handleOperationAuthError} />}
       {screen === "payroll" && caps?.hcga && <PayrollWorkspace />}
       {screen === "deposits" && caps?.hcga && <DepositsWorkspace />}
       {screen === "payslip" && caps?.employee_linked && <PayslipWorkspace />}

@@ -1,0 +1,1215 @@
+{
+  "results": [
+    {
+      "step": "dev.employee desktop · dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · profile menu (V17 entries)",
+      "ok": true,
+      "overflow": -15,
+      "entries": [
+        "Pengaturan Akun",
+        "Keluar"
+      ]
+    },
+    {
+      "step": "dev.employee desktop · Beranda",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · KPI Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Assessment Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee desktop · Assessment Organisasi Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee desktop · Absensi Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee desktop · Perjalanan Dinas",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee desktop · Slip Gaji",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Tanda Terima",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee desktop · Inventaris Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Inventaris Kantor",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Profil Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Layanan Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Pengumuman",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee desktop · Pengaturan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee · dashboard profile banner state",
+      "ok": true,
+      "overflow": -15,
+      "banner": "hidden (profile not editable)"
+    },
+    {
+      "step": "dev.employee · Layanan Saya form",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.employee mobile · dashboard",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Beranda",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · KPI Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Assessment Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Assessment Organisasi Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Absensi Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Perjalanan Dinas",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Slip Gaji",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Tanda Terima",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Inventaris Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Inventaris Kantor",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Profil Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Layanan Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · Pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee mobile · nav group panel",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.employee logout",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · profile menu (V17 entries)",
+      "ok": true,
+      "overflow": -15,
+      "entries": [
+        "Portal Karyawan",
+        "Pengaturan Akun",
+        "Keluar"
+      ]
+    },
+    {
+      "step": "dev.hcga desktop · Beranda",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Karyawan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Rekrutmen",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · HCGA Command Center",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · KPI",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · Absensi",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · Perjalanan Dinas",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · Payroll",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Kasbon & Deposit",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Laporan Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga desktop · Inventaris Karyawan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Aset Management",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Inventaris Kantor",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Layanan Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga desktop · Pengumuman",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga · Persetujuan queue",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga · switch to Portal Karyawan",
+      "ok": true,
+      "overflow": -15,
+      "menu": [
+        "Beranda",
+        "Pelatihan & Pengembangan",
+        "Pelatihan Saya",
+        "KPI Saya",
+        "Assessment Saya",
+        "Assessment Organisasi Saya",
+        "Absensi Saya",
+        "Persetujuan",
+        "Perjalanan Dinas",
+        "Penugasan",
+        "Slip Gaji",
+        "Tanda Terima",
+        "Inventaris Saya",
+        "Aset Management",
+        "Inventaris Kantor",
+        "Profil Saya",
+        "Layanan Saya",
+        "Pengumuman",
+        "Pengaturan"
+      ]
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Beranda",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Pelatihan Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · KPI Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Assessment Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Assessment Organisasi Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Absensi Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Perjalanan Dinas",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Slip Gaji",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Tanda Terima",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Inventaris Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Aset Management",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Inventaris Kantor",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Profil Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Layanan Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Pengumuman",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga [portal karyawan] desktop · Pengaturan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga · back to Mode Admin",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga · Karyawan detail modal",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.hcga mobile · dashboard",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Beranda",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Karyawan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Rekrutmen",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · HCGA Command Center",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · KPI",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Absensi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Perjalanan Dinas",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Kasbon & Deposit",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Laporan Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Inventaris Karyawan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Aset Management",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Inventaris Kantor",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Layanan Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · Pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga mobile · nav group panel",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.hcga logout",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director desktop · dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · profile menu (V17 entries)",
+      "ok": true,
+      "overflow": -15,
+      "entries": [
+        "Pengaturan Akun",
+        "Keluar"
+      ]
+    },
+    {
+      "step": "dev.director desktop · Beranda",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Rekrutmen",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · HCGA Command Center",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · KPI",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director desktop · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director desktop · Organisasi",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director desktop · Perjalanan Dinas",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director desktop · Aset Management",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Inventaris Kantor",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Layanan Saya",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Laporan Eksekutif",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Pengumuman",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.director desktop · Pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · dashboard",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Beranda",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Rekrutmen",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · HCGA Command Center",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · KPI",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Perjalanan Dinas",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Aset Management",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Inventaris Kantor",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Layanan Saya",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Laporan Eksekutif",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · Pengaturan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director mobile · nav group panel",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.director logout",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · dashboard",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · profile menu (V17 entries)",
+      "ok": true,
+      "overflow": -15,
+      "entries": [
+        "Pengaturan Akun",
+        "Keluar"
+      ]
+    },
+    {
+      "step": "dev.superadmin desktop · Beranda",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Karyawan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Rekrutmen",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · HCGA Command Center",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · KPI",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · Organisasi",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Absensi",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · Payroll",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Kasbon & Deposit",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Laporan Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin desktop · Inventaris Karyawan",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Aset Management",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Inventaris Kantor",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Pengumuman",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin desktop · Akun",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin · Persetujuan queue",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin · Karyawan detail modal",
+      "ok": true,
+      "overflow": -15
+    },
+    {
+      "step": "dev.superadmin mobile · dashboard",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Beranda",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Karyawan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Rekrutmen",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · HCGA Command Center",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Pelatihan & Pengembangan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · KPI",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Assessment",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Assessment Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Organisasi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Absensi",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Persetujuan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Penugasan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Kasbon & Deposit",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Laporan Payroll",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Inventaris Karyawan",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Aset Management",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Inventaris Kantor",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Pengumuman",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · Akun",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin mobile · nav group panel",
+      "ok": true,
+      "overflow": 0
+    },
+    {
+      "step": "dev.superadmin logout",
+      "ok": true,
+      "overflow": 0
+    }
+  ],
+  "roleMenus": {
+    "dev.employee desktop": [
+      "Beranda",
+      "Pelatihan & Pengembangan",
+      "KPI Saya",
+      "Assessment Saya",
+      "Assessment Organisasi Saya",
+      "Absensi Saya",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Slip Gaji",
+      "Tanda Terima",
+      "Inventaris Saya",
+      "Inventaris Kantor",
+      "Profil Saya",
+      "Layanan Saya",
+      "Pengumuman",
+      "Pengaturan"
+    ],
+    "dev.employee mobile": [
+      "Beranda",
+      "Pelatihan & Pengembangan",
+      "KPI Saya",
+      "Assessment Saya",
+      "Assessment Organisasi Saya",
+      "Absensi Saya",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Slip Gaji",
+      "Tanda Terima",
+      "Inventaris Saya",
+      "Inventaris Kantor",
+      "Profil Saya",
+      "Layanan Saya",
+      "Pengumuman",
+      "Pengaturan"
+    ],
+    "dev.hcga desktop": [
+      "Beranda",
+      "Karyawan",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Absensi",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Payroll",
+      "Kasbon & Deposit",
+      "Laporan Payroll",
+      "Inventaris Karyawan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Layanan Saya",
+      "Pengumuman"
+    ],
+    "dev.hcga employee-portal desktop": [
+      "Beranda",
+      "Pelatihan & Pengembangan",
+      "Pelatihan Saya",
+      "KPI Saya",
+      "Assessment Saya",
+      "Assessment Organisasi Saya",
+      "Absensi Saya",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Slip Gaji",
+      "Tanda Terima",
+      "Inventaris Saya",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Profil Saya",
+      "Layanan Saya",
+      "Pengumuman",
+      "Pengaturan"
+    ],
+    "dev.hcga mobile": [
+      "Beranda",
+      "Karyawan",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Absensi",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Payroll",
+      "Kasbon & Deposit",
+      "Laporan Payroll",
+      "Inventaris Karyawan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Layanan Saya",
+      "Pengumuman"
+    ],
+    "dev.director desktop": [
+      "Beranda",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Organisasi",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Layanan Saya",
+      "Laporan Eksekutif",
+      "Pengumuman",
+      "Pengaturan"
+    ],
+    "dev.director mobile": [
+      "Beranda",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Organisasi",
+      "Persetujuan",
+      "Perjalanan Dinas",
+      "Penugasan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Layanan Saya",
+      "Laporan Eksekutif",
+      "Pengumuman",
+      "Pengaturan"
+    ],
+    "dev.superadmin desktop": [
+      "Beranda",
+      "Karyawan",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Organisasi",
+      "Absensi",
+      "Persetujuan",
+      "Penugasan",
+      "Payroll",
+      "Kasbon & Deposit",
+      "Laporan Payroll",
+      "Inventaris Karyawan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Pengumuman",
+      "Akun"
+    ],
+    "dev.superadmin mobile": [
+      "Beranda",
+      "Karyawan",
+      "Rekrutmen",
+      "HCGA Command Center",
+      "Pelatihan & Pengembangan",
+      "KPI",
+      "Assessment",
+      "Assessment Organisasi",
+      "Organisasi",
+      "Absensi",
+      "Persetujuan",
+      "Penugasan",
+      "Payroll",
+      "Kasbon & Deposit",
+      "Laporan Payroll",
+      "Inventaris Karyawan",
+      "Aset Management",
+      "Inventaris Kantor",
+      "Pengumuman",
+      "Akun"
+    ]
+  },
+  "dialogs": [],
+  "supabaseHttp": 0,
+  "supabaseWs": 0,
+  "unexpectedSockets": [],
+  "apiErrors": [],
+  "notFound": [],
+  "failures": [],
+  "exceptions": [],
+  "maxOverflow": 0,
+  "requests": 1905
+}

@@ -4,10 +4,13 @@ import type { AuthApiError, OperationRequest } from "../../lib/api/client.ts";
 import { RequestList } from "../../components/RequestList.ts";
 import { formValues } from "../../lib/operations.ts";
 import { useWorkflow } from "../../hooks/useWorkflow.ts";
+import { LeaveWorkflow } from "../leave/LeaveWorkflow.ts";
+import { AttendanceWorkflow } from "../attendance/AttendanceWorkflow.ts";
 
 export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; onAuthError: (error: AuthApiError) => void }) {
   const [selected, setSelected] = useState<OperationRequest | null>(null);
-  const [typeCode, setTypeCode] = useState("");
+  // V17 opens the catalog on LEAVE (LegacyHome.tsx:2563).
+  const [typeCode, setTypeCode] = useState("LEAVE");
   const state = useWorkflow(async () => {
     const [types, own, inbox] = await Promise.all([getRequestTypes(), getRequests(), reviewer ? getRequests(true) : Promise.resolve({ items: [] })]);
     return { types: types.items, own: own.items, inbox: inbox.items };
@@ -15,7 +18,10 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
   async function detail(id: string, inbox: boolean) {
     await state.run(async () => { setSelected((await requestDetail(id, inbox)).request); });
   }
-  const types = state.data?.types ?? [];
+  // The generic catalog excludes LEAVE and ATT_CORR (migration 007); V17 lists
+  // them first and opens their dedicated forms.
+  const types = [{ code: "LEAVE", name: "Cuti / Izin" }, { code: "ATT_CORR", name: "Koreksi Kehadiran" },
+    ...(state.data?.types ?? []).filter((type) => type.code !== "LEAVE" && type.code !== "ATT_CORR")];
   const chosen = types.find((type) => type.code === typeCode) ?? types[0];
   return h("section", { className: "ess-page standalone-services" },
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "Layanan / Request"),
@@ -26,7 +32,10 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
       h("div", { className: "service-grid" }, ...types.map((type) => h("button", { type: "button", key: type.code,
         className: `service-card ${chosen?.code === type.code ? "selected" : ""}`, onClick: () => setTypeCode(type.code) },
         h("span", {}, type.name.slice(0, 2).toUpperCase()), h("b", {}, type.name), h("small", {}, type.code))))),
-    h("form", { className: "request-form standalone-operation-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
+    // V17 LegacyHome.tsx:9229-9240: LEAVE and ATT_CORR use their dedicated forms.
+    chosen?.code === "LEAVE" ? h(LeaveWorkflow, { onAuthError, embedded: true })
+    : chosen?.code === "ATT_CORR" ? h(AttendanceWorkflow, { reviewer: false, onAuthError, embedded: true })
+    : h("form", { className: "request-form standalone-operation-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
       const form = event.currentTarget;
       const values = formValues(event);
       void state.run(() => submitRequest({ type_code: chosen?.code ?? values.type_code, title: values.title, details: values.details }))

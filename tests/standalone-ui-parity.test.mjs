@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { canSwitchPortal, portalItems, portalSwitchLabel } from '../src/layouts/navigation/portalMode.ts';
+import { addressProgress, profileCompletion, profileSubmitBannerVisible } from '../src/features/profile/profileCompletion.ts';
+
+const menu = [['landing', 'Beranda'], ['profile', 'Profil Saya'], ['directory', 'Karyawan'], ['attendanceAdmin', 'Absensi'], ['attendance', 'Absensi Saya'],
+  ['leave', 'Cuti / Izin'], ['requests', 'Layanan Saya'], ['approvals', 'Persetujuan'], ['payroll', 'Payroll'], ['payslip', 'Slip Gaji'], ['payrollReport', 'Laporan Payroll'],
+  ['kpi', 'KPI'], ['kpiSelf', 'KPI Saya'], ['tasks', 'Penugasan'], ['accounts', 'Akun'], ['settings', 'Pengaturan']];
+
+test('V17 portal switch: HCGA admins with an employee record only; never Directors', () => {
+  assert.equal(canSwitchPortal({ hcga: true, employee_linked: true, director: false }), true);
+  assert.equal(canSwitchPortal({ hcga: true, employee_linked: false, director: false }), false);
+  assert.equal(canSwitchPortal({ hcga: true, employee_linked: true, director: true }), false);
+  assert.equal(canSwitchPortal({ hcga: false, employee_linked: true, director: false }), false);
+  assert.equal(portalSwitchLabel('admin'), 'Portal Karyawan');
+  assert.equal(portalSwitchLabel('employee'), 'Mode Admin');
+});
+
+test('V17 portal menus (LegacyHome.tsx:6070-6094)', () => {
+  const screens = (mode, caps, grants) => portalItems(menu, mode, caps, grants).map(([screen]) => screen);
+  const hcga = { hcga: true, employee_linked: true, director: false };
+  assert.deepEqual(screens('admin', hcga), ['landing', 'directory', 'attendanceAdmin', 'requests', 'approvals', 'payroll', 'payrollReport', 'kpi', 'tasks', 'accounts']);
+  assert.deepEqual(screens('employee', hcga), ['landing', 'profile', 'attendance', 'leave', 'requests', 'approvals', 'payslip', 'kpiSelf', 'tasks', 'settings'], 'Persetujuan visibility is decided by the shell');
+  assert.ok(screens('employee', hcga, 1).includes('payrollReport'), 'granted payroll report stays in the employee portal');
+  // A Super Admin without an employee record stays in the admin portal without own-record screens.
+  assert.deepEqual(screens('employee', { hcga: true, employee_linked: false }), ['landing', 'directory', 'attendanceAdmin', 'approvals', 'payroll', 'payrollReport', 'kpi', 'tasks', 'accounts']);
+  // Directors: executive workspace, no "Saya" screens, Pengaturan kept.
+  assert.deepEqual(screens('employee', { director: true, employee_linked: true }), ['landing', 'directory', 'attendanceAdmin', 'requests', 'approvals', 'payroll', 'payrollReport', 'kpi', 'tasks', 'accounts', 'settings']);
+  assert.deepEqual(portalItems(menu, 'admin', { employee_linked: true }), menu, 'employees: capability menu unchanged');
+});
+
+test('V17 profile completion formula and banner states', () => {
+  const ktp = { street_address: 'Jl. A', province_code: '31', city_code: '3171', district_code: '317101', village_code: '3171011001', postal_code: '10110' };
+  assert.equal(addressProgress(ktp, { same_as_ktp: true }), 100);
+  assert.equal(addressProgress(ktp, {}), 100, 'blank domicile follows KTP');
+  assert.equal(addressProgress({ street_address: 'Jl. A' }, { street_address: 'Jl. B' }), 17);
+  const employee = { personal_email: 'a@example.test', mobile_phone: '0812', birth_place: 'Jakarta', birth_date: '1990-01-01', gender: 'male', marital_status: 'single',
+    id_number: '3171010101900001', emergency_contact_name: 'B', emergency_contact_phone: '0813' };
+  assert.equal(profileCompletion(employee, ktp, { same_as_ktp: true }), 100);
+  assert.equal(profileCompletion({ ...employee, id_number: '123' }, ktp, { same_as_ktp: true }), 90, 'invalid NIK counts as missing');
+  assert.equal(profileCompletion({}, undefined, undefined), 0);
+  assert.equal(profileSubmitBannerVisible('draft'), true);
+  assert.equal(profileSubmitBannerVisible('revision_requested'), true);
+  assert.equal(profileSubmitBannerVisible('submitted'), false);
+  assert.equal(profileSubmitBannerVisible('verified_complete'), false);
+});
+
+test('V17 header: nav badges, profile menu entries and approval queue are wired', () => {
+  const topbar = readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8');
+  assert.match(topbar, /nav-badge/);
+  assert.match(topbar, /Ganti ruang kerja/);
+  assert.match(topbar, /Akhiri sesi dengan aman/);
+  assert.doesNotMatch(topbar, /onClick=\{\(\) => navigate\("profile"\)\}/, 'V17 profile menu has no Profil Saya entry');
+  const shell = readFileSync('src/layouts/StandaloneAuthShell.tsx', 'utf8');
+  assert.match(shell, /\["approvals", "Persetujuan"\]/);
+  assert.match(shell, /const approvals = adminPortal \|\| Boolean\(caps\?\.director\) \|\| canApproveLeave/);
+  assert.doesNotMatch(shell, /\["leave", "Cuti \/ Izin"\]/, 'V17 has no separate Cuti / Izin menu');
+  const services = readFileSync('src/features/requests/RequestWorkflow.ts', 'utf8');
+  assert.match(services, /chosen\?\.code === "LEAVE" \? h\(LeaveWorkflow, \{ onAuthError, embedded: true \}\)/);
+  assert.match(services, /useState\("LEAVE"\)/);
+  assert.doesNotMatch(shell, /"Verifikasi Profil"\]/, 'profile verification lives in Persetujuan as in V17');
+  assert.match(shell, /portalItems\(primaryItems, portalMode, caps/);
+  const queue = readFileSync('src/features/approvals/ApprovalQueue.tsx', 'utf8');
+  assert.match(queue, /Antrean Persetujuan/);
+  assert.match(queue, /workflow-summary/);
+  assert.match(readFileSync('src/features/dashboard/StandaloneDashboard.tsx', 'utf8'), /ess-submit-banner/);
+});

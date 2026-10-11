@@ -10,6 +10,8 @@ import { HcgaAttendanceChart, attendancePercent } from "./AttendanceWidgets.tsx"
 import { standaloneAuthClient } from "../../lib/api/apiClient";
 import { attendanceLocation } from "../attendance/StandaloneAttendance";
 import { whatsappQrDataUrl, whatsappUrl } from "../../lib/whatsappQr.ts";
+import { useProfileSubmitState } from "../profile/useProfileSubmitState.ts";
+import { profileSubmitBannerVisible } from "../profile/profileCompletion.ts";
 
 // V17 summarizeAttendanceRows(): official status, not raw late minutes.
 function summarizeAttendance(rows: Array<{ attendance_date: string; status: string }>) {
@@ -63,6 +65,8 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
   const [radarBusy, setRadarBusy] = useState(false);
   const [radarError, setRadarError] = useState("");
   useEffect(() => setRadar(summary.peopleRadar), [summary.peopleRadar]);
+  // V17 ESS dashboard profile submit banner (LegacyHome.tsx:2524-2529).
+  const profileSubmit = useProfileSubmitState(Boolean(!reviewer && !director && profile?.employee));
   async function refreshRadar() {
     setRadar(await peopleRadarApi.load());
   }
@@ -126,7 +130,13 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
     </div><div className="ess-main-grid">
       <article className="ess-today-card"><p className="eyebrow">AKTIVITAS TERAKHIR</p><h2>Absensi Saya</h2>{summary.lastAttendance ? <div className="ess-attendance-line"><strong>{new Date(`${summary.lastAttendance.attendance_date}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</strong><span>Masuk {summary.lastAttendance.first_in ? new Date(summary.lastAttendance.first_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><span>Pulang {summary.lastAttendance.last_out ? new Date(summary.lastAttendance.last_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><em>{summary.lastAttendance.status}</em></div> : <p>Belum ada data absensi bulan ini.</p>}<button type="button" className="outline-action" onClick={() => onNavigate("attendance")}>Lihat Rekap Absensi</button></article>
       <article className="ess-request-card"><p className="eyebrow">PENGAJUAN TERBARU</p><h2>Status layanan</h2>{latestRequest.length ? latestRequest.map((request) => <div key={request.id}><span>{request.type_name}</span><b>{request.title}</b><em className={`request-status ${request.status}`}>{request.status}</em></div>) : <p>{summary.myRequests ? "Belum ada pengajuan." : "Status pengajuan belum tersedia."}</p>}<button type="button" className="outline-action" onClick={() => onNavigate("requests")}>Buat Pengajuan</button></article>
-    </div></>}
+    </div>
+    {profileSubmitBannerVisible(profileSubmit.state?.status) && <div className="ess-submit-banner">
+      <div><b>Data sudah siap diperiksa?</b><span>Kolom BPJS, NPWP, dan rekening boleh tetap kosong dan dapat dilengkapi HCGA.</span></div>
+      <button type="button" className="primary-action" disabled={profileSubmit.busy || profileSubmit.state!.completion < 100} onClick={() => void profileSubmit.submit()}>
+        {profileSubmit.state!.completion < 100 ? `Lengkapi Profil (${profileSubmit.state!.completion}%)` : "Kirim untuk Verifikasi"}</button>
+    </div>}
+    {profileSubmit.message && <div className="request-feedback" role="status">{profileSubmit.message}</div>}</>}
     {reviewer && <div className="stats" aria-label="Ringkasan utama">
       <article><span>Total Karyawan</span><strong>{summary.employees ?? "—"}</strong>
         <small>{summary.employees === null || summary.inactiveEmployees === null ? "Karyawan terdaftar" : `${summary.employees - summary.inactiveEmployees} aktif · ${summary.inactiveEmployees} nonaktif`}</small></article>

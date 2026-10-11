@@ -13,7 +13,7 @@ export function attendancePeriodNavigation(periods: AttendanceSchedule["periods"
   return { current: ordered[index] ?? null, previous: ordered[index - 1] ?? null, next: ordered[index + 1] ?? null };
 }
 
-export function AttendanceWorkflow({ reviewer, onAuthError }: { reviewer: boolean; onAuthError: (error: AuthApiError) => void }) {
+export function AttendanceWorkflow({ reviewer, onAuthError, embedded = false }: { reviewer: boolean; onAuthError: (error: AuthApiError) => void; embedded?: boolean }) {
   const [date, setDate] = useState(jakartaDate);
   const [selected, setSelected] = useState<OperationRequest | null>(null);
   const initialDate = useRef(true);
@@ -31,7 +31,7 @@ export function AttendanceWorkflow({ reviewer, onAuthError }: { reviewer: boolea
   const schedule = state.data?.schedule;
   const periods = attendancePeriodNavigation(schedule?.periods ?? [], date);
   return h("section", { className: "ess-detail-page standalone-attendance-workflow" },
-    h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "JADWAL KERJA"),
+    !embedded && h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "JADWAL KERJA"),
       h("h2", {}, "Jadwal / Periode Kehadiran"), h("p", {}, "Periode dan kalender kerja yang berlaku pada tanggal terpilih."))),
     state.busy && h("p", { role: "status" }, "Memuat…"), state.error && h("p", { role: "alert" }, state.error),
     h("form", { className: "standalone-directory-filters standalone-schedule-picker", onSubmit: (event: { preventDefault(): void }) => { event.preventDefault(); void state.run(); } },

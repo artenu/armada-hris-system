@@ -9,7 +9,8 @@ import { standaloneAuthClient } from "../lib/api/apiClient.ts";
 // unread notifications, opening the approval queue. Employee portal: new
 // tasks + actionable leave approvals + unread request notices, opening the
 // first relevant screen. Refreshed on focus and every 3 minutes (V17.32).
-export type NotificationCenter = { count: number; target: string; notifications: ArmadaNotification[]; open: () => void };
+// badges: V17 nav badges per screen (Penugasan, Layanan Saya; admin Persetujuan).
+export type NotificationCenter = { count: number; target: string; notifications: ArmadaNotification[]; badges: Record<string, number>; open: () => void };
 const ess = essApi();
 
 export function useNotificationCenter({ enabled, admin, hcga, myEmployeeId, onNavigate }: {
@@ -42,6 +43,7 @@ export function useNotificationCenter({ enabled, admin, hcga, myEmployeeId, onNa
   }, [enabled, admin, hcga, myEmployeeId]);
   const requestNotices = state.notifications.filter(n => n.target_tab === "Layanan Saya" || n.category === "request").length;
   const count = admin ? state.pending + state.profiles + state.notifications.length : state.tasks + state.leave + requestNotices;
-  const target = admin ? (state.profiles > 0 && state.pending === 0 ? "profileReviews" : "requests") : state.leave > 0 ? "leave" : state.tasks > 0 ? "tasks" : "requests";
-  return { count, target, notifications: state.notifications, open: () => { onNavigate(target); void ess.markNotificationsRead().then(() => refresh()); } };
+  const target = admin || state.leave > 0 ? "approvals" : state.tasks > 0 ? "tasks" : "requests";
+  const badges: Record<string, number> = admin ? { approvals: state.pending + state.profiles } : { tasks: state.tasks, requests: requestNotices };
+  return { count, target, notifications: state.notifications, badges, open: () => { onNavigate(target); void ess.markNotificationsRead().then(() => refresh()); } };
 }

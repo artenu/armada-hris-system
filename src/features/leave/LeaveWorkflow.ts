@@ -5,7 +5,9 @@ import { RequestList } from "../../components/RequestList.ts";
 import { formValues, jakartaDate } from "../../lib/operations.ts";
 import { useWorkflow } from "../../hooks/useWorkflow.ts";
 
-export function LeaveWorkflow({ onAuthError }: { onAuthError: (error: AuthApiError) => void }) {
+// embedded: rendered inside Layanan Saya for the LEAVE service (V17 LegacyHome.tsx:9229);
+// decisions are made in Persetujuan.
+export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: (error: AuthApiError) => void; embedded?: boolean }) {
   const [start, setStart] = useState(jakartaDate);
   const [end, setEnd] = useState(jakartaDate);
   const [preview, setPreview] = useState<LeavePreview | null>(null);
@@ -19,10 +21,10 @@ export function LeaveWorkflow({ onAuthError }: { onAuthError: (error: AuthApiErr
     await state.run(async () => { setSelected((await leaveDetail(id, inbox)).request); });
   }
   return h("section", { className: "ess-detail-page standalone-leave" },
-    h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "CUTI / IZIN"), h("h1", {}, "Pengajuan cuti & izin"),
+    !embedded && h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "CUTI / IZIN"), h("h1", {}, "Pengajuan cuti & izin"),
       h("p", {}, "Saldo, pengajuan, dan persetujuan Anda."))),
     state.busy && h("p", { role: "status" }, "Memuat…"), state.error && h("p", { role: "alert" }, state.error),
-    h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi"),
+    !embedded && h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi"),
     state.data && h("div", { className: "leave-balance-card" }, h("div", {}, h("small", {}, `SALDO CUTI ${state.data.summary.year}`),
       h("strong", {}, `${state.data.summary.available} hari`), h("span", {}, `Digunakan ${state.data.summary.used} · Dicadangkan ${state.data.summary.reserved}`))),
     h("form", { className: "request-form standalone-operation-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
@@ -44,7 +46,7 @@ export function LeaveWorkflow({ onAuthError }: { onAuthError: (error: AuthApiErr
     h(RequestList, { title: "Pengajuan Saya", items: state.data?.own ?? [], busy: state.busy,
       onDetail: (id) => { void detail(id, false); },
       onCancel: (id, reason) => { void state.run(() => cancelLeave(id, reason)).then((ok) => { if (ok) setSelected(null); }); } }),
-    state.data?.summary.can_approve && h(RequestList, { title: "Inbox Persetujuan Cuti / Izin", items: state.data.inbox, busy: state.busy, error: state.error,
+    !embedded && state.data?.summary.can_approve && h(RequestList, { title: "Inbox Persetujuan Cuti / Izin", items: state.data.inbox, busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); },
       onDecide: (id, action, body) => state.run(() => decideLeave(id, action, body)) }),
     selected && h(RequestList, { title: "Detail Pengajuan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));

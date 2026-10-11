@@ -9,6 +9,7 @@ export function phase4Screens(caps: Capabilities | null, reportGrants: string[] 
     ["payroll", "Payroll", caps.hcga],
     ["deposits", "Kasbon & Deposit", caps.hcga],
     ["payslip", "Slip Gaji", caps.employee_linked],
-    ["payrollReport", "Laporan Payroll", caps.hcga || caps.director || reportGrants.length > 0],
+    // V17 names the Director view "Laporan Eksekutif" (LegacyHome.tsx:6071).
+    ["payrollReport", caps.director && !caps.hcga ? "Laporan Eksekutif" : "Laporan Payroll", caps.hcga || caps.director || reportGrants.length > 0],
   ] as Array<[Phase4Screen, string, boolean]>).filter(([, , visible]) => visible).map(([screen, label]) => [screen, label]);
 }
