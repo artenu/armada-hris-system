@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
-import { StandaloneAuthClient, AuthApiError } from '../app/api/client.ts';
-import { recruitmentApi, candidatePublicApi } from '../app/api/recruitment.ts';
-import { hcgaApi } from '../app/api/hcga.ts';
-import { inventoryApi } from '../app/api/inventory.ts';
-import { trainingApi } from '../app/api/training.ts';
-import { travelApi } from '../app/api/travel.ts';
-import { toResult, apiError } from '../app/api/result.ts';
-import { phase2Screens } from '../app/shared/phase2Screens.ts';
+import { StandaloneAuthClient, AuthApiError } from '../src/lib/api/client.ts';
+import { recruitmentApi, candidatePublicApi } from '../src/features/recruitment/api/recruitment.ts';
+import { hcgaApi } from '../src/lib/api/hcga.ts';
+import { inventoryApi } from '../src/features/inventory/api/inventory.ts';
+import { trainingApi } from '../src/lib/api/training.ts';
+import { travelApi } from '../src/features/travel/api/travel.ts';
+import { toResult, apiError } from '../src/lib/api/result.ts';
+import { phase2Screens } from '../src/layouts/navigation/phase2Screens.ts';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const token = 'a'.repeat(40);
@@ -117,13 +117,13 @@ test('Phase 2 menus follow server capabilities (UI convenience only)', () => {
 
 test('all migrated Phase 2 folders and entry points have zero direct Supabase calls', () => {
   const pattern = /supabase\s*\.\s*(rpc|from|auth|storage)|from\s+["'][./]*supabase["']/i;
-  for (const folder of ['api', 'recruitment', 'hcga', 'inventory', 'training', 'travel', 'shared']) {
-    const root = new URL(`../app/${folder}/`, import.meta.url);
+  for (const folder of ['src/lib/api', 'src/features/recruitment', 'src/features/hcga', 'src/features/inventory', 'src/features/training', 'src/features/travel', 'src/layouts', 'src/lib']) {
+    const root = new URL(`../${folder}/`, import.meta.url);
     for (const file of readdirSync(root)) if (/\.tsx?$/.test(file)) assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), pattern, `${folder}/${file}`);
   }
-  assert.doesNotMatch(readFileSync(new URL('../app/auth/StandaloneAuthShell.tsx', import.meta.url), 'utf8'), pattern);
+  assert.doesNotMatch(readFileSync(new URL('../src/layouts/StandaloneAuthShell.tsx', import.meta.url), 'utf8'), pattern);
   for (const entry of ['biodata', 'test']) {
     const source = readFileSync(new URL(`../cpanel/rekrutmen/${entry}/main.tsx`, import.meta.url), 'utf8');
-    assert.match(source, /VITE_STANDALONE_AUTH === "true"\s*\n\s*\? import\("\.\.\/\.\.\/\.\.\/app\/recruitment\//);
+    assert.match(source, /VITE_STANDALONE_AUTH === "true"\s*\n\s*\? import\("\.\.\/\.\.\/\.\.\/src\/features\/recruitment\//);
   }
 });

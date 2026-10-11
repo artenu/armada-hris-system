@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { v17Screens } from '../app/shared/v17Screens.ts';
-import { groupNavigation } from '../app/shared/legacyNavigation.ts';
-import { attendanceAdminApi } from '../app/api/attendanceAdmin.ts';
-import { accountsApi } from '../app/api/accounts.ts';
-import { tasksApi } from '../app/api/tasks.ts';
-import { announcementsApi } from '../app/api/announcements.ts';
-import { essApi } from '../app/api/ess.ts';
-import { summarizeAttendanceRows, groupAttendanceByCategory } from '../app/dashboard/attendanceSummary.ts';
+import { v17Screens } from '../src/layouts/navigation/v17Screens.ts';
+import { groupNavigation } from '../src/layouts/navigation/legacyNavigation.ts';
+import { attendanceAdminApi } from '../src/features/attendance/api/attendanceAdmin.ts';
+import { accountsApi } from '../src/features/accounts/api/accounts.ts';
+import { tasksApi } from '../src/lib/api/tasks.ts';
+import { announcementsApi } from '../src/features/announcements/api/announcements.ts';
+import { essApi } from '../src/lib/api/ess.ts';
+import { summarizeAttendanceRows, groupAttendanceByCategory } from '../src/features/dashboard/attendanceSummary.ts';
 
 const base = { hcga: false, director: false, employee_linked: true };
 const user = (roles) => ({ id: 'u', full_name: 'DEV', email: 'dev@example.test', status: 'active', employee_id: 'e', must_change_password: false, mfa_required: false, roles });
@@ -68,8 +68,8 @@ test('V17 attendance summaries use the official status, not raw late minutes (V1
 });
 
 test('Phase 4.8 standalone modules contain no direct Supabase access or realtime channels', () => {
-  const roots = ['app/attendance', 'app/accounts', 'app/organization', 'app/tasks', 'app/announcements', 'app/settings', 'app/chat', 'app/employee', 'app/dashboard', 'app/shell'];
-  const singles = ['app/api/attendanceAdmin.ts', 'app/api/accounts.ts', 'app/api/tasks.ts', 'app/api/announcements.ts', 'app/api/ess.ts', 'app/api/employeeProfile.ts', 'app/shared/legacyPrint.ts', 'app/shared/v17Screens.ts'];
+  const roots = ['src/features/attendance', 'src/features/accounts', 'src/features/organization', 'src/features/tasks', 'src/features/announcements', 'src/features/settings', 'src/features/chat', 'src/features/employee', 'src/features/dashboard', 'src/hooks', 'src/layouts'];
+  const singles = ['src/features/attendance/api/attendanceAdmin.ts', 'src/features/accounts/api/accounts.ts', 'src/lib/api/tasks.ts', 'src/features/announcements/api/announcements.ts', 'src/lib/api/ess.ts', 'src/features/employee/api/employeeProfile.ts', 'src/lib/legacyPrint.ts', 'src/layouts/navigation/v17Screens.ts'];
   function files(directory) { return readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]); }
   for (const file of [...roots.flatMap(root => files(root)), ...singles].filter(name => /\.(ts|tsx)$/.test(name))) {
     const source = readFileSync(file, 'utf8');
@@ -78,9 +78,9 @@ test('Phase 4.8 standalone modules contain no direct Supabase access or realtime
 });
 
 test('V17 sensitive identity fields stay in the HCGA full-profile client only', () => {
-  const general = readFileSync('app/auth/employeeApi.ts', 'utf8');
+  const general = readFileSync('src/features/employee/api/employeeApi.ts', 'utf8');
   for (const field of ['npwp_number', 'bank_account_no', 'bpjs_health']) assert.doesNotMatch(general, new RegExp(field), field);
-  const full = readFileSync('app/api/employeeProfile.ts', 'utf8');
+  const full = readFileSync('src/features/employee/api/employeeProfile.ts', 'utf8');
   assert.match(full, /\/api\/employees\/\$\{enc\(id\)\}\/full-profile/);
   for (const field of ['npwp_number', 'bank_account_no', 'bpjs_health']) assert.match(full, new RegExp(field), field);
 });

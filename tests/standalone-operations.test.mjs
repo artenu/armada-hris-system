@@ -3,16 +3,16 @@ import { test } from 'node:test';
 import { readFileSync,readdirSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { StandaloneAuthClient,AuthApiError } from '../app/api/client.ts';
-import { getSchedule,getCorrections,submitCorrection,correctionDetail,decideCorrection } from '../app/api/attendance.ts';
-import { getLeaveSummary,previewLeave,submitLeave,getLeaveRequests,leaveDetail,cancelLeave,decideLeave } from '../app/api/leave.ts';
-import { getRequestTypes,getRequests,submitRequest,requestDetail,decideRequest } from '../app/api/requests.ts';
-import { AttendanceWorkflow, attendancePeriodNavigation } from '../app/attendance/AttendanceWorkflow.ts';
-import { LeaveWorkflow } from '../app/leave/LeaveWorkflow.ts';
-import { RequestWorkflow } from '../app/requests/RequestWorkflow.ts';
-import { RequestList } from '../app/shared/RequestList.ts';
-import { operationMessage } from '../app/shared/operations.ts';
-import { StandaloneNavigation } from '../app/auth/StandaloneNavigation.ts';
+import { StandaloneAuthClient,AuthApiError } from '../src/lib/api/client.ts';
+import { getSchedule,getCorrections,submitCorrection,correctionDetail,decideCorrection } from '../src/lib/api/attendance.ts';
+import { getLeaveSummary,previewLeave,submitLeave,getLeaveRequests,leaveDetail,cancelLeave,decideLeave } from '../src/lib/api/leave.ts';
+import { getRequestTypes,getRequests,submitRequest,requestDetail,decideRequest } from '../src/lib/api/requests.ts';
+import { AttendanceWorkflow, attendancePeriodNavigation } from '../src/features/attendance/AttendanceWorkflow.ts';
+import { LeaveWorkflow } from '../src/features/leave/LeaveWorkflow.ts';
+import { RequestWorkflow } from '../src/features/requests/RequestWorkflow.ts';
+import { RequestList } from '../src/components/RequestList.ts';
+import { operationMessage } from '../src/lib/operations.ts';
+import { StandaloneNavigation } from '../src/layouts/navigation/StandaloneNavigation.ts';
 const id='00000000-0000-4000-8000-000000000001';
 test('attendance period navigation orders periods and disables both boundaries',()=>{
  const periods=[
@@ -86,8 +86,8 @@ test('request details render pending/approved status, original attendance and au
  assert.match(complete,/approved/);assert.doesNotMatch(complete,/Setujui|Batalkan/);
 });
 test('all migrated Phase 1 folders have zero direct Supabase auth/from/rpc calls',()=>{
- for(const folder of ['api','attendance','leave','requests','shared']) {
-  const root=new URL(`../app/${folder}/`,import.meta.url);
+ for(const folder of ['src/lib/api','src/features/attendance','src/features/leave','src/features/requests','src/lib','src/components','src/hooks']) {
+  const root=new URL(`../${folder}/`,import.meta.url);
   for(const file of readdirSync(root)) if(file.endsWith('.ts'))assert.doesNotMatch(readFileSync(new URL(file,root),'utf8'),/supabase\s*\.\s*(rpc|from|auth)/i);
  }
 });

@@ -3,7 +3,7 @@ import tsParser from "@typescript-eslint/parser";
 
 export default [
   {
-    files: ["app/page.tsx", "app/*.tsx"],
+    files: ["app/**/*.tsx", "src/**/*.tsx"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {

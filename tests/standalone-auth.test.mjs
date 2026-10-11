@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../app/auth/apiClient.ts';
-import { profileFacts, addressSummary } from '../app/auth/profileFacts.ts';
+import { StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../src/lib/api/apiClient.ts';
+import { profileFacts, addressSummary } from '../src/features/profile/profileFacts.ts';
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { StandaloneProfileView } from '../app/auth/StandaloneProfileView.ts';
-import { normalizeAddress } from '../app/auth/profileAddress.ts';
-import { StandaloneEmployeeDirectory } from '../app/auth/StandaloneEmployeeDirectory.ts';
-import { StandaloneNavigation, canViewDirectory } from '../app/auth/StandaloneNavigation.ts';
-import { AttendanceView, StandaloneAttendance, loadAttendance, attendanceLocation, attendanceMessage } from '../app/auth/StandaloneAttendance.ts';
+import { StandaloneProfileView } from '../src/features/profile/StandaloneProfileView.ts';
+import { normalizeAddress } from '../src/features/profile/profileAddress.ts';
+import { StandaloneEmployeeDirectory } from '../src/features/employee/StandaloneEmployeeDirectory.ts';
+import { StandaloneNavigation, canViewDirectory } from '../src/layouts/navigation/StandaloneNavigation.ts';
+import { AttendanceView, StandaloneAttendance, loadAttendance, attendanceLocation, attendanceMessage } from '../src/features/attendance/StandaloneAttendance.ts';
 
 const profile = { id: 'test-user', full_name: 'Test User', email: 'test@example.test',
   status: 'active', employee_id: null, must_change_password: false,
@@ -76,7 +76,7 @@ test('attendance 401 refreshes once and retries without losing the punch payload
 });
 
 test('standalone attendance contains no Supabase calls and keeps the legacy feature flag', () => {
-  const view = readFileSync(new URL('../app/auth/StandaloneAttendance.ts', import.meta.url), 'utf8');
+  const view = readFileSync(new URL('../src/features/attendance/StandaloneAttendance.ts', import.meta.url), 'utf8');
   assert.doesNotMatch(view, /supabase|\.rpc\(|\.from\(/i);
   const page = readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8');
   assert.match(page, /VITE_STANDALONE_AUTH/);
@@ -266,7 +266,7 @@ test('loads the ESS profile from the Node API after authentication', async () =>
   assert.deepEqual(calls.map(({ path }) => path),
     ['/api/auth/login', '/api/auth/me', '/api/me/profile']);
   assert.equal(calls[2].init.headers.get('Authorization'), 'Bearer access-1');
-  const source = readFileSync(new URL('../app/auth/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../src/layouts/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /supabase/i);
 });
 
@@ -344,7 +344,7 @@ test('directory and references load from Node with validated filter parameters',
   assert.deepEqual(await client.getReference('companies'), references.companies);
   assert.deepEqual(calls.map(({ path }) => path),
     ['/api/auth/login', '/api/employees', '/api/reference/companies']);
-  const shell = readFileSync(new URL('../app/auth/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
+  const shell = readFileSync(new URL('../src/layouts/StandaloneAuthShell.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(shell, /supabase/i);
 });
 

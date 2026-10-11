@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
-import { StandaloneAuthClient } from '../app/api/client.ts';
-import { endpoint, upsert } from '../app/api/ops.ts';
-import { fleetApi } from '../app/api/fleet.ts';
-import { officeVehicleApi } from '../app/api/officeVehicle.ts';
-import { kpiApi } from '../app/api/kpi.ts';
-import { assessmentApi } from '../app/api/assessment.ts';
-import { phase2Screens } from '../app/shared/phase2Screens.ts';
+import { StandaloneAuthClient } from '../src/lib/api/client.ts';
+import { endpoint, upsert } from '../src/lib/api/ops.ts';
+import { fleetApi } from '../src/features/fleet/api/fleet.ts';
+import { officeVehicleApi } from '../src/features/office-vehicle/api/officeVehicle.ts';
+import { kpiApi } from '../src/lib/api/kpi.ts';
+import { assessmentApi } from '../src/features/assessment/api/assessment.ts';
+import { phase2Screens } from '../src/layouts/navigation/phase2Screens.ts';
 
 const id = '00000000-0000-4000-8000-000000000001';
 function mocked(handler = () => ({ body: { result: { ok: true } } })) {
@@ -82,8 +82,8 @@ test('Phase 3 menus follow fleet/HCGA/director capabilities', () => {
 
 test('migrated Phase 3 folders have zero direct Supabase calls', () => {
   const pattern = /supabase\s*\.\s*(rpc|from|auth|storage)|from\s+["'][./]*supabase["']/i;
-  for (const folder of ['fleet', 'office-vehicle', 'kpi', 'assessment', 'api', 'shared']) {
-    const root = new URL(`../app/${folder}/`, import.meta.url);
+  for (const folder of ['src/features/fleet', 'src/features/office-vehicle', 'src/features/kpi', 'src/features/assessment', 'src/lib/api', 'src/layouts/navigation']) {
+    const root = new URL(`../${folder}/`, import.meta.url);
     for (const file of readdirSync(root)) if (/\.tsx?$/.test(file)) assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), pattern, `${folder}/${file}`);
   }
 });
