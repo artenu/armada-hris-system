@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "step": "superadmin explicit link (identity confirmed)",
+      "ok": true,
+      "confirmation": "identity mismatch prompt shown and accepted",
+      "linkedEmployeeHiddenFromChoices": true
+    },
+    {
+      "step": "superadmin conflicting link rejected",
+      "ok": true,
+      "status": 422,
+      "message": "Karyawan sudah terhubung ke akun lain"
+    },
+    {
+      "step": "superadmin login email change",
+      "ok": true,
+      "contactEmailUnchanged": true
+    },
+    {
+      "step": "superadmin logout",
+      "ok": true
+    },
+    {
+      "step": "renamed account: dashboard WhatsApp QR (local)",
+      "ok": true,
+      "decodedMatchesNormalizedPhone": true,
+      "size": "180x180"
+    },
+    {
+      "step": "renamed account: own profile",
+      "ok": true
+    },
+    {
+      "step": "renamed account: no admin menus",
+      "ok": true
+    },
+    {
+      "step": "renamed account logout",
+      "ok": true
+    },
+    {
+      "step": "employee heartbeat sent",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "step": "chat: coworker online",
+      "ok": true
+    },
+    {
+      "step": "chat: coworker offline after threshold",
+      "ok": true
+    },
+    {
+      "step": "chat: message still sends",
+      "ok": true
+    },
+    {
+      "step": "employee: no admin menus; account APIs denied",
+      "ok": true
+    }
+  ],
+  "supabaseHttp": 0,
+  "supabaseWs": 0,
+  "unexpectedSockets": [],
+  "apiErrors": [],
+  "notFound": [],
+  "failures": [],
+  "exceptions": [],
+  "heartbeats": [
+    204,
+    200,
+    204,
+    200,
+    204,
+    200
+  ],
+  "requests": 762,
+  "apiCalls": 158
+}
