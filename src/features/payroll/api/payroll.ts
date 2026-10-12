@@ -36,7 +36,10 @@ export const payrollApi = {
   updatePolicy: endpoint<unknown>(standaloneAuthClient, "PUT", "/api/payroll/policy"),
   accountability: endpoint<{ report: Record<string, unknown> | null; attachments: Array<Record<string, unknown>>; superseded_count: number }>(standaloneAuthClient, "GET", "/api/payroll/runs/:p_run_id/accountability"),
   saveAccountability: endpoint<unknown>(standaloneAuthClient, "PUT", "/api/payroll/runs/:p_run_id/accountability"),
-  attachmentLink: endpoint<{ url: string; expires_in: number }>(standaloneAuthClient, "POST", "/api/payroll/runs/:p_run_id/accountability/attachments/:p_attachment_id/link"),
+  attachmentLink: ({ p_run_id, p_attachment_id, download = false }: { p_run_id: string; p_attachment_id: string; download?: boolean }) =>
+    toResult(standaloneAuthClient.requestOperation<{ url: string; expires_in: number }>(
+      `/api/payroll/runs/${encodeURIComponent(p_run_id)}/accountability/attachments/${encodeURIComponent(p_attachment_id)}/link`,
+      "POST", { download })),
   deleteAttachment: endpoint<{ deleted: boolean }>(standaloneAuthClient, "DELETE", "/api/payroll/runs/:p_run_id/accountability/attachments/:p_attachment_id"),
   uploadAttachment: (runId: string, file: File) => toResult(standaloneAuthClient.uploadOperation<{ id: string; file_name: string }>(
     `/api/payroll/runs/${encodeURIComponent(runId)}/accountability/attachments`, file, file.name)),

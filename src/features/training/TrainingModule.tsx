@@ -87,6 +87,8 @@ function fmtSize(bytes: number | null) {
 function buildMaterialViewerUrl(fileName: string, signedUrl: string) {
   const lower = fileName.toLowerCase();
   if (lower.endsWith(".pdf")) return signedUrl;
+  // Office Online cannot retrieve a signed URL served only on this device.
+  if (["localhost", "127.0.0.1", "[::1]"].includes(new URL(signedUrl).hostname)) return signedUrl;
   if (/\.(ppt|pptx|doc|docx|xls|xlsx)$/.test(lower)) {
     return `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(signedUrl)}`;
   }
