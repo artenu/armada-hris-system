@@ -1,5 +1,6 @@
-import { createElement as h } from "react";
+import { createElement as h, useEffect, useState } from "react";
 import type { StandaloneProfile } from "../../lib/api/apiClient";
+import { essApi, servedByApi } from "../../lib/api/ess.ts";
 import { addressSummary } from "./profileFacts.ts";
 
 type Employee = NonNullable<StandaloneProfile["employee"]>;
@@ -39,19 +40,33 @@ function details(employee: Employee): Array<[string, string]> {
 export function StandaloneProfileView({ profile, summaryOnly = false, verified = false, extraDetails = [] }: {
   profile: StandaloneProfile; summaryOnly?: boolean; verified?: boolean; extraDetails?: Array<[string, string]> }) {
   const employee = profile.employee;
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  useEffect(() => {
+    setPhotoUrl(null);
+    if (!employee) return;
+    let active = true;
+    void essApi().profilePhotoLink().then(({ data }) => {
+      const url = data?.url;
+      if (active) setPhotoUrl(servedByApi(url) ? url || null : null);
+    });
+    return () => { active = false; };
+  }, [employee?.employee_id]);
   if (!employee) return h("div", { className: "ess-empty" }, "Akun ini belum terhubung ke data karyawan. Hubungi HCGA.");
 
   return h("section", { className: "ess-detail-page standalone-ess-profile" },
     h("div", { className: "employee-titlebar" }, h("div", null,
       h("p", { className: "eyebrow" }, "PROFIL SAYA"),
       h("h1", null, "Data pribadi & pekerjaan"),
-      h("p", null, "Data pekerjaan berasal dari master HCGA dan tidak dapat diubah oleh karyawan."))),
+      h("p", null, "Data pekerjaan berasal dari master HCGA dan tidak dapat diubah oleh karyawan.")),
+      photoUrl && h("img", { className: "profile-editor-photo", src: photoUrl, alt: "Foto profil saya" })),
     h("div", { className: "ess-profile-overview ess-work-summary" },
       ([ ["Nama lengkap", employee.full_name], ["Nomor karyawan", employee.employee_no], ["Perusahaan", employee.company], ["Jabatan", employee.position] ] as const)
         .map(([label, value]) => h("article", { key: label }, h("span", null, label), h("strong", null, display(value))))),
     !summaryOnly && h("div", { className: "verified-profile-view" },
       h("aside", { className: "profile-identity-card" },
-        h("div", { className: "profile-photo" }, h("span", null, initials(employee.full_name))),
+        h("div", { className: "profile-photo" }, photoUrl
+          ? h("img", { src: photoUrl, alt: "Foto profil saya" })
+          : h("span", null, initials(employee.full_name))),
         h("div", null, h("h2", null, display(employee.full_name)),
           h("p", null, `${display(employee.employee_no)} · ${display(employee.position)}`),
           h("strong", null, verified ? "Terverifikasi HCGA" : "Data master HCGA"))),

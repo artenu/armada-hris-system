@@ -2,6 +2,8 @@ import { createElement as h, useEffect, useState, type FormEvent } from "react";
 import type { DirectoryEmployee, DirectoryPage, DirectoryQuery, ReferenceKind, ReferenceOption } from "../../lib/api/apiClient";
 import { employeeApi, type EmployeeDetail, type EmployeeReport, type EmployeeReportDimension, type EmployeeReportRow } from "./api/employeeApi.ts";
 import { EmployeeEditor } from "./EmployeeEditor.ts";
+import { employeeProfileApi } from "./api/employeeProfile.ts";
+import { servedByApi } from "../../lib/api/ess.ts";
 
 export type DirectoryReferences = Record<ReferenceKind, ReferenceOption[]>;
 const reportDimensions: Array<[EmployeeReportDimension, string]> = [
@@ -27,6 +29,17 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
   const [selected, setSelected] = useState<Pick<DirectoryEmployee, "id" | "full_name" | "employee_no"> | null>(null);
   const [detailData, setDetailData] = useState<EmployeeDetail | null>(null);
   const [detailError, setDetailError] = useState("");
+  const [detailPhotoUrl, setDetailPhotoUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!selected) return;
+    let active = true;
+    setDetailPhotoUrl(null);
+    void employeeProfileApi().photoLink(selected.id).then(({ data }) => {
+      const url = data?.url;
+      if (active) setDetailPhotoUrl(servedByApi(url) ? url || null : null);
+    });
+    return () => { active = false; };
+  }, [selected?.id]);
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -88,7 +101,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     finally { setExporting(false); }
   };
   const openDetail = (employee: Pick<DirectoryEmployee, "id" | "full_name" | "employee_no">) => {
-    setSelected(employee); setDetailData(null); setDetailError("");
+    setSelected(employee); setDetailData(null); setDetailError(""); setDetailPhotoUrl(null);
     void employeeApi.detail(employee.id).then((result) => setDetailData(result.employee))
       .catch((cause) => setDetailError(cause instanceof Error ? cause.message : "Detail belum tersedia."));
   };
@@ -139,6 +152,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
   const detail = selected && h("div", { className: "modal-backdrop", role: "presentation", onMouseDown: () => setSelected(null) },
     h("section", { className: "employee-modal standalone-employee-detail", role: "dialog", "aria-modal": true, "aria-label": `Detail ${selected.full_name}`, onMouseDown: (event: { stopPropagation(): void }) => event.stopPropagation() },
       h("div", { className: "modal-heading" }, h("div", {}, h("p", { className: "eyebrow" }, "MASTER KARYAWAN"), h("h2", {}, selected.full_name), h("small", {}, selected.employee_no)),
+        detailPhotoUrl && h("img", { className: "profile-editor-photo", src: detailPhotoUrl, alt: `Foto ${selected.full_name}` }),
         h("button", { type: "button", "aria-label": "Tutup detail", onClick: () => setSelected(null) }, "×")),
       detailError && h("p", { role: "alert", className: "request-feedback" }, detailError),
       !detailData && !detailError && h("p", { role: "status" }, "Memuat biodata…"),
