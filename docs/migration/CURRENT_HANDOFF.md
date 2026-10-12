@@ -4,7 +4,7 @@ Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the 
 
 ## Phase
 
-**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 local DEV integrity and five of eight final historical storage actions pass; formal storage sign-off remains pending three no-sample actions, orphan provenance review, and NAS verification.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 is signed off for local DEV (Phase 5.3).** All 8 storage workflows pass in DEV: 5 with historical files and 3 with synthetic files only, because the source has no files for travel, fleet documents or announcement attachments. NAS verification is deferred to server deployment. **Phase 6 UAT is prepared but has not started** (`phase6-uat-checklist.md`). This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
 
 ## Branches
 
@@ -80,7 +80,27 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   visibility change was restored; removal affected only a private test copy.
   Travel, fleet document and announcement attachment rows remain blocked
   because their historical buckets and metadata are empty. The historical
-  avatar has no verified business-facing preview. NAS is `NAS_BLOCKED`.
+  avatar has no verified business-facing preview.
+- **Phase 5.3 DEV closure:** the travel LPJ photo, fleet asset document and
+  announcement attachment workflows were verified with labelled
+  `PHASE53-SYN` synthetic fixtures. They ran on a disposable
+  `armada_ass_phase53_dev` clone (template of `armada_ass_phase5_dev`) with
+  an empty private storage root (`database/private/phase53-storage/`).
+  - API: `scripts/verify-phase53-synthetic-storage.mjs --phase53-clone`
+    passed 104/104 (association, authorization, preview/download, SHA-256,
+    error paths).
+  - Edge UI: upload, open and download for all three, with matching SHA-256,
+    0 Supabase requests and 0 exceptions.
+  - This is a synthetic workflow PASS, not historical content verification;
+    no historical record or link was created.
+  - Migration 032 (applied to `armada_ass_dev`): soft-deleted fleet
+    documents can no longer be opened by id.
+  - Post-run `scripts/verify-phase5-historical-integrity.mjs`: 162/162
+    objects intact in both the backup and DEV storage; 173 references, 0
+    missing; 21 unreferenced objects preserved.
+  - Tests: focused backend 69/69, backend 303/303, frontend 67/67. Vinext and
+    cPanel builds pass, with 0 Supabase hosts in the bundle.
+  - NAS: deferred to server deployment (not attempted).
 - **Phase 5 regression:** focused backend tests 28/28; backend 302/302;
   frontend 67/67; Vinext and cPanel standalone builds passed. The cPanel
   build retains its existing large-chunk advisory.
@@ -96,7 +116,7 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Network: 0 Supabase HTTP/WebSocket, 0 404s, 0 API errors, 0 exceptions, 0 px overflow.
   - Evidence: `docs/migration/finalization-browser/`.
 - **Frontend:** **67/67** (adds the architecture and UI-parity tests).
-- **Backend:** **302/302**, unchanged.
+- **Backend:** **303/303** (adds the migration 032 test).
 - **TypeScript:** 0 errors outside `src/legacy/v17`; 3 pre-existing errors remain inside the frozen snapshot.
 - **Builds:** cPanel standalone and Vinext pass; 0 Supabase-host references in the cPanel bundle. Hooks lint: 0 errors. `git diff --check` clean.
 - **Earlier closure evidence** (account linking, login email, presence, QR): `docs/migration/closure-evidence/`.
@@ -104,14 +124,14 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 ## Feature matrix
 
-267 rows: 259 COMPLETE · 3 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 1 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
+267 rows: 262 COMPLETE · 0 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 1 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
 
 | Metric | Value |
 | --- | --- |
-| Functional implementation | 259/263 = 98.5% |
-| Historical storage | 82.4% (14/17 rows) |
+| Functional implementation | 262/263 = 99.6% |
+| Storage workflows (DEV) | 17/17 rows: 14 historical/local, 3 synthetic-only (no source files) |
 | Visual parity (by row) | 99.6% (not a pixel comparison) |
-| Browser-exercised rows | 24.7% desktop / 19.4% mobile (every menu screen was opened; the column counts row-specific actions) |
+| Browser-exercised rows | 26.2% desktop / 19.4% mobile (every menu screen was opened; the column counts row-specific actions) |
 | Formal UAT | 0% |
 | Production cutover | not done |
 
@@ -123,11 +143,13 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Persetujuan cards use the standalone inbox list.
   - An unlinked Super Admin has no Layanan Saya or Perjalanan Dinas, because those backends need an employee record.
 - **Oversized components.** `FleetModule.tsx` (one 3083-line component), `OfficeVehicleModule.tsx`, `TravelModule.tsx` and `EmployeeInventoryModule.tsx` are V17 ports whose single component body holds all state. Splitting them further needs module-level UAT coverage first.
-- **Phase 5:** 3 `BLOCKED_STORAGE` rows lack historical files: travel, fleet
-  documents, and announcement attachments. The 21 unreferenced objects are
-  classified and preserved, with uncertain vehicle provenance requiring owner
-  review. No authorized non-production NAS mount was configured, so integration
-  remains `NAS_BLOCKED`.
+- **Phase 5 open items (outside the DEV sign-off):**
+  - NAS verification is deferred to server deployment.
+  - Business owners must review the provenance of the 21 unreferenced
+    objects.
+  - If a later authorized source delta contains travel, fleet-document or
+    announcement files, rerun those actions with real files.
+  - Production data/storage migration and cutover have not started.
 
 ## Running locally
 
@@ -141,16 +163,17 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 ## Next recommended action
 
 1. Review `frontend-finalization-20261011`, then fast-forward `main`.
-2. Run formal UAT on the standalone frontend: role walkthroughs and same-data visual sign-off.
-3. Obtain genuine historical file examples or an authorized later source delta
-   for the three empty buckets; rerun their file actions without fabricating
-   links. Confirm the 21 orphan-object provenance with business owners. Keep
-   `armada_ass_dev`, `armada_ass_phase5_dev` and the disposable test clone
-   separate.
-4. Provision an authorized non-production NAS mount and validate marker,
-   permissions, capacity, snapshots and service-account access before cutover.
-5. Apply migration 031 to any other environment through the reviewed migration process; production was not touched.
+2. Deploy a non-production UAT server with an authorized NAS mount. Run the
+   `phase6-uat-checklist.md` entry criteria and its NAS gate (§7): marker,
+   permissions, capacity, snapshot/restore, and service-account access.
+3. Run formal UAT with `phase6-uat-checklist.md`: roles, all V17 modules,
+   storage actions, payroll validation against V17 for the same period, and
+   same-data UI parity.
+4. Confirm the provenance of the 21 orphan objects with business owners. Keep
+   `armada_ass_dev`, `armada_ass_phase5_dev` and the disposable clones
+   (`armada_ass_phase52_dev`, `armada_ass_phase53_dev`) separate.
+5. Apply migrations 031–032 to any other environment through the reviewed migration process; production was not touched.
 
 ## Safety constraints
 
-No production or Supabase production access; no deploy; no push unless asked; migrations only on `armada_ass_dev` after checking `current_database()`. Phase 5 historical data lives in the separate local `armada_ass_phase5_dev`; Phase 5.2 changed only `armada_ass_phase52_dev` and its ignored storage copy after identity checks. Never commit `.env`, `pgpass.conf` or `database/private/`. Backend authorization stays authoritative; no generic RPC/SQL/table endpoints.
+No production or Supabase production access; no deploy; no push unless asked; migrations only on `armada_ass_dev` after checking `current_database()`. Phase 5 historical data lives in the separate local `armada_ass_phase5_dev`; Phase 5.2 changed only `armada_ass_phase52_dev` and its ignored storage copy after identity checks. Phase 5.3 synthetic fixtures live only in the disposable `armada_ass_phase53_dev` and its ignored `database/private/phase53-storage/`; `armada_ass_dev` received only migration 032. Never commit `.env`, `pgpass.conf` or `database/private/`. Backend authorization stays authoritative; no generic RPC/SQL/table endpoints.

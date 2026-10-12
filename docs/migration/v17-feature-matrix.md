@@ -4,6 +4,8 @@ This inventory compares the local V17 source (`app/LegacyHome.tsx` and its extra
 
 Paths: since the frontend finalization (2026-10-11) standalone files live under `src/` — feature modules in `src/features/<module>/`, shell and navigation in `src/layouts/`, API clients in `src/lib/api/` and feature `api/` folders, the untouched V17 snapshot in `src/legacy/v17/` (V17 line references are unchanged). Short paths in the Standalone frontend column are relative to `src/features/` unless they start with `layouts/`, `hooks/` or `lib/`.
 
+Storage column: `Yes` = historical objects verified; `Partial` = new local files only; `Synthetic` = workflow verified with labelled synthetic DEV fixtures because the source holds no historical files for it. A synthetic PASS is never a historical content verification.
+
 Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant. `N` in Browser/Mobile means this individual action has not been exercised end to end. Class: A = frontend-only closure, B = existing API reused, N = new narrow API or compatibility wrapper (E on earlier COMPLETE rows has the same meaning), C = historical storage dependency, D = visual/navigation difference, E on non-COMPLETE rows = business decision required, F = proven placeholder or absent workflow. Source references are local file paths; extracted modules preserve the V17 component behavior.
 
 | Domain | Screen | V17 action | Roles | V17 source | Node backend | Standalone frontend | Browser | Mobile | Storage | Class | Status | Notes |
@@ -120,7 +122,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Travel | Review | Approve/reject trip | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
 | Travel | Review | advance | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
 | Travel | Review | reimbursement | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
-| Travel | Files | Open historical trip photos/files | E,H | `TravelModule.tsx` | `travel.routes.js` file link | `travel/TravelModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Owner opened one of four restored trips in browser, but all four have no report/file reference and dinas-files has zero objects; no historical file can be opened. |
+| Travel | Files | Open historical trip photos/files | E,H | `TravelModule.tsx` | `travel.routes.js` upload + file link | `travel/TravelModule.tsx` | Yes | N | Synthetic | C | COMPLETE | **Synthetic workflow PASS; no historical content exists.** Source has 4 trips, 0 `dinas_reports`, 0 `dinas-files` objects (nothing to migrate). Phase 5.3 clone: employee uploaded an LPJ photo through the UI and submitted the LPJ; the owner and Director opened it with matching SHA-256 in the browser. API: HCGA reviewer 200, other employee 404, anonymous 401, bad MIME/SVG/traversal/foreign-trip path 400, more than 15 MB 413. |
 | Fleet | Units/drivers | Create | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
 | Fleet | Units/drivers | edit | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
 | Fleet | Units/drivers | status | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
@@ -138,7 +140,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Fleet | Tires | remove | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Fleet | Tires | history | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Fleet | Reports | Service dashboard and calendar | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Data views retained. |
-| Fleet | Documents | Open historical unit/driver documents | F | `FleetModule.tsx` | `fleet.routes.js` link | `fleet/FleetModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Browser shows the documented empty state alongside 20 restored units and 32 drivers; fleet_asset_documents and bucket are empty, so no historical link can be checked. |
+| Fleet | Documents | Open historical unit/driver documents | F | `FleetModule.tsx` | `fleet.routes.js` upload + link | `fleet/FleetModule.tsx` | Yes | N | Synthetic | C | COMPLETE | **Synthetic workflow PASS; no historical content exists.** Source has 20 units, 32 drivers, 0 `fleet_asset_documents`, 0 bucket objects. Phase 5.3 clone: HCGA added a PDF to a synthetic unit through the Dokumen Aset form; Lihat (inline) and Unduh (attachment) matched SHA-256 in the browser. Director can read but not write (403); an employee without a grant gets 403. Migration 032: a soft-deleted document now returns 404. |
 | Office vehicle | Vehicles | Create | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Office vehicle | Vehicles | edit | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Office vehicle | Vehicles | oil service | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
@@ -235,8 +237,8 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Pengumuman | Announcements | List and unread/important summary | E,H,D | `LegacyHome.tsx:6421-6426` | `GET /api/me/announcements` | `announcements/AnnouncementModule.tsx` | Yes | Yes | No | N | COMPLETE |  |
 | Pengumuman | Announcements | Open reader and mark read | E,H,D | `LegacyHome.tsx:3497-3498` | `POST /api/me/announcements/:id/read` | `AnnouncementModule.tsx` | Yes | Yes | No | N | COMPLETE |  |
 | Pengumuman | Announcements | Publish with numbering, type, target, schedule | H | `LegacyHome.tsx:3487-3496` | `POST /api/announcements`, `/next-number` | `AnnouncementModule.tsx` | Yes | N | No | N | COMPLETE | Hidden for Directors (V17 showed it; SQL always rejected). Published → employee read verified. |
-| Pengumuman | Announcements | Attach new PDF/image and view it | H,E | `LegacyHome.tsx:3490,3497` | `POST /api/announcements/attachments`, attachment link | `AnnouncementModule.tsx` | N | N | Partial | N | COMPLETE | Signed upload token only; removed when publish fails. |
-| Pengumuman | Announcements | Open historical attachments | E,H | `LegacyHome.tsx:3497` | Attachment link | `AnnouncementModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Browser opened the sole restored announcement; its attachment_path is null and announcement-files has zero objects, so no historical attachment can be opened. |
+| Pengumuman | Announcements | Attach new PDF/image and view it | H,E | `LegacyHome.tsx:3490,3497` | `POST /api/announcements/attachments`, attachment link | `AnnouncementModule.tsx` | Yes | N | Partial | N | COMPLETE | Signed upload token only; removed when publish fails. Phase 5.3: HCGA published a PDF through the composer; a targeted employee read it in the iframe with matching SHA-256. A token from another bucket is rejected. |
+| Pengumuman | Announcements | Open historical attachments | E,H | `LegacyHome.tsx:3497` | Attachment link | `AnnouncementModule.tsx` | Yes | N | Synthetic | C | COMPLETE | **Synthetic workflow PASS; no historical content exists.** The single restored announcement has a null attachment and `announcement-files` has 0 objects; its link still returns 404 (none fabricated). Phase 5.3 clone: department-targeted PDF and all-staff PNG. Target employee, Director and HCGA: 200 with matching SHA-256. Employee outside the target: 404. |
 | ESS | Pengaturan | Upload own profile photo | E,D | `LegacyHome.tsx:3649-3655` | `POST /api/me/profile-photo` | `settings/SettingsModule.tsx` | Yes | Yes | Partial | N | COMPLETE | V17 fixed path; previous file swapped safely. |
 | ESS | Pengaturan | Theme and compact mode | E | `LegacyHome.tsx:3645-3648` | `PUT /api/me/portal-preferences` | `SettingsModule.tsx` | Yes | Yes | No | N | COMPLETE | Applied to the ESS home. |
 | ESS | Pengaturan | Change password | E,D | `LegacyHome.tsx:3656` | `POST /api/auth/change-password` | `SettingsModule.tsx` | N | N | No | N | COMPLETE | Same policy/bcrypt cost; other sessions revoked, current kept. |
@@ -280,11 +282,11 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 
 Each row is a user action or a small inseparable workflow, not a module heading. `COMPLETE` means present in code and backed by a route or local export; Browser/Mobile columns disclose which rows were exercised. Actions separated in the initial audit were expanded into separate rows; browser and UAT evidence remains action specific. `NOT_IMPLEMENTED` rows are functional blockers and prevent Phase 4.8 sign-off. Storage completion, visual parity and UAT cannot be expressed as a reliable percentage from this inventory; their denominators require historical object reconciliation, same-data screenshots and user acceptance respectively.
 
-Current inventory: **267** rows: 259 COMPLETE, 3 BLOCKED_STORAGE, 0 BLOCKED_BUSINESS_DECISION, 1 VISUAL_ONLY, 4 NOT_REQUIRED, 0 NOT_IMPLEMENTED. Functional implementation ratio is **259 / (267 − 4) = 98.5%**. This is a code inventory ratio, not UAT or release readiness. The frontend finalization (2026-10-11) closed three VISUAL_ONLY rows and added three header/catalog rows for V17 differences it found and closed.
+Current inventory: **267** rows: 262 COMPLETE, 0 BLOCKED_STORAGE, 0 BLOCKED_BUSINESS_DECISION, 1 VISUAL_ONLY, 4 NOT_REQUIRED, 0 NOT_IMPLEMENTED. Functional implementation ratio is **262 / (267 − 4) = 99.6%**. This is a code inventory ratio, not UAT or release readiness. The frontend finalization (2026-10-11) closed three VISUAL_ONLY rows and added three header/catalog rows for V17 differences it found and closed.
 
 The continuation (2026-10-11) re-derived the inventory from every Supabase call in V17 (288 distinct RPCs across `LegacyHome.tsx` and the extracted modules, plus direct table and storage access). The earlier 188-row inventory had omitted whole V17 screens (Akun, Organisasi, Penugasan, Pengumuman, Pengaturan, HCGA Pusat Absensi, chat, notifications, the HCGA full profile editor and most Director widgets); they are now rows above. All 288 RPCs are routed or classified: the only unrouted ones are `claim_employee_account` (intentionally not callable at runtime; replaced by explicit Super Admin linking), `update_my_contact_email`, `sync_my_verified_email` (do not exist in the V17 production schema; replaced by the Super Admin login email change) and `get_my_ess_dashboard`/`get_my_profile_addresses` (their data is served by the standalone dashboard and profile routes). No NOT_IMPLEMENTED rows remain.
 
-Derived metrics (denominator = 263 rows excluding NOT_REQUIRED): functional parity **98.5%** (259 COMPLETE); storage completion **82.4%** (14 of 17 storage-dependent rows complete, 3 lack historical file samples); visual parity **99.6%** by row (1 VISUAL_ONLY row; this is not a pixel comparison); rows exercised in the browser **24.7%** desktop / **19.4%** mobile; UAT completion **0%** (no user acceptance recorded).
+Derived metrics (denominator = 263 rows excluding NOT_REQUIRED): functional parity **99.6%** (262 COMPLETE); storage workflows **17/17** in DEV (14 rows backed by historical files or new local files; 3 rows `Synthetic` because the source has no files for them, so their historical content check is not applicable); visual parity **99.6%** by row (1 VISUAL_ONLY row; this is not a pixel comparison); rows exercised in the browser **26.2%** desktop / **19.4%** mobile; UAT completion **0%** (no user acceptance recorded).
 
 Phase 5 DEV update (2026-10-12): the immutable backup contains 162 verified
 objects across five populated buckets, all copied to local DEV storage with
@@ -303,8 +305,22 @@ vehicle photo. The three remaining actions have real historical business
 records but no file metadata or objects: travel (4 trips, 0 reports), fleet
 (20 units, 32 drivers, 0 asset documents), and announcements (1 record,
 null attachment). Their record and empty states were opened in Edge; no
-business links were invented. NAS integration remains untested. The detailed integrity evidence is in
+business links were invented. The detailed integrity evidence is in
 `armada-single-system-be/database/phase5-file-integrity.md`.
+
+Phase 5.3 DEV closure (2026-10-12): the three no-sample workflows were
+verified with labelled `PHASE53-SYN` synthetic fixtures on a disposable
+`armada_ass_phase53_dev` clone with its own empty storage root. API checks:
+104/104 (upload, record association, role authorization, preview and
+download, SHA-256, error paths). Edge UI: upload, open and download for all
+three, with matching SHA-256 and 0 Supabase requests. These rows are marked
+`Synthetic` in the Storage column. Their historical content check is not
+applicable because the source has no files for them. Migration 032 makes a
+soft-deleted fleet document unopenable. After the runs, the 162 historical
+objects re-hashed intact in both the backup and DEV storage (173 references, 0
+missing, 21 unreferenced objects preserved). Phase 5 is signed off for DEV
+only: NAS verification is deferred to server deployment, and production
+migration and UAT are pending.
 
 ## Report/export audit
 
@@ -315,13 +331,13 @@ business links were invented. NAS integration remains untested. The detailed int
 | Leave | Employee control card PDF; balance table | Implemented from leave balance/card routes | `AttendanceAdminModule.tsx`; `kartuKendaliPdf.ts` |
 | Recruitment | Offering letter DOCX | Implemented from existing candidate/offer data | `recruitment/RecruitmentModule.tsx:1984` |
 | Inventory | Handover and return receipt PDFs | Implemented from receipt APIs | `inventory/EmployeeInventoryModule.tsx:313-399` |
-| Training | Material download | New local objects supported; historical binary deferred | `training/TrainingModule.tsx`; `training.routes.js` |
+| Training | Material download | New local objects and historical binaries verified in DEV (Phase 5/5.2) | `training/TrainingModule.tsx`; `training.routes.js` |
 | Travel | Assignment letter and cash advance form | Implemented from trip API | `travel/TravelModule.tsx:511,551` |
-| Fleet | Driver CSV/PDF; compliance, inspection, service and tire reports | Implemented from fleet APIs; historical documents deferred | `fleet/FleetModule.tsx:1127-2209` |
-| Office vehicle | Usage/recap PDFs | Implemented from vehicle API; historical photos deferred | `office-vehicle/OfficeVehicleModule.tsx:819-899` |
+| Fleet | Driver CSV/PDF; compliance, inspection, service and tire reports | Implemented from fleet APIs; document upload/view/download verified with synthetic files (no historical documents exist) | `fleet/FleetModule.tsx:1127-2209` |
+| Office vehicle | Usage/recap PDFs | Implemented from vehicle API; historical photos verified in DEV (Phase 5.2) | `office-vehicle/OfficeVehicleModule.tsx:819-899` |
 | KPI | On-screen target, progress and evidence views | Implemented; no separate V17 CSV found in module | `KpiModule.tsx`; `kpi/KpiModule.tsx` |
 | Assessment | CSV recap and print detail | Implemented from assessment API | `assessment/AssessmentModule.tsx:324,355` |
-| Payroll | Reports, accountability, PPh21 and entity breakdown | Data and authorized grants implemented; historical attachments deferred; V17 payslip print and PNG restored | `LegacyHome.tsx:6495-6537`; `PayrollWorkspace.tsx`; `PayslipDocument.tsx` |
+| Payroll | Reports, accountability, PPh21 and entity breakdown | Data and authorized grants implemented; historical attachments verified in DEV (Phase 5); V17 payslip print and PNG restored | `LegacyHome.tsx:6495-6537`; `PayrollWorkspace.tsx`; `PayslipDocument.tsx` |
 | Deposit | Balance, transaction and ledger workspace | Implemented as V17 HCGA workflow; no separate V17 export identified | `LegacyHome.tsx` deposit; `DepositsWorkspace.tsx` |
 
 Browser verification (2026-10-11, local DEV, Edge CDP with `*.supabase.co`/`*.supabase.in` blocked): 34 scripted steps for dev.hcga, dev.employee, dev.director and dev.superadmin at 1365×768 and 390×844 all passed — HCGA dashboard and category report, Pusat Absensi (matrix, quick fix, leave card PDF, shift and period modals, manual entry), full profile editor, announcement publish → employee read, Absensi Saya grid, Penugasan, Pengaturan theme change, chat send, Director workspace and report, Organisasi, Akun. Results: 0 Supabase HTTP/WebSocket, 0 unexpected WebSockets, 0 HTTP 404, 0 API errors ≥400 on the tested flows, 0 page exceptions, maximum horizontal page overflow 0 px. Attendance write paths (shift create, manual entry, import, schedule override) were exercised through the API against the real SQL. Report and screenshots: `docs/migration/phase48-browser/`. Backend 299/299, frontend 54/54; cPanel standalone and Vinext builds pass; TypeScript shows only the four pre-existing errors in `driverDocsPdf.ts`, `FleetModule.tsx` (2) and `LegacyHome.tsx`.
