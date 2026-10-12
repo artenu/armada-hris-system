@@ -286,6 +286,17 @@ The continuation (2026-10-11) re-derived the inventory from every Supabase call 
 
 Derived metrics (denominator = 263 rows excluding NOT_REQUIRED): functional parity **95.8%** (252 COMPLETE); storage completion **41.2%** (7 of 17 storage-dependent rows complete, the 10 others need Phase 5 historical objects); visual parity **99.6%** by row (1 VISUAL_ONLY row; this is not a pixel comparison); rows exercised in the browser **22.1%** desktop / **19.4%** mobile; UAT completion **0%** (no user acceptance recorded).
 
+Phase 5 DEV update (2026-10-12): the immutable local backup contains 162 verified
+objects in five populated buckets, and all 162 were copied to local DEV storage
+with matching SHA-256 hashes. The 53 mapped DEV references are to later DEV
+files already present locally; none points to a historical object. Historical
+business metadata has not been imported into `armada_ass_dev`, so all 162 copied
+objects currently lack DEV business-record links. The ten `BLOCKED_STORAGE`
+rows remain open until a reviewed metadata reconciliation restores those links
+and authorized historical preview/download is exercised in the application.
+The detailed integrity evidence is in
+`armada-single-system-be/database/phase5-file-integrity.md`.
+
 ## Report/export audit
 
 | Module | V17 output | Standalone disposition | Evidence |

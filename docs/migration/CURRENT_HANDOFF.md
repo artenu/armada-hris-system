@@ -1,10 +1,10 @@
 # Current handoff — Armada Single System migration
 
-Updated 2026-10-11. Read the root and child `AGENTS.md` first; this file is the short state summary.
+Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the short state summary.
 
 ## Phase
 
-**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 (historical storage) has not been started.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 DEV binary copy and integrity verification complete; historical business-record links remain open.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
 
 ## Branches
 
@@ -53,6 +53,26 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 ## Verification
 
+- **Phase 5 backup and DEV storage:** four archive SHA-256 values match
+  `backup_checksums.csv` (which does not cover object files). The UTF-16LE
+  manifest, checksummed storage metadata and physical files agree on 162
+  objects; all metadata sizes and MD5 eTags match. Seven unlisted `Thumbs.db`
+  files were excluded. The DEV dry run planned 162; apply copied and verified
+  162; a second apply copied 0 and verified 162. No copy conflicts or checksum
+  mismatches. Full per-object SHA-256 reports are private and Git-ignored.
+- **Phase 5 references:** 53 mapped DEV file references are absent from the
+  historical backup but present in DEV storage (zero unresolved). All 162
+  historical objects lack a current DEV business reference. The source backup
+  metadata has matching entries for all 162. Historical UI authorization
+  cannot be accepted until historical business metadata is reconciled into DEV.
+- **Phase 5 routes:** 18 synthetic storage E2E checks and 10 historical byte
+  preview/download checks plus 3 signed-link error checks passed. Historical
+  tests sign links directly; business-record authorization for those objects
+  remains unverified. No authorized non-production NAS mount was configured.
+- **Phase 5 regression:** focused provider/route tests 56/56; backend 302/302;
+  frontend 67/67; Vinext and cPanel standalone builds passed. The cPanel
+  build retains its existing large-chunk advisory.
+
 - **Browser** (standalone login confirmed before every sign-in; Supabase hosts blocked): 195/195 steps.
   - Coverage: every menu item for employee, HCGA (both portals), Director and Super Admin at 1365×768 and 390×844, plus the profile menus, Persetujuan, the Karyawan detail modal, the Layanan Saya leave form and mobile nav panels.
   - Draft-profile banner checked with a fresh synthetic employee.
@@ -86,11 +106,12 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Persetujuan cards use the standalone inbox list.
   - An unlinked Super Admin has no Layanan Saya or Perjalanan Dinas, because those backends need an employee record.
 - **Oversized components.** `FleetModule.tsx` (one 3083-line component), `OfficeVehicleModule.tsx`, `TravelModule.tsx` and `EmployeeInventoryModule.tsx` are V17 ports whose single component body holds all state. Splitting them further needs module-level UAT coverage first.
-- **Phase 5:** historical storage (10 BLOCKED_STORAGE rows).
+- **Phase 5:** 10 `BLOCKED_STORAGE` rows remain pending historical business
+  metadata reconciliation, authorized historical UI checks and NAS integration.
 
 ## Running locally
 
-- Node 22: `armada-single-system-be/database/private/tools/node-v22.23.3-win-x64/node.exe` (vinext and frontend tests need ≥ 22.6).
+- Node 22: `armada-single-system-be/database/private/tools/node-v22.23.3-win-x64/node.exe` (the frontend requires Node ≥ 22.13).
 - Backend: `PORT=3005 FRONTEND_ORIGIN=http://localhost:3006 node --watch src/server.js`.
 - Frontend: `VITE_STANDALONE_AUTH=true VITE_API_BASE_URL=http://localhost:3005 <node22> node_modules/vinext/dist/cli.js dev --port 3006`.
 - **`VITE_STANDALONE_AUTH=true` is mandatory.** Without it the V17 Supabase login renders. That caused the 2026-10-11 incident: two rejected synthetic `dev.hcga` logins against the production Supabase auth endpoint, with no data read.
@@ -101,8 +122,12 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 1. Review `frontend-finalization-20261011`, then fast-forward `main`.
 2. Run formal UAT on the standalone frontend: role walkthroughs and same-data visual sign-off.
-3. Start Phase 5 historical storage (not started automatically).
-4. Apply migration 031 to any other environment through the reviewed migration process; production was not touched.
+3. Plan a reviewed reconciliation of historical business metadata into DEV
+   without replacing the verified synthetic DEV records; then verify the ten
+   historical storage rows through authorized UI flows.
+4. Provision an authorized non-production NAS mount and validate marker,
+   permissions, capacity, snapshots and service-account access before cutover.
+5. Apply migration 031 to any other environment through the reviewed migration process; production was not touched.
 
 ## Safety constraints
 
