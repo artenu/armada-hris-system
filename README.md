@@ -23,12 +23,26 @@ supabase/region-data/  Data referensi wilayah Indonesia (provinsi/kota/kecamatan
 
 ## Menjalankan secara lokal
 
+Frontend memerlukan Node.js 22.13 atau lebih baru. Jika Node yang aktif sudah sesuai,
+jalankan:
+
 ```bash
 npm install
-npm run dev
+VITE_STANDALONE_AUTH=true VITE_API_BASE_URL=http://localhost:3005 npm run dev -- --port 3006
 ```
 
-Butuh koneksi ke project Supabase (lihat `app/supabase.ts` untuk URL & publishable key yang sudah dipakai).
+Pada mesin Windows migrasi ini, `node` bawaan masih versi 20. Gunakan Node 22
+lokal dari direktori frontend untuk menjalankan mode standalone:
+
+```powershell
+$node22 = '..\armada-single-system-be\database\private\tools\node-v22.23.3-win-x64\node.exe'
+$env:VITE_STANDALONE_AUTH = 'true'
+$env:VITE_API_BASE_URL = 'http://localhost:3005'
+& $node22 '.\node_modules\vinext\dist\cli.js' dev --port 3006
+```
+
+Backend standalone harus berjalan di port 3005. Untuk instalasi baru, gunakan
+Node.js 22.13+ saat menjalankan `npm install`.
 
 ## Build & deploy
 
