@@ -14,7 +14,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Profile | My profile | Edit and submit draft | E | `LegacyHome.tsx` profile | `profile.routes.js` | `StandaloneProfileView.ts` | N | N | No | B | COMPLETE | V17 draft workflow. |
 | Profile | HCGA review | Approve | H | `LegacyHome.tsx` profile | `profile.routes.js` | `StandaloneProfileView.ts` | N | N | No | B | COMPLETE | Role checked by API. |
 | Profile | HCGA review | return profile draft | H | `LegacyHome.tsx` profile | `profile.routes.js` | `StandaloneProfileView.ts` | N | N | No | B | COMPLETE | Role checked by API. |
-| Profile | My profile | Show historical photo | E | `LegacyHome.tsx` profile | File metadata/link | `StandaloneProfileView.ts` | N | N | Yes | C | BLOCKED_STORAGE | Historical binary migration is Phase 5. |
+| Profile | My profile | Show historical photo | E | `LegacyHome.tsx` profile | File metadata/link | `StandaloneProfileView.ts` | N | N | Yes | C | BLOCKED_STORAGE | Historical employee photo renders on the DEV dashboard; this profile-screen action still needs its own UI check. |
 | Employee | Directory | Search | H | `LegacyHome.tsx:7858` | `employees.routes.js` | `StandaloneEmployeeDirectory.ts` | N | N | No | B | COMPLETE | Narrow safe list fields. |
 | Employee | Directory | filters | H | `LegacyHome.tsx:7858` | `employees.routes.js` | `StandaloneEmployeeDirectory.ts` | N | N | No | B | COMPLETE | Narrow safe list fields. |
 | Employee | Directory | pagination | H | `LegacyHome.tsx:7858` | `employees.routes.js` | `StandaloneEmployeeDirectory.ts` | N | N | No | B | COMPLETE | Narrow safe list fields. |
@@ -33,7 +33,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Employee | Dynamic report | Drill down | H | `LegacyHome.tsx:7532` | `GET /api/employees/report` | `StandaloneEmployeeDirectory.ts` | N | N | No | A | COMPLETE | Server pagination; all pages fetched for export. |
 | Employee | Dynamic report | paginate | H | `LegacyHome.tsx:7532` | `GET /api/employees/report` | `StandaloneEmployeeDirectory.ts` | N | N | No | A | COMPLETE | Server pagination; all pages fetched for export. |
 | Employee | Dynamic report | export CSV | H | `LegacyHome.tsx:7532` | `GET /api/employees/report` | `StandaloneEmployeeDirectory.ts` | N | N | No | A | COMPLETE | Server pagination; all pages fetched for export. |
-| Employee | Directory | View legacy photo | H | `LegacyHome.tsx` employee | File metadata/link | `StandaloneEmployeeDirectory.ts` | N | N | Yes | C | BLOCKED_STORAGE | Historical object unavailable until Phase 5. |
+| Employee | Directory | View legacy photo | H | `LegacyHome.tsx` employee | File metadata/link | `StandaloneEmployeeDirectory.ts` | N | N | Yes | C | BLOCKED_STORAGE | Historical photo route and bytes passed; directory-screen photo action remains unverified. |
 | Dashboard | Employee | Self-service summaries and quick links | E | `LegacyHome.tsx` ESS dashboard | `dashboard.routes.js`, self APIs | `StandaloneDashboard.tsx` | N | N | No | B | COMPLETE | Own records only. |
 | Dashboard | HCGA | Attendance summary/chart | H | `LegacyHome.tsx:9330-9334` | `/api/dashboard/attendance-detail` | `dashboard/AttendanceWidgets.tsx` | Yes | Yes | No | N | COMPLETE | Now the V17 active operational period and official late status (V17.30); previous month/late-minutes projection corrected. |
 | Dashboard | HCGA | People Radar birthdays | H | `LegacyHome.tsx:9329` | `/api/dashboard/people-radar` | `StandaloneDashboard.tsx` | Yes | Yes | No | B | COMPLETE | Existing `employment_reminder_directory`. |
@@ -109,9 +109,9 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Training | Participants | Add | H | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Training | Participants | remove | H | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Training | Participants | mark attendance | H | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
-| Training | Materials | Visibility | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | Partial | C | BLOCKED_STORAGE | New local files work; historical files await Phase 5. |
-| Training | Materials | remove | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | Partial | C | BLOCKED_STORAGE | New local files work; historical files await Phase 5. |
-| Training | Materials | download | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | Partial | C | BLOCKED_STORAGE | New local files work; historical files await Phase 5. |
+| Training | Materials | Visibility | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | Partial | C | BLOCKED_STORAGE | Three historical materials reconcile; visibility change still needs an isolated action check. |
+| Training | Materials | remove | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | N | N | Partial | C | BLOCKED_STORAGE | Historical material is available; removal needs a separate isolated storage copy before testing. |
+| Training | Materials | download | H,E | `TrainingModule.tsx` | `training.routes.js` | `training/TrainingModule.tsx` | Yes | N | Yes | C | COMPLETE | Historical PPTX opened from isolated DEV in desktop browser; SHA-256 matched backup. HCGA and employee links passed API authorization. |
 | Travel | Own trip | Create | E | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Travel | Own trip | cash advance | E | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Travel | Own trip | reimbursement | E | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
@@ -120,7 +120,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Travel | Review | Approve/reject trip | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
 | Travel | Review | advance | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
 | Travel | Review | reimbursement | H,D | `TravelModule.tsx` | `travel.routes.js` | `travel/TravelModule.tsx` | N | N | No | B | COMPLETE | Distinct financial decisions. |
-| Travel | Files | Open historical trip photos/files | E,H | `TravelModule.tsx` | `travel.routes.js` file link | `travel/TravelModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Metadata retained. |
+| Travel | Files | Open historical trip photos/files | E,H | `TravelModule.tsx` | `travel.routes.js` file link | `travel/TravelModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Backup contains no trip-file rows or objects; requires an action-specific fixture or later source evidence. |
 | Fleet | Units/drivers | Create | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
 | Fleet | Units/drivers | edit | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
 | Fleet | Units/drivers | status | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Fleet grant checked. |
@@ -138,7 +138,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Fleet | Tires | remove | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Fleet | Tires | history | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Fleet | Reports | Service dashboard and calendar | F | `FleetModule.tsx` | `fleet.routes.js` | `fleet/FleetModule.tsx` | N | N | No | B | COMPLETE | Data views retained. |
-| Fleet | Documents | Open historical unit/driver documents | F | `FleetModule.tsx` | `fleet.routes.js` link | `fleet/FleetModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | New local upload supported. |
+| Fleet | Documents | Open historical unit/driver documents | F | `FleetModule.tsx` | `fleet.routes.js` link | `fleet/FleetModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Backup contains no fleet document rows or objects; requires an action-specific fixture or later source evidence. |
 | Office vehicle | Vehicles | Create | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Office vehicle | Vehicles | edit | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | Office vehicle | Vehicles | oil service | H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
@@ -146,7 +146,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Office vehicle | Usage | Start/end | E,H,D | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Self-use and admin paths. |
 | Office vehicle | Usage | fuel | E,H,D | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Self-use and admin paths. |
 | Office vehicle | Usage | recap | E,H,D | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` | `office-vehicle/OfficeVehicleModule.tsx` | N | N | No | B | COMPLETE | Self-use and admin paths. |
-| Office vehicle | Photos | Open historical photos | E,H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` link | `office-vehicle/OfficeVehicleModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Historical binary missing. |
+| Office vehicle | Photos | Open historical photos | E,H | `OfficeVehicleModule.tsx` | `officeVehicle.routes.js` link | `office-vehicle/OfficeVehicleModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Historical metadata and signed-photo bytes pass; vehicle-screen action still needs browser verification. |
 | KPI | Targets | Create | E,H,D | `KpiModule.tsx` | `kpi.routes.js` | `kpi/KpiModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | KPI | Targets | edit | E,H,D | `KpiModule.tsx` | `kpi.routes.js` | `kpi/KpiModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
 | KPI | Targets | review and approval | E,H,D | `KpiModule.tsx` | `kpi.routes.js` | `kpi/KpiModule.tsx` | N | N | No | B | COMPLETE | Existing SQL. |
@@ -178,7 +178,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Payroll | Accountability | Read | H,D | `LegacyHome.tsx` payroll | `payroll.routes.js` | `PayrollWorkspace.tsx` | N | N | Partial | B | COMPLETE | Metadata and new local files work. |
 | Payroll | Accountability | edit | H,D | `LegacyHome.tsx` payroll | `payroll.routes.js` | `PayrollWorkspace.tsx` | N | N | Partial | B | COMPLETE | Metadata and new local files work. |
 | Payroll | Accountability | director view | H,D | `LegacyHome.tsx` payroll | `payroll.routes.js` | `PayrollWorkspace.tsx` | N | N | Partial | B | COMPLETE | Metadata and new local files work. |
-| Payroll | Accountability | Open historical attachments | H,D | `LegacyHome.tsx` payroll | `payroll.files.js` | `PayrollWorkspace.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Historical binary migration pending. |
+| Payroll | Accountability | Open historical attachments | H,D | `LegacyHome.tsx` payroll | `payroll.files.js` | `PayrollWorkspace.tsx` | Yes | N | Yes | C | COMPLETE | Historical attachment opened from isolated DEV in desktop browser with matching SHA-256; all 78 HCGA links and Director download passed API checks. |
 | Payroll | Payslip | Own slip | E | `LegacyHome.tsx` payroll | `payroll.routes.js` | `PayslipWorkspace.tsx` | N | N | No | B | COMPLETE | Numeric result, grant scope. |
 | Payroll | Payslip | report period | E | `LegacyHome.tsx` payroll | `payroll.routes.js` | `PayslipWorkspace.tsx` | N | N | No | B | COMPLETE | Numeric result, grant scope. |
 | Payroll | Payslip | V17 print-ready slip | E | `LegacyHome.tsx:6522-6537` | Own slip API | `PayslipDocument.tsx` | Yes | N | No | A | COMPLETE | Print media verified; browser PDF generation was unavailable in this Edge session. |
@@ -236,7 +236,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Pengumuman | Announcements | Open reader and mark read | E,H,D | `LegacyHome.tsx:3497-3498` | `POST /api/me/announcements/:id/read` | `AnnouncementModule.tsx` | Yes | Yes | No | N | COMPLETE |  |
 | Pengumuman | Announcements | Publish with numbering, type, target, schedule | H | `LegacyHome.tsx:3487-3496` | `POST /api/announcements`, `/next-number` | `AnnouncementModule.tsx` | Yes | N | No | N | COMPLETE | Hidden for Directors (V17 showed it; SQL always rejected). Published → employee read verified. |
 | Pengumuman | Announcements | Attach new PDF/image and view it | H,E | `LegacyHome.tsx:3490,3497` | `POST /api/announcements/attachments`, attachment link | `AnnouncementModule.tsx` | N | N | Partial | N | COMPLETE | Signed upload token only; removed when publish fails. |
-| Pengumuman | Announcements | Open historical attachments | E,H | `LegacyHome.tsx:3497` | Attachment link | `AnnouncementModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Historical objects arrive in Phase 5. |
+| Pengumuman | Announcements | Open historical attachments | E,H | `LegacyHome.tsx:3497` | Attachment link | `AnnouncementModule.tsx` | N | N | Yes | C | BLOCKED_STORAGE | Backup contains one announcement without an attachment and no objects in this bucket. |
 | ESS | Pengaturan | Upload own profile photo | E,D | `LegacyHome.tsx:3649-3655` | `POST /api/me/profile-photo` | `settings/SettingsModule.tsx` | Yes | Yes | Partial | N | COMPLETE | V17 fixed path; previous file swapped safely. |
 | ESS | Pengaturan | Theme and compact mode | E | `LegacyHome.tsx:3645-3648` | `PUT /api/me/portal-preferences` | `SettingsModule.tsx` | Yes | Yes | No | N | COMPLETE | Applied to the ESS home. |
 | ESS | Pengaturan | Change password | E,D | `LegacyHome.tsx:3656` | `POST /api/auth/change-password` | `SettingsModule.tsx` | N | N | No | N | COMPLETE | Same policy/bcrypt cost; other sessions revoked, current kept. |
@@ -249,7 +249,7 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 | Chat | Chat Armada | Read thread and send message | E | `LegacyHome.tsx:3673-3674` | `GET/POST /api/me/chat/:id/messages` | `EmployeeChat.tsx` | Yes | Yes | No | N | COMPLETE | Supabase Realtime replaced by polling while open. |
 | Chat | Chat Armada | Online presence indicator | E | `LegacyHome.tsx:3680` | `POST /api/me/presence`, `GET /api/me/chat/coworkers` (`api_my_chat_coworkers`, migration 031) | `chat/EmployeeChat.tsx`, `shell/usePresenceHeartbeat.ts` | Yes | N | No | N | COMPLETE | Replaces Supabase Realtime: authenticated 60 s heartbeat while the tab is visible stores `last_seen_at`; online = seen within 2 minutes, otherwise "Terakhir aktif …". No WebSocket. |
 | Chat | Chat Armada | Draggable widget position | E | `LegacyHome.tsx:9524` | n/a | `EmployeeChat.tsx` | Yes | Yes | No | A | COMPLETE | localStorage per viewer as V17. |
-| Dashboard | Employee | ID card photo | E | `LegacyHome.tsx:2468` | `/api/me/profile-photo-link` | `StandaloneDashboard.tsx` | Yes | Yes | Partial | N | COMPLETE | New uploads; historical photos are the existing BLOCKED_STORAGE row. |
+| Dashboard | Employee | ID card photo | E | `LegacyHome.tsx:2468` | `/api/me/profile-photo-link` | `StandaloneDashboard.tsx` | Yes | Yes | Yes | N | COMPLETE | Historical employee photo rendered in isolated DEV browser with SHA-256 match. |
 | Dashboard | Employee | ID card check-in/check-out | E | `LegacyHome.tsx:2468,3500-3509` | Existing punch routes | `StandaloneDashboard.tsx` | Yes | Yes | No | B | COMPLETE |  |
 | Dashboard | Employee | WhatsApp QR on ID card | E | `LegacyHome.tsx:2468` | Existing `/api/me/profile` (`mobile_phone`) | `dashboard/StandaloneDashboard.tsx`, `shared/whatsappQr.ts` | Yes | N | No | A | COMPLETE | V17 Indonesian number normalization and 180 px card layout kept; QR generated locally (`qrcode`), the phone number is no longer sent to api.qrserver.com. |
 | Dashboard | Employee | Birthday banner and wish via chat | E | `LegacyHome.tsx:2470,3514` | `/api/me/birthdays-today` | `StandaloneDashboard.tsx` | N | N | No | N | COMPLETE | No birthdays today in DEV data. |
@@ -280,21 +280,24 @@ Legend: E = employee, H = HCGA, D = director, SA = Super Admin, F = fleet grant.
 
 Each row is a user action or a small inseparable workflow, not a module heading. `COMPLETE` means present in code and backed by a route or local export; Browser/Mobile columns disclose which rows were exercised. Actions separated in the initial audit were expanded into separate rows; browser and UAT evidence remains action specific. `NOT_IMPLEMENTED` rows are functional blockers and prevent Phase 4.8 sign-off. Storage completion, visual parity and UAT cannot be expressed as a reliable percentage from this inventory; their denominators require historical object reconciliation, same-data screenshots and user acceptance respectively.
 
-Current inventory: **267** rows: 252 COMPLETE, 10 BLOCKED_STORAGE, 0 BLOCKED_BUSINESS_DECISION, 1 VISUAL_ONLY, 4 NOT_REQUIRED, 0 NOT_IMPLEMENTED. Functional implementation ratio is **252 / (267 − 4) = 95.8%**. This is a code inventory ratio, not UAT or release readiness. The frontend finalization (2026-10-11) closed three VISUAL_ONLY rows and added three header/catalog rows for V17 differences it found and closed.
+Current inventory: **267** rows: 254 COMPLETE, 8 BLOCKED_STORAGE, 0 BLOCKED_BUSINESS_DECISION, 1 VISUAL_ONLY, 4 NOT_REQUIRED, 0 NOT_IMPLEMENTED. Functional implementation ratio is **254 / (267 − 4) = 96.6%**. This is a code inventory ratio, not UAT or release readiness. The frontend finalization (2026-10-11) closed three VISUAL_ONLY rows and added three header/catalog rows for V17 differences it found and closed.
 
 The continuation (2026-10-11) re-derived the inventory from every Supabase call in V17 (288 distinct RPCs across `LegacyHome.tsx` and the extracted modules, plus direct table and storage access). The earlier 188-row inventory had omitted whole V17 screens (Akun, Organisasi, Penugasan, Pengumuman, Pengaturan, HCGA Pusat Absensi, chat, notifications, the HCGA full profile editor and most Director widgets); they are now rows above. All 288 RPCs are routed or classified: the only unrouted ones are `claim_employee_account` (intentionally not callable at runtime; replaced by explicit Super Admin linking), `update_my_contact_email`, `sync_my_verified_email` (do not exist in the V17 production schema; replaced by the Super Admin login email change) and `get_my_ess_dashboard`/`get_my_profile_addresses` (their data is served by the standalone dashboard and profile routes). No NOT_IMPLEMENTED rows remain.
 
-Derived metrics (denominator = 263 rows excluding NOT_REQUIRED): functional parity **95.8%** (252 COMPLETE); storage completion **41.2%** (7 of 17 storage-dependent rows complete, the 10 others need Phase 5 historical objects); visual parity **99.6%** by row (1 VISUAL_ONLY row; this is not a pixel comparison); rows exercised in the browser **22.1%** desktop / **19.4%** mobile; UAT completion **0%** (no user acceptance recorded).
+Derived metrics (denominator = 263 rows excluding NOT_REQUIRED): functional parity **96.6%** (254 COMPLETE); storage completion **52.9%** (9 of 17 storage-dependent rows complete, 8 still require action-specific verification); visual parity **99.6%** by row (1 VISUAL_ONLY row; this is not a pixel comparison); rows exercised in the browser **22.8%** desktop / **19.4%** mobile; UAT completion **0%** (no user acceptance recorded).
 
-Phase 5 DEV update (2026-10-12): the immutable local backup contains 162 verified
-objects in five populated buckets, and all 162 were copied to local DEV storage
-with matching SHA-256 hashes. The 53 mapped DEV references are to later DEV
-files already present locally; none points to a historical object. Historical
-business metadata has not been imported into `armada_ass_dev`, so all 162 copied
-objects currently lack DEV business-record links. The ten `BLOCKED_STORAGE`
-rows remain open until a reviewed metadata reconciliation restores those links
-and authorized historical preview/download is exercised in the application.
-The detailed integrity evidence is in
+Phase 5 DEV update (2026-10-12): the immutable backup contains 162 verified
+objects across five populated buckets, all copied to local DEV storage with
+matching SHA-256 hashes. The original 172 public table row counts match an
+isolated `armada_ass_phase5_dev` restore (101,962 rows); 173 file-reference
+occurrences resolve to 141 distinct backup objects, with zero missing. The
+remaining 21 objects have no reference in the public backup and are retained
+for review. The separate `armada_ass_dev` has 188 later file references, all
+present locally; it was not overwritten with historical data. Historical
+payroll preview and training material download were exercised in desktop Edge;
+an employee's historical profile photo rendered with matching SHA-256.
+Eight `BLOCKED_STORAGE` action rows remain open for individual UI coverage,
+historical-data exceptions, and the untested NAS integration. The detailed integrity evidence is in
 `armada-single-system-be/database/phase5-file-integrity.md`.
 
 ## Report/export audit

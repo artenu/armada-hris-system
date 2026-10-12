@@ -4,7 +4,7 @@ Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the 
 
 ## Phase
 
-**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 DEV binary copy and integrity verification complete; historical business-record links remain open.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 local DEV integrity and isolated historical application reads pass; formal storage sign-off remains pending exceptions and NAS verification.** This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
 
 ## Branches
 
@@ -60,16 +60,22 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   files were excluded. The DEV dry run planned 162; apply copied and verified
   162; a second apply copied 0 and verified 162. No copy conflicts or checksum
   mismatches. Full per-object SHA-256 reports are private and Git-ignored.
-- **Phase 5 references:** 53 mapped DEV file references are absent from the
-  historical backup but present in DEV storage (zero unresolved). All 162
-  historical objects lack a current DEV business reference. The source backup
-  metadata has matching entries for all 162. Historical UI authorization
-  cannot be accepted until historical business metadata is reconciled into DEV.
-- **Phase 5 routes:** 18 synthetic storage E2E checks and 10 historical byte
-  preview/download checks plus 3 signed-link error checks passed. Historical
-  tests sign links directly; business-record authorization for those objects
-  remains unverified. No authorized non-production NAS mount was configured.
-- **Phase 5 regression:** focused provider/route tests 56/56; backend 302/302;
+- **Phase 5 historical dataset:** 172 original public table counts match the
+  isolated `armada_ass_phase5_dev` restore (101,962 rows). The backup's 30
+  app users keep their UUIDs; compatibility auth rows use new random hashes.
+  All 173 path occurrences (141 distinct objects) resolve to backup files.
+  Twenty-one objects (2 employee photos, 19 vehicle photos) have no public
+  record reference and remain retained for provenance review.
+- **Phase 5 current DEV:** 188 later file references in `armada_ass_dev` are
+  absent from the older backup but present in local storage; zero unresolved.
+  The 162 historical objects have not been merged into its business tables.
+- **Phase 5 application:** 88 isolated historical API checks passed, including
+  all 78 payroll attachment links, authorization errors, and sampled hashes.
+  Desktop Edge rendered a historical employee photo and opened historical
+  payroll and training files through UI actions, with matching SHA-256 and zero
+  Supabase requests. Eight action rows remain `BLOCKED_STORAGE`; the historical
+  avatar has no verified business-facing preview. NAS is not configured.
+- **Phase 5 regression:** focused backend tests 28/28; backend 302/302;
   frontend 67/67; Vinext and cPanel standalone builds passed. The cPanel
   build retains its existing large-chunk advisory.
 
@@ -87,14 +93,14 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 ## Feature matrix
 
-267 rows: 252 COMPLETE · 10 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 1 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
+267 rows: 254 COMPLETE · 8 BLOCKED_STORAGE · 0 BLOCKED_BUSINESS_DECISION · 1 VISUAL_ONLY · 4 NOT_REQUIRED · 0 NOT_IMPLEMENTED.
 
 | Metric | Value |
 | --- | --- |
-| Functional implementation | 252/263 = 95.8% |
-| Historical storage | 41.2% |
+| Functional implementation | 254/263 = 96.6% |
+| Historical storage | 52.9% |
 | Visual parity (by row) | 99.6% (not a pixel comparison) |
-| Browser-exercised rows | 22.1% desktop / 19.4% mobile (every menu screen was opened; the column counts row-specific actions) |
+| Browser-exercised rows | 22.8% desktop / 19.4% mobile (every menu screen was opened; the column counts row-specific actions) |
 | Formal UAT | 0% |
 | Production cutover | not done |
 
@@ -106,8 +112,9 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Persetujuan cards use the standalone inbox list.
   - An unlinked Super Admin has no Layanan Saya or Perjalanan Dinas, because those backends need an employee record.
 - **Oversized components.** `FleetModule.tsx` (one 3083-line component), `OfficeVehicleModule.tsx`, `TravelModule.tsx` and `EmployeeInventoryModule.tsx` are V17 ports whose single component body holds all state. Splitting them further needs module-level UAT coverage first.
-- **Phase 5:** 10 `BLOCKED_STORAGE` rows remain pending historical business
-  metadata reconciliation, authorized historical UI checks and NAS integration.
+- **Phase 5:** 8 `BLOCKED_STORAGE` rows remain pending action-specific UI or
+  fixture checks. Twenty-one unreferenced historical objects need provenance
+  review, and non-production NAS integration remains unverified.
 
 ## Running locally
 
@@ -122,13 +129,13 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 1. Review `frontend-finalization-20261011`, then fast-forward `main`.
 2. Run formal UAT on the standalone frontend: role walkthroughs and same-data visual sign-off.
-3. Plan a reviewed reconciliation of historical business metadata into DEV
-   without replacing the verified synthetic DEV records; then verify the ten
-   historical storage rows through authorized UI flows.
+3. Review the 21 unreferenced objects and finish the eight remaining storage
+   action checks using isolated fixtures. Keep the synthetic `armada_ass_dev`
+   dataset separate from the historical restore.
 4. Provision an authorized non-production NAS mount and validate marker,
    permissions, capacity, snapshots and service-account access before cutover.
 5. Apply migration 031 to any other environment through the reviewed migration process; production was not touched.
 
 ## Safety constraints
 
-No production or Supabase production access; no deploy; no push unless asked; DB changes only on `armada_ass_dev` after checking `current_database()`. Never commit `.env`, `pgpass.conf` or `database/private/`. Backend authorization stays authoritative; no generic RPC/SQL/table endpoints.
+No production or Supabase production access; no deploy; no push unless asked; migrations only on `armada_ass_dev` after checking `current_database()`. Phase 5 historical test data lives in the separate local `armada_ass_phase5_dev`, whose identity was checked before fixture writes. Never commit `.env`, `pgpass.conf` or `database/private/`. Backend authorization stays authoritative; no generic RPC/SQL/table endpoints.
