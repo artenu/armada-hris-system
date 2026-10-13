@@ -90,7 +90,10 @@ export class StandaloneAuthClient {
 
   get apiOrigin(): string | null {
     try {
-      const url = new URL(this.baseUrl);
+      const baseUrl = this.baseUrl.trim() === "" && typeof window !== "undefined"
+        ? window.location.origin
+        : this.baseUrl;
+      const url = new URL(baseUrl);
       if (!/^https?:$/.test(url.protocol) || url.username || url.password ||
           url.pathname !== "/" || url.search || url.hash) return null;
       return url.origin;

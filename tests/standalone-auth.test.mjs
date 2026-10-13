@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../src/lib/api/apiClient.ts';
+import { standaloneAuthClient, StandaloneAuthClient, AuthApiError, AuthConfigurationError, AuthNetworkError } from '../src/lib/api/apiClient.ts';
 import { profileFacts, addressSummary } from '../src/features/profile/profileFacts.ts';
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
@@ -206,6 +206,53 @@ test('configuration failure stops before fetch and identifies the error', async 
   await assert.rejects(client.login('dummy', 'dummy'), AuthConfigurationError);
   assert.equal(calls, 0);
   assert.equal(client.apiOrigin, null);
+});
+
+test('empty API URL uses the browser origin for same-origin requests', async () => {
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true, value: { location: { origin: 'https://ass.example.test:8443' } },
+  });
+  try {
+    const calls = [];
+    const client = new StandaloneAuthClient('', async (url, init) => {
+      calls.push({ url, init });
+      return new Response(JSON.stringify({ access_token: 'same-origin', user: profile }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    });
+    assert.equal(client.apiOrigin, 'https://ass.example.test:8443');
+    assert.equal(standaloneAuthClient.apiOrigin, 'https://ass.example.test:8443');
+    assert.deepEqual(await client.login('user', 'password'), profile);
+    assert.equal(calls[0].url, 'https://ass.example.test:8443/api/auth/login');
+    assert.equal(calls[0].init.credentials, 'include');
+  } finally {
+    if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow);
+    else delete globalThis.window;
+  }
+});
+
+test('explicit API URL takes precedence over the browser origin', async () => {
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true, value: { location: { origin: 'https://ass.example.test' } },
+  });
+  try {
+    const calls = [];
+    const client = new StandaloneAuthClient('https://api.example.test:9443', async (url) => {
+      calls.push(url);
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    });
+    assert.equal(client.apiOrigin, 'https://api.example.test:9443');
+    assert.deepEqual(await client.requestPublic('/api/status'), { ok: true });
+    assert.deepEqual(calls, ['https://api.example.test:9443/api/status']);
+    assert.equal(new StandaloneAuthClient('/api').apiOrigin, null);
+  } finally {
+    if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow);
+    else delete globalThis.window;
+  }
 });
 
 test('network failure is distinct from HTTP errors', async () => {
