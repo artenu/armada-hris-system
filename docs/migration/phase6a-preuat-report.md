@@ -253,3 +253,24 @@ No payroll calculation, authentication or authorization logic was changed.
    provenance of the 21 orphan objects.
 6. Human testers per role, using `phase6-uat-checklist.md` with this report's
    "still manual in 6B" column.
+
+## 10. Re-execution against the running release candidate (2026-10-13)
+
+Re-run on commit `2b785fb` against the release candidate left running for
+manual review: API on :3011 using `armada_ass_uat6a_dev`, frontend on :3012.
+Playwright is not installed in either project, so the existing Edge/CDP
+harness was reused instead of adding a dependency.
+
+| Check | Result |
+| --- | --- |
+| Reused `verify-*-dev.mjs` suites against :3011 | 8/8 pass (phase2: 42 checks, phase3: 32, phase4: 16, storage: 18) |
+| `scripts/uat-phase6a-roles.mjs` | 307/307 |
+| Payroll reconciliation on a freshly recreated `armada_ass_uat6ahist_dev` | R1 2000/2000 under V17 view rules (same 29 explained raw differences); payslips 59/59; R2 540/540 with equal totals; denials 403/401 |
+| `tests/browser-phase6a.mjs` against :3012 | 177/177 screens; menus equal V17 except V-2; portal variants pass for E, HCGA admin, HCGA Portal Karyawan and Director; 0 overflow, exceptions, API errors and Supabase requests |
+| Historical integrity | 162/162 in backup and DEV storage; 173 references, 0 missing; 21 unreferenced preserved |
+| Unit tests, TypeScript, builds | Backend 305/305, frontend 68/68; TypeScript only the 3 known `src/legacy/v17` errors; Vinext and cPanel builds pass; 0 Supabase hosts in the bundle |
+
+No new failure was found, so no product code changed. The case register in
+§1 is unchanged: 81 cases, 63 PASS, 0 open FAIL, 14 BLOCKED, 4
+NOT_APPLICABLE. This is still not formal UAT, and no sign-off has been
+given.
