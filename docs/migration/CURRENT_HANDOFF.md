@@ -4,7 +4,70 @@ Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the 
 
 ## Phase
 
-**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 is signed off for local DEV (Phase 5.3).** All 8 storage workflows pass in DEV: 5 with historical files and 3 with synthetic files only, because the source has no files for travel, fleet documents or announcement attachments. NAS verification is deferred to server deployment. **Phase 6A local pre-UAT is complete** (`phase6a-preuat-report.md`): 81 checklist cases, of which 63 PASS, 0 open FAIL (1 defect fixed), 14 BLOCKED and 4 NOT_APPLICABLE. **Formal UAT (6B) has not started.** This is a development baseline, not production readiness: formal UAT acceptance is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 is signed off for local DEV (Phase 5.3).** All 8 storage workflows pass in DEV: 5 with historical files and 3 with synthetic files only, because the source has no files for travel, fleet documents or announcement attachments. NAS verification is deferred to server deployment. **Phase 6A local pre-UAT is complete** (`phase6a-preuat-report.md`): 81 checklist cases, of which 63 PASS, 0 open FAIL (1 defect fixed), 14 BLOCKED and 4 NOT_APPLICABLE. **Phase 6B.1 staging release prepared locally** (release `91f6d4d`, see below). **Nothing has been installed on the staging server, and formal UAT (6B) has not started.** This is a development baseline, not production readiness: formal UAT acceptance is 0% and cutover has not happened.
+
+## Phase 6B.1 — staging release package (2026-10-13)
+
+- **Release SHA:** `91f6d4d54ce90a40c91e8ee54f86cd7de7ace1ba`
+  (`frontend-finalization-20261011`).
+  - Its product code is byte-identical to the pre-UAT-tested `c345cdf`:
+    backend and frontend `src`, app pages, public assets, migrations,
+    package manifests and lock files.
+  - The 6 added files are staging scripts and docs only.
+  - `origin/main` (`19d7c33`) and local `main` (`d5e8a93`) are behind it;
+    neither is the release.
+- **Packages:** in `C:\ArmadaSystem\releases\ass-staging-91f6d4d`, outside the
+  repository. Each has a `.sha256` file; both were re-verified file by file
+  after extraction.
+
+  | Package | SHA-256 | Contents |
+  | --- | --- | --- |
+  | `ass-app-91f6d4d.zip` | `224cab62cd9f9891425250568a4660b0295afbfcdda2dfd87ccd87d69c59d9f7` | 3,690 files: static frontend, backend + production `node_modules`, `docs/`, `RELEASE.json`, `SHA256SUMS` |
+  | `ass-uat-data-20261013.zip` | `00bc270f8eb4a8849a2f627432f0094aec3b1b3d2d181cfdd95cd389db6552de` | 190 files: `db/ass-uat.dump` (PG 17), 188 synthetic storage objects, manifest, `SHA256SUMS` |
+
+- **App package build** (`scripts/staging-build-release.mjs`):
+  - built from `git archive` of the release SHA;
+  - frontend built twice with Node 22 (byte-identical), same-origin `/api`,
+    standalone login;
+  - backend installed with `npm ci --omit=dev` and loaded on Node v20.20.2;
+  - secret scan: 9 local DEV secrets checked, 0 hits; no `.env`, no private
+    paths, no `localhost` API or Supabase hosts in the frontend.
+- **Data package** (`scripts/staging-package-uat-data.mjs`): built from the
+  disposable `armada_ass_uatpkg_dev` (synthetic `armada_ass_dev` plus the T-3
+  correction).
+  - All 15 login hashes replaced with unknown secrets; 841 refresh sessions
+    deleted; payroll PIN replaced; 12 candidate tokens cleared; every active
+    account must change its password.
+  - Only the 188 referenced synthetic objects (5.5 KB); 0 historical backup
+    objects; 0 non-synthetic people.
+  - On staging, `scripts/staging-init-uat-access.mjs` issues new temporary
+    passwords and a PIN.
+  - The packaged company logo is byte-identical to the single historical
+    "avatar" object. It is branding in the V17 source, not personal data.
+- **Node:** the server's Node 20 runs only the backend (305/305 backend tests
+  pass on v20.20.2). The frontend needs Node ≥ 22.13 only to build, and ships
+  as static files. Staging should use a portable Node 20 in the staging folder
+  and leave the system Node alone.
+- **Local rehearsal:** throwaway PostgreSQL 17.11 cluster; packaged backend on
+  Node 20 with `NODE_ENV=production`, NAS driver and `DOTENV_CONFIG_PATH`.
+  23/23 checks passed. The restored database matched its source (458
+  executable functions, 171 RLS tables, 250 policies). The rehearsal fixed the
+  runbook's restore order. All rehearsal data was deleted.
+- **Docs:** `docs/staging/` holds `RUNBOOK.md`, `SERVER-REQUIREMENTS.md`
+  (resource limits, isolated PG 17 cluster, service identity, HTTPS proxy,
+  NAS, credentials list, backup/rollback) and `backend.env.template`.
+- **GO/NO-GO for server installation: NO-GO** until all of these exist:
+  - server-owner authorization;
+  - confirmed ports and resource headroom;
+  - the service account;
+  - an HTTPS staging origin and proxy approach;
+  - an authorized non-production NAS share with marker and snapshots;
+  - portable Node 20 and PostgreSQL 17 binaries approved for the server.
+
+  The packages themselves are ready.
+- **Migration guard:** migrations 001–032 are inside the dump, but their SQL
+  guards only allow `armada_ass_dev`. Future staging migrations need an
+  approved guard change.
 
 ## Branches
 
@@ -187,8 +250,11 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 
 ## Next recommended action
 
-1. Review `frontend-finalization-20261011`, then fast-forward `main`.
-2. Deploy a non-production UAT server with an authorized NAS mount. Run the
+1. Review `frontend-finalization-20261011` at release `91f6d4d`, then
+   fast-forward `main`.
+2. Obtain the server owner's authorization and the prerequisites listed under
+   Phase 6B.1. Then install staging with `docs/staging/RUNBOOK.md` from the
+   verified packages, with an authorized NAS mount. Run the
    `phase6-uat-checklist.md` entry criteria and its NAS gate (§7): marker,
    permissions, capacity, snapshot/restore, and service-account access.
 3. Run formal UAT (6B) with `phase6-uat-checklist.md`, starting from the
