@@ -56,6 +56,19 @@ Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the 
 - **Docs:** `docs/staging/` holds `RUNBOOK.md`, `SERVER-REQUIREMENTS.md`
   (resource limits, isolated PG 17 cluster, service identity, HTTPS proxy,
   NAS, credentials list, backup/rollback) and `backend.env.template`.
+- **Phase 6B.2A secure handoff:** the encrypted transfer bundle is
+  `C:\ArmadaSystem\releases\ass-staging-91f6d4d-transfer\ass-staging-91f6d4d-bundle.tar.gpg`.
+  - Encryption: OpenPGP AES-256, integrity-protected, SHA-256
+    `ce94a44d82921720585cbfc26e88d5e0614707fc1c6a199c06ab88b75591deb6`.
+  - Decrypt round trip verified; both zips re-verified.
+  - The passphrase is kept separately in `C:\ArmadaSystem\releases\_handoff-secrets\`
+    (owner-only ACL).
+  - **Stopped at the transfer authorization gate:** no approved encrypted
+    channel to ARMADA-SRV and no approved OpenPGP tool on the server are
+    documented.
+  - Instructions, prerequisites and production guarantees (PM2, nginx,
+    PostgreSQL, Firebird, Accurate, NAS untouched) are in
+    `docs/staging/TRANSFER.md`.
 - **GO/NO-GO for server installation: NO-GO** until all of these exist:
   - server-owner authorization;
   - confirmed ports and resource headroom;
