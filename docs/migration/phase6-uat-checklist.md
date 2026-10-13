@@ -1,6 +1,8 @@
 # Phase 6 UAT checklist — Armada Single System (standalone)
 
-Prepared 2026-10-12 after the Phase 5 DEV sign-off. **UAT has not started.**
+Prepared 2026-10-12 after the Phase 5 DEV sign-off. **Formal UAT has not started.**
+The local pre-UAT run (6A) is recorded in `phase6a-preuat-report.md`; use its
+"still manual in 6B" column and open items (B-1, V-1, V-2) when planning 6B.
 This checklist confirms that the standalone system (Node API + PostgreSQL +
 local/NAS storage) behaves like V17.37 for real users. It is not a production
 cutover plan.

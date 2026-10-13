@@ -4,7 +4,7 @@ Updated 2026-10-12. Read the root and child `AGENTS.md` first; this file is the 
 
 ## Phase
 
-**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 is signed off for local DEV (Phase 5.3).** All 8 storage workflows pass in DEV: 5 with historical files and 3 with synthetic files only, because the source has no files for travel, fleet documents or announcement attachments. NAS verification is deferred to server deployment. **Phase 6 UAT is prepared but has not started** (`phase6-uat-checklist.md`). This is a development baseline, not production readiness: formal UAT is 0% and cutover has not happened.
+**Phase 4.8 complete; post-integration closure complete; frontend finalization complete except for pixel-level verification.** The frontend now uses a feature-based `src/` layout, and the V17 portal, approval and header differences are closed. **Phase 5 is signed off for local DEV (Phase 5.3).** All 8 storage workflows pass in DEV: 5 with historical files and 3 with synthetic files only, because the source has no files for travel, fleet documents or announcement attachments. NAS verification is deferred to server deployment. **Phase 6A local pre-UAT is complete** (`phase6a-preuat-report.md`): 81 checklist cases, of which 63 PASS, 0 open FAIL (1 defect fixed), 14 BLOCKED and 4 NOT_APPLICABLE. **Formal UAT (6B) has not started.** This is a development baseline, not production readiness: formal UAT acceptance is 0% and cutover has not happened.
 
 ## Branches
 
@@ -115,8 +115,23 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Draft-profile banner checked with a fresh synthetic employee.
   - Network: 0 Supabase HTTP/WebSocket, 0 404s, 0 API errors, 0 exceptions, 0 px overflow.
   - Evidence: `docs/migration/finalization-browser/`.
-- **Frontend:** **67/67** (adds the architecture and UI-parity tests).
-- **Backend:** **303/303** (adds the migration 032 test).
+- **Phase 6A pre-UAT (2026-10-12/13):** ran on disposable clones
+  `armada_ass_uat6a_dev` (from DEV) and `armada_ass_uat6ahist_dev` (from the
+  historical restore), with private storage. `armada_ass_dev`, the historical
+  DB and shared storage were not changed.
+  - Role/workflow harness 307/307 across E, E2, HCGA, Super Admin, Director,
+    fleet and payroll grantees, candidate and anonymous.
+  - The 8 reused `verify-*-dev.mjs` suites pass.
+  - Browser: 177/177 screens at desktop and mobile; menus equal V17; 0
+    Supabase requests, exceptions, API errors and overflow.
+  - Payroll against the V17 output in the backup: read views 2000/2000 under
+    V17 view rules, payslips 59/59, recalculation of the latest paid run
+    540/540.
+  - Defect D-1 fixed (`ec399c7`): Portal Karyawan now uses employee views as
+    in V17.
+  - Evidence: `docs/migration/phase6a-browser/`.
+- **Frontend:** **68/68** (adds the Portal Karyawan regression test).
+- **Backend:** **305/305** (adds the UAT-clone target guard tests).
 - **TypeScript:** 0 errors outside `src/legacy/v17`; 3 pre-existing errors remain inside the frozen snapshot.
 - **Builds:** cPanel standalone and Vinext pass; 0 Supabase-host references in the cPanel bundle. Hooks lint: 0 errors. `git diff --check` clean.
 - **Earlier closure evidence** (account linking, login email, presence, QR): `docs/migration/closure-evidence/`.
@@ -143,6 +158,16 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
   - Persetujuan cards use the standalone inbox list.
   - An unlinked Super Admin has no Layanan Saya or Perjalanan Dinas, because those backends need an employee record.
 - **Oversized components.** `FleetModule.tsx` (one 3083-line component), `OfficeVehicleModule.tsx`, `TravelModule.tsx` and `EmployeeInventoryModule.tsx` are V17 ports whose single component body holds all state. Splitting them further needs module-level UAT coverage first.
+- **Phase 6A findings for 6B:**
+  - B-1: one historical account is `mfa_required`, and standalone refuses it
+    by design. An MFA decision is needed.
+  - V-1: the Director's "Laporan Eksekutif" page title differs from V17
+    ("Ringkasan Payroll Final").
+  - V-2: the HCGA/Super Admin admin portal has a separate "Laporan Payroll"
+    menu. It is currently HCGA's only route to the entity breakdown.
+  - T-3: `armada_ass_dev` has 10 synthetic employees reporting to
+    `dev.employee` (closure E2E drift). The operations suite needs a clone
+    or a cleanup decision.
 - **Phase 5 open items (outside the DEV sign-off):**
   - NAS verification is deferred to server deployment.
   - Business owners must review the provenance of the 21 unreferenced
@@ -166,12 +191,15 @@ src/legacy/v17/      untouched V17.37 Supabase snapshot; only the flag-gated app
 2. Deploy a non-production UAT server with an authorized NAS mount. Run the
    `phase6-uat-checklist.md` entry criteria and its NAS gate (§7): marker,
    permissions, capacity, snapshot/restore, and service-account access.
-3. Run formal UAT with `phase6-uat-checklist.md`: roles, all V17 modules,
-   storage actions, payroll validation against V17 for the same period, and
-   same-data UI parity.
+3. Run formal UAT (6B) with `phase6-uat-checklist.md`, starting from the
+   "still manual in 6B" column of `phase6a-preuat-report.md`. It needs human
+   testers per role, the payroll owner's §5 sign-off, a V17 visual reference,
+   and decisions on B-1, V-1 and V-2.
 4. Confirm the provenance of the 21 orphan objects with business owners. Keep
    `armada_ass_dev`, `armada_ass_phase5_dev` and the disposable clones
-   (`armada_ass_phase52_dev`, `armada_ass_phase53_dev`) separate.
+   (`armada_ass_phase52_dev`, `armada_ass_phase53_dev`, `armada_ass_uat6a_dev`,
+   `armada_ass_uat6ahist_dev`) separate. Re-run 6A against a fresh clone with
+   `ASS_UAT_CLONE=<clone>` (see the report §2).
 5. Apply migrations 031–032 to any other environment through the reviewed migration process; production was not touched.
 
 ## Safety constraints

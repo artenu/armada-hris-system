@@ -1,0 +1,2772 @@
+{
+ "database": "armada_ass_uat6a_dev",
+ "tag": "UAT6A-8E390C",
+ "summary": {
+  "PASS": 307
+ },
+ "cases": [
+  {
+   "id": "ORG-department",
+   "module": "Organisasi",
+   "role": "SA",
+   "title": "create department",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "ORG-division",
+   "module": "Organisasi",
+   "role": "SA",
+   "title": "create division",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "ORG-position",
+   "module": "Organisasi",
+   "role": "SA",
+   "title": "create position",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "ORG-deny",
+   "module": "Organisasi",
+   "role": "D",
+   "title": "director cannot add units",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "EMP-create",
+   "module": "Karyawan",
+   "role": "H",
+   "title": "create employee (other department)",
+   "expected": 201,
+   "actual": 201,
+   "result": "PASS"
+  },
+  {
+   "id": "ACC-create",
+   "module": "Akun",
+   "role": "SA",
+   "title": "create employee account (temporary password)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "ACC-create-deny",
+   "module": "Akun",
+   "role": "H",
+   "title": "HCGA cannot create accounts",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-temp",
+   "module": "Login",
+   "role": "E2",
+   "title": "temporary password logs in and requires change",
+   "expected": "200 + must_change",
+   "actual": "200 true",
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-temp-block",
+   "module": "Login",
+   "role": "E2",
+   "title": "domain routes blocked until password changed",
+   "expected": 403,
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-weak",
+   "module": "Login",
+   "role": "E2",
+   "title": "weak new password rejected",
+   "expected": 400,
+   "actual": 400,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-change",
+   "module": "Login",
+   "role": "E2",
+   "title": "required password change",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-login",
+   "module": "Login",
+   "role": "E2",
+   "title": "new password logs in",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-old",
+   "module": "Login",
+   "role": "E2",
+   "title": "temporary password no longer valid",
+   "expected": 401,
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-unknown",
+   "module": "Login",
+   "role": "anon",
+   "title": "unknown account indistinguishable from wrong password",
+   "expected": "401 INVALID_CREDENTIALS",
+   "actual": "401 INVALID_CREDENTIALS",
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-wrong",
+   "module": "Login",
+   "role": "E2",
+   "title": "wrong password: generic 401, no detail",
+   "expected": "401 INVALID_CREDENTIALS",
+   "actual": "401 INVALID_CREDENTIALS",
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-rate",
+   "module": "Login",
+   "role": "anon",
+   "title": "6th login attempt in a minute is rate-limited",
+   "expected": 429,
+   "actual": 429,
+   "result": "PASS"
+  },
+  {
+   "id": "ACC-suspend",
+   "module": "Akun",
+   "role": "SA",
+   "title": "suspend account",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-suspended",
+   "module": "Login",
+   "role": "E2",
+   "title": "suspended account token refused",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-reactivated",
+   "module": "Login",
+   "role": "E2",
+   "title": "reactivated account works",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-unlinked",
+   "module": "Login",
+   "role": "SA",
+   "title": "unlinked Super Admin denied own-record edit screens",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "AUTH-unlinked-profile",
+   "module": "Login",
+   "role": "SA",
+   "title": "unlinked account sees only its own account block (employee null)",
+   "expected": "200 employee=null",
+   "actual": "200 employee=null",
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-anon",
+   "module": "Profil Saya",
+   "role": "anon",
+   "title": "own employee profile edit",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-E",
+   "module": "Profil Saya",
+   "role": "E",
+   "title": "own employee profile edit",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-E2",
+   "module": "Profil Saya",
+   "role": "E2",
+   "title": "own employee profile edit",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-H",
+   "module": "Profil Saya",
+   "role": "H",
+   "title": "own employee profile edit",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-SA",
+   "module": "Profil Saya",
+   "role": "SA",
+   "title": "own employee profile edit",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-01-D",
+   "module": "Profil Saya",
+   "role": "D",
+   "title": "own employee profile edit",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-anon",
+   "module": "Karyawan",
+   "role": "anon",
+   "title": "employee directory",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-E",
+   "module": "Karyawan",
+   "role": "E",
+   "title": "employee directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-E2",
+   "module": "Karyawan",
+   "role": "E2",
+   "title": "employee directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-H",
+   "module": "Karyawan",
+   "role": "H",
+   "title": "employee directory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-SA",
+   "module": "Karyawan",
+   "role": "SA",
+   "title": "employee directory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-02-D",
+   "module": "Karyawan",
+   "role": "D",
+   "title": "employee directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-anon",
+   "module": "Karyawan",
+   "role": "anon",
+   "title": "full biodata incl. tax/bank",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-E",
+   "module": "Karyawan",
+   "role": "E",
+   "title": "full biodata incl. tax/bank",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-E2",
+   "module": "Karyawan",
+   "role": "E2",
+   "title": "full biodata incl. tax/bank",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-H",
+   "module": "Karyawan",
+   "role": "H",
+   "title": "full biodata incl. tax/bank",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-SA",
+   "module": "Karyawan",
+   "role": "SA",
+   "title": "full biodata incl. tax/bank",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-03-D",
+   "module": "Karyawan",
+   "role": "D",
+   "title": "full biodata incl. tax/bank",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-anon",
+   "module": "Persetujuan",
+   "role": "anon",
+   "title": "profile verification queue",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-E",
+   "module": "Persetujuan",
+   "role": "E",
+   "title": "profile verification queue",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-E2",
+   "module": "Persetujuan",
+   "role": "E2",
+   "title": "profile verification queue",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-H",
+   "module": "Persetujuan",
+   "role": "H",
+   "title": "profile verification queue",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-SA",
+   "module": "Persetujuan",
+   "role": "SA",
+   "title": "profile verification queue",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-04-D",
+   "module": "Persetujuan",
+   "role": "D",
+   "title": "profile verification queue",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-anon",
+   "module": "Absensi",
+   "role": "anon",
+   "title": "attendance roster (admin)",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-E",
+   "module": "Absensi",
+   "role": "E",
+   "title": "attendance roster (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-E2",
+   "module": "Absensi",
+   "role": "E2",
+   "title": "attendance roster (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-H",
+   "module": "Absensi",
+   "role": "H",
+   "title": "attendance roster (admin)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-SA",
+   "module": "Absensi",
+   "role": "SA",
+   "title": "attendance roster (admin)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-05-D",
+   "module": "Absensi",
+   "role": "D",
+   "title": "attendance roster (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-anon",
+   "module": "Absensi Saya",
+   "role": "anon",
+   "title": "own attendance periods",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-E",
+   "module": "Absensi Saya",
+   "role": "E",
+   "title": "own attendance periods",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-E2",
+   "module": "Absensi Saya",
+   "role": "E2",
+   "title": "own attendance periods",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-H",
+   "module": "Absensi Saya",
+   "role": "H",
+   "title": "own attendance periods",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-SA",
+   "module": "Absensi Saya",
+   "role": "SA",
+   "title": "own attendance periods",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-06-D",
+   "module": "Absensi Saya",
+   "role": "D",
+   "title": "own attendance periods",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-anon",
+   "module": "Cuti / Izin",
+   "role": "anon",
+   "title": "all-employee leave balances",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-E",
+   "module": "Cuti / Izin",
+   "role": "E",
+   "title": "all-employee leave balances",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-E2",
+   "module": "Cuti / Izin",
+   "role": "E2",
+   "title": "all-employee leave balances",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-H",
+   "module": "Cuti / Izin",
+   "role": "H",
+   "title": "all-employee leave balances",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-SA",
+   "module": "Cuti / Izin",
+   "role": "SA",
+   "title": "all-employee leave balances",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-07-D",
+   "module": "Cuti / Izin",
+   "role": "D",
+   "title": "all-employee leave balances",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-anon",
+   "module": "Cuti / Izin",
+   "role": "anon",
+   "title": "own leave summary",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-E",
+   "module": "Cuti / Izin",
+   "role": "E",
+   "title": "own leave summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-E2",
+   "module": "Cuti / Izin",
+   "role": "E2",
+   "title": "own leave summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-H",
+   "module": "Cuti / Izin",
+   "role": "H",
+   "title": "own leave summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-SA",
+   "module": "Cuti / Izin",
+   "role": "SA",
+   "title": "own leave summary",
+   "expected": "deny",
+   "actual": 422,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-08-D",
+   "module": "Cuti / Izin",
+   "role": "D",
+   "title": "own leave summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-anon",
+   "module": "Rekrutmen",
+   "role": "anon",
+   "title": "recruitment workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-E",
+   "module": "Rekrutmen",
+   "role": "E",
+   "title": "recruitment workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-E2",
+   "module": "Rekrutmen",
+   "role": "E2",
+   "title": "recruitment workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-H",
+   "module": "Rekrutmen",
+   "role": "H",
+   "title": "recruitment workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-SA",
+   "module": "Rekrutmen",
+   "role": "SA",
+   "title": "recruitment workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-09-D",
+   "module": "Rekrutmen",
+   "role": "D",
+   "title": "recruitment workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-anon",
+   "module": "HCGA work",
+   "role": "anon",
+   "title": "work instructions",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-E",
+   "module": "HCGA work",
+   "role": "E",
+   "title": "work instructions",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-E2",
+   "module": "HCGA work",
+   "role": "E2",
+   "title": "work instructions",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-H",
+   "module": "HCGA work",
+   "role": "H",
+   "title": "work instructions",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-SA",
+   "module": "HCGA work",
+   "role": "SA",
+   "title": "work instructions",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-10-D",
+   "module": "HCGA work",
+   "role": "D",
+   "title": "work instructions",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-anon",
+   "module": "Handover",
+   "role": "anon",
+   "title": "own handover notes",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-E",
+   "module": "Handover",
+   "role": "E",
+   "title": "own handover notes",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-E2",
+   "module": "Handover",
+   "role": "E2",
+   "title": "own handover notes",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-H",
+   "module": "Handover",
+   "role": "H",
+   "title": "own handover notes",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-SA",
+   "module": "Handover",
+   "role": "SA",
+   "title": "own handover notes",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-11-D",
+   "module": "Handover",
+   "role": "D",
+   "title": "own handover notes",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-anon",
+   "module": "Inventaris Karyawan",
+   "role": "anon",
+   "title": "asset register",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-E",
+   "module": "Inventaris Karyawan",
+   "role": "E",
+   "title": "asset register",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-E2",
+   "module": "Inventaris Karyawan",
+   "role": "E2",
+   "title": "asset register",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-H",
+   "module": "Inventaris Karyawan",
+   "role": "H",
+   "title": "asset register",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-SA",
+   "module": "Inventaris Karyawan",
+   "role": "SA",
+   "title": "asset register",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-12-D",
+   "module": "Inventaris Karyawan",
+   "role": "D",
+   "title": "asset register",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-anon",
+   "module": "Inventaris Saya",
+   "role": "anon",
+   "title": "own inventory",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-E",
+   "module": "Inventaris Saya",
+   "role": "E",
+   "title": "own inventory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-E2",
+   "module": "Inventaris Saya",
+   "role": "E2",
+   "title": "own inventory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-H",
+   "module": "Inventaris Saya",
+   "role": "H",
+   "title": "own inventory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-SA",
+   "module": "Inventaris Saya",
+   "role": "SA",
+   "title": "own inventory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-13-D",
+   "module": "Inventaris Saya",
+   "role": "D",
+   "title": "own inventory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-anon",
+   "module": "Pelatihan",
+   "role": "anon",
+   "title": "training admin workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-E",
+   "module": "Pelatihan",
+   "role": "E",
+   "title": "training admin workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-E2",
+   "module": "Pelatihan",
+   "role": "E2",
+   "title": "training admin workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-H",
+   "module": "Pelatihan",
+   "role": "H",
+   "title": "training admin workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-SA",
+   "module": "Pelatihan",
+   "role": "SA",
+   "title": "training admin workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-14-D",
+   "module": "Pelatihan",
+   "role": "D",
+   "title": "training admin workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-anon",
+   "module": "Pelatihan",
+   "role": "anon",
+   "title": "own training",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-E",
+   "module": "Pelatihan",
+   "role": "E",
+   "title": "own training",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-E2",
+   "module": "Pelatihan",
+   "role": "E2",
+   "title": "own training",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-H",
+   "module": "Pelatihan",
+   "role": "H",
+   "title": "own training",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-SA",
+   "module": "Pelatihan",
+   "role": "SA",
+   "title": "own training",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-15-D",
+   "module": "Pelatihan",
+   "role": "D",
+   "title": "own training",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-anon",
+   "module": "Perjalanan Dinas",
+   "role": "anon",
+   "title": "own trips",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-E",
+   "module": "Perjalanan Dinas",
+   "role": "E",
+   "title": "own trips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-E2",
+   "module": "Perjalanan Dinas",
+   "role": "E2",
+   "title": "own trips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-H",
+   "module": "Perjalanan Dinas",
+   "role": "H",
+   "title": "own trips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-SA",
+   "module": "Perjalanan Dinas",
+   "role": "SA",
+   "title": "own trips",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-16-D",
+   "module": "Perjalanan Dinas",
+   "role": "D",
+   "title": "own trips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-anon",
+   "module": "Perjalanan Dinas",
+   "role": "anon",
+   "title": "review workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-E",
+   "module": "Perjalanan Dinas",
+   "role": "E",
+   "title": "review workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-E2",
+   "module": "Perjalanan Dinas",
+   "role": "E2",
+   "title": "review workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-H",
+   "module": "Perjalanan Dinas",
+   "role": "H",
+   "title": "review workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-SA",
+   "module": "Perjalanan Dinas",
+   "role": "SA",
+   "title": "review workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-17-D",
+   "module": "Perjalanan Dinas",
+   "role": "D",
+   "title": "review workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-anon",
+   "module": "Aset Management",
+   "role": "anon",
+   "title": "fleet workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-E",
+   "module": "Aset Management",
+   "role": "E",
+   "title": "fleet workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-E2",
+   "module": "Aset Management",
+   "role": "E2",
+   "title": "fleet workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-H",
+   "module": "Aset Management",
+   "role": "H",
+   "title": "fleet workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-SA",
+   "module": "Aset Management",
+   "role": "SA",
+   "title": "fleet workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-18-D",
+   "module": "Aset Management",
+   "role": "D",
+   "title": "fleet workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-anon",
+   "module": "Aset Management",
+   "role": "anon",
+   "title": "fleet access grants",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-E",
+   "module": "Aset Management",
+   "role": "E",
+   "title": "fleet access grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-E2",
+   "module": "Aset Management",
+   "role": "E2",
+   "title": "fleet access grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-H",
+   "module": "Aset Management",
+   "role": "H",
+   "title": "fleet access grants",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-SA",
+   "module": "Aset Management",
+   "role": "SA",
+   "title": "fleet access grants",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-19-D",
+   "module": "Aset Management",
+   "role": "D",
+   "title": "fleet access grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-anon",
+   "module": "Inventaris Kantor",
+   "role": "anon",
+   "title": "office vehicle recap",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-E",
+   "module": "Inventaris Kantor",
+   "role": "E",
+   "title": "office vehicle recap",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-E2",
+   "module": "Inventaris Kantor",
+   "role": "E2",
+   "title": "office vehicle recap",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-H",
+   "module": "Inventaris Kantor",
+   "role": "H",
+   "title": "office vehicle recap",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-SA",
+   "module": "Inventaris Kantor",
+   "role": "SA",
+   "title": "office vehicle recap",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-20-D",
+   "module": "Inventaris Kantor",
+   "role": "D",
+   "title": "office vehicle recap",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-anon",
+   "module": "KPI",
+   "role": "anon",
+   "title": "KPI governance",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-E",
+   "module": "KPI",
+   "role": "E",
+   "title": "KPI governance",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-E2",
+   "module": "KPI",
+   "role": "E2",
+   "title": "KPI governance",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-H",
+   "module": "KPI",
+   "role": "H",
+   "title": "KPI governance",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-SA",
+   "module": "KPI",
+   "role": "SA",
+   "title": "KPI governance",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-21-D",
+   "module": "KPI",
+   "role": "D",
+   "title": "KPI governance",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-anon",
+   "module": "KPI",
+   "role": "anon",
+   "title": "own KPI workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-E",
+   "module": "KPI",
+   "role": "E",
+   "title": "own KPI workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-E2",
+   "module": "KPI",
+   "role": "E2",
+   "title": "own KPI workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-H",
+   "module": "KPI",
+   "role": "H",
+   "title": "own KPI workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-SA",
+   "module": "KPI",
+   "role": "SA",
+   "title": "own KPI workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-22-D",
+   "module": "KPI",
+   "role": "D",
+   "title": "own KPI workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-anon",
+   "module": "Assessment",
+   "role": "anon",
+   "title": "assessment eligibility (admin)",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-E",
+   "module": "Assessment",
+   "role": "E",
+   "title": "assessment eligibility (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-E2",
+   "module": "Assessment",
+   "role": "E2",
+   "title": "assessment eligibility (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-H",
+   "module": "Assessment",
+   "role": "H",
+   "title": "assessment eligibility (admin)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-SA",
+   "module": "Assessment",
+   "role": "SA",
+   "title": "assessment eligibility (admin)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-23-D",
+   "module": "Assessment",
+   "role": "D",
+   "title": "assessment eligibility (admin)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-anon",
+   "module": "Payroll",
+   "role": "anon",
+   "title": "payroll workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-E",
+   "module": "Payroll",
+   "role": "E",
+   "title": "payroll workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-E2",
+   "module": "Payroll",
+   "role": "E2",
+   "title": "payroll workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-H",
+   "module": "Payroll",
+   "role": "H",
+   "title": "payroll workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-SA",
+   "module": "Payroll",
+   "role": "SA",
+   "title": "payroll workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-24-D",
+   "module": "Payroll",
+   "role": "D",
+   "title": "payroll workspace",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-anon",
+   "module": "Payroll",
+   "role": "anon",
+   "title": "run detail",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-E",
+   "module": "Payroll",
+   "role": "E",
+   "title": "run detail",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-E2",
+   "module": "Payroll",
+   "role": "E2",
+   "title": "run detail",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-H",
+   "module": "Payroll",
+   "role": "H",
+   "title": "run detail",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-SA",
+   "module": "Payroll",
+   "role": "SA",
+   "title": "run detail",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-25-D",
+   "module": "Payroll",
+   "role": "D",
+   "title": "run detail",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-anon",
+   "module": "Payroll",
+   "role": "anon",
+   "title": "report grants",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-E",
+   "module": "Payroll",
+   "role": "E",
+   "title": "report grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-E2",
+   "module": "Payroll",
+   "role": "E2",
+   "title": "report grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-H",
+   "module": "Payroll",
+   "role": "H",
+   "title": "report grants",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-SA",
+   "module": "Payroll",
+   "role": "SA",
+   "title": "report grants",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-26-D",
+   "module": "Payroll",
+   "role": "D",
+   "title": "report grants",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-anon",
+   "module": "Slip Gaji",
+   "role": "anon",
+   "title": "own payslips",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-E",
+   "module": "Slip Gaji",
+   "role": "E",
+   "title": "own payslips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-E2",
+   "module": "Slip Gaji",
+   "role": "E2",
+   "title": "own payslips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-H",
+   "module": "Slip Gaji",
+   "role": "H",
+   "title": "own payslips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-SA",
+   "module": "Slip Gaji",
+   "role": "SA",
+   "title": "own payslips",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-27-D",
+   "module": "Slip Gaji",
+   "role": "D",
+   "title": "own payslips",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-anon",
+   "module": "Laporan Eksekutif",
+   "role": "anon",
+   "title": "director final payroll",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-E",
+   "module": "Laporan Eksekutif",
+   "role": "E",
+   "title": "director final payroll",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-E2",
+   "module": "Laporan Eksekutif",
+   "role": "E2",
+   "title": "director final payroll",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-H",
+   "module": "Laporan Eksekutif",
+   "role": "H",
+   "title": "director final payroll",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-SA",
+   "module": "Laporan Eksekutif",
+   "role": "SA",
+   "title": "director final payroll",
+   "expected": "deny",
+   "actual": 422,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-28-D",
+   "module": "Laporan Eksekutif",
+   "role": "D",
+   "title": "director final payroll",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-anon",
+   "module": "Kasbon & Deposit",
+   "role": "anon",
+   "title": "refund candidates",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-E",
+   "module": "Kasbon & Deposit",
+   "role": "E",
+   "title": "refund candidates",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-E2",
+   "module": "Kasbon & Deposit",
+   "role": "E2",
+   "title": "refund candidates",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-H",
+   "module": "Kasbon & Deposit",
+   "role": "H",
+   "title": "refund candidates",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-SA",
+   "module": "Kasbon & Deposit",
+   "role": "SA",
+   "title": "refund candidates",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-29-D",
+   "module": "Kasbon & Deposit",
+   "role": "D",
+   "title": "refund candidates",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-anon",
+   "module": "Penugasan",
+   "role": "anon",
+   "title": "task workspace",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-E",
+   "module": "Penugasan",
+   "role": "E",
+   "title": "task workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-E2",
+   "module": "Penugasan",
+   "role": "E2",
+   "title": "task workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-H",
+   "module": "Penugasan",
+   "role": "H",
+   "title": "task workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-SA",
+   "module": "Penugasan",
+   "role": "SA",
+   "title": "task workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-30-D",
+   "module": "Penugasan",
+   "role": "D",
+   "title": "task workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-anon",
+   "module": "Pengumuman",
+   "role": "anon",
+   "title": "announcement list",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-E",
+   "module": "Pengumuman",
+   "role": "E",
+   "title": "announcement list",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-E2",
+   "module": "Pengumuman",
+   "role": "E2",
+   "title": "announcement list",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-H",
+   "module": "Pengumuman",
+   "role": "H",
+   "title": "announcement list",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-SA",
+   "module": "Pengumuman",
+   "role": "SA",
+   "title": "announcement list",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-31-D",
+   "module": "Pengumuman",
+   "role": "D",
+   "title": "announcement list",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-anon",
+   "module": "Pengumuman",
+   "role": "anon",
+   "title": "next document number (publish)",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-E",
+   "module": "Pengumuman",
+   "role": "E",
+   "title": "next document number (publish)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-E2",
+   "module": "Pengumuman",
+   "role": "E2",
+   "title": "next document number (publish)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-H",
+   "module": "Pengumuman",
+   "role": "H",
+   "title": "next document number (publish)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-SA",
+   "module": "Pengumuman",
+   "role": "SA",
+   "title": "next document number (publish)",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-32-D",
+   "module": "Pengumuman",
+   "role": "D",
+   "title": "next document number (publish)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-anon",
+   "module": "Chat Armada",
+   "role": "anon",
+   "title": "coworkers",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-E",
+   "module": "Chat Armada",
+   "role": "E",
+   "title": "coworkers",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-E2",
+   "module": "Chat Armada",
+   "role": "E2",
+   "title": "coworkers",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-H",
+   "module": "Chat Armada",
+   "role": "H",
+   "title": "coworkers",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-SA",
+   "module": "Chat Armada",
+   "role": "SA",
+   "title": "coworkers",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-33-D",
+   "module": "Chat Armada",
+   "role": "D",
+   "title": "coworkers",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-anon",
+   "module": "Akun",
+   "role": "anon",
+   "title": "account directory",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-E",
+   "module": "Akun",
+   "role": "E",
+   "title": "account directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-E2",
+   "module": "Akun",
+   "role": "E2",
+   "title": "account directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-H",
+   "module": "Akun",
+   "role": "H",
+   "title": "account directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-SA",
+   "module": "Akun",
+   "role": "SA",
+   "title": "account directory",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-34-D",
+   "module": "Akun",
+   "role": "D",
+   "title": "account directory",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-anon",
+   "module": "Organisasi",
+   "role": "anon",
+   "title": "organization master",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-E",
+   "module": "Organisasi",
+   "role": "E",
+   "title": "organization master",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-E2",
+   "module": "Organisasi",
+   "role": "E2",
+   "title": "organization master",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-H",
+   "module": "Organisasi",
+   "role": "H",
+   "title": "organization master",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-SA",
+   "module": "Organisasi",
+   "role": "SA",
+   "title": "organization master",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-35-D",
+   "module": "Organisasi",
+   "role": "D",
+   "title": "organization master",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-anon",
+   "module": "Pengaturan",
+   "role": "anon",
+   "title": "portal settings",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-E",
+   "module": "Pengaturan",
+   "role": "E",
+   "title": "portal settings",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-E2",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "portal settings",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-H",
+   "module": "Pengaturan",
+   "role": "H",
+   "title": "portal settings",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-SA",
+   "module": "Pengaturan",
+   "role": "SA",
+   "title": "portal settings",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-36-D",
+   "module": "Pengaturan",
+   "role": "D",
+   "title": "portal settings",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-anon",
+   "module": "Beranda",
+   "role": "anon",
+   "title": "director dashboard",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-E",
+   "module": "Beranda",
+   "role": "E",
+   "title": "director dashboard",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-E2",
+   "module": "Beranda",
+   "role": "E2",
+   "title": "director dashboard",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-H",
+   "module": "Beranda",
+   "role": "H",
+   "title": "director dashboard",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-SA",
+   "module": "Beranda",
+   "role": "SA",
+   "title": "director dashboard",
+   "expected": "deny",
+   "actual": 422,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-37-D",
+   "module": "Beranda",
+   "role": "D",
+   "title": "director dashboard",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-anon",
+   "module": "Beranda",
+   "role": "anon",
+   "title": "People Radar",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-E",
+   "module": "Beranda",
+   "role": "E",
+   "title": "People Radar",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-E2",
+   "module": "Beranda",
+   "role": "E2",
+   "title": "People Radar",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-H",
+   "module": "Beranda",
+   "role": "H",
+   "title": "People Radar",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-SA",
+   "module": "Beranda",
+   "role": "SA",
+   "title": "People Radar",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-38-D",
+   "module": "Beranda",
+   "role": "D",
+   "title": "People Radar",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-anon",
+   "module": "Beranda",
+   "role": "anon",
+   "title": "HCGA command summary",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-E",
+   "module": "Beranda",
+   "role": "E",
+   "title": "HCGA command summary",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-E2",
+   "module": "Beranda",
+   "role": "E2",
+   "title": "HCGA command summary",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-H",
+   "module": "Beranda",
+   "role": "H",
+   "title": "HCGA command summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-SA",
+   "module": "Beranda",
+   "role": "SA",
+   "title": "HCGA command summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-39-D",
+   "module": "Beranda",
+   "role": "D",
+   "title": "HCGA command summary",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-anon",
+   "module": "Shell",
+   "role": "anon",
+   "title": "capabilities",
+   "expected": "deny",
+   "actual": 401,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-E",
+   "module": "Shell",
+   "role": "E",
+   "title": "capabilities",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-E2",
+   "module": "Shell",
+   "role": "E2",
+   "title": "capabilities",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-H",
+   "module": "Shell",
+   "role": "H",
+   "title": "capabilities",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-SA",
+   "module": "Shell",
+   "role": "SA",
+   "title": "capabilities",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "RBAC-40-D",
+   "module": "Shell",
+   "role": "D",
+   "title": "capabilities",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "IDOR-request-owner",
+   "module": "Layanan Saya",
+   "role": "E",
+   "title": "owner reads own request",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "IDOR-request",
+   "module": "Layanan Saya",
+   "role": "E2",
+   "title": "another employee's service request",
+   "expected": "deny",
+   "actual": 404,
+   "result": "PASS"
+  },
+  {
+   "id": "IDOR-employee",
+   "module": "Karyawan",
+   "role": "E2",
+   "title": "employee detail of another employee",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "IDOR-photo",
+   "module": "Karyawan",
+   "role": "E2",
+   "title": "another employee's photo link",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "IDOR-slips",
+   "module": "Slip Gaji",
+   "role": "E2",
+   "title": "new employee sees no other payslips",
+   "expected": 0,
+   "actual": 0,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-before",
+   "module": "Aset Management",
+   "role": "E2",
+   "title": "no fleet grant: fleet workspace denied",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F",
+   "module": "Aset Management",
+   "role": "H",
+   "title": "grant FULL fleet access",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-fleet workspace",
+   "module": "Aset Management",
+   "role": "F",
+   "title": "fleet grantee: fleet workspace",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-fleet documents",
+   "module": "Aset Management",
+   "role": "F",
+   "title": "fleet grantee: fleet documents",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-service dashboard",
+   "module": "Aset Management",
+   "role": "F",
+   "title": "fleet grantee: service dashboard",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-caps",
+   "module": "Shell",
+   "role": "F",
+   "title": "capabilities expose fleet menu",
+   "expected": "fleet_view",
+   "actual": "{\"hcga\":false,\"director\":false,\"employee_linked\":true,\"fleet_view\":true,\"fleet_editor\":true}",
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-scope",
+   "module": "Aset Management",
+   "role": "F",
+   "title": "fleet grantee still denied payroll",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-F-revoke",
+   "module": "Aset Management",
+   "role": "H",
+   "title": "revoke fleet access takes effect",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P-before",
+   "module": "Laporan Payroll",
+   "role": "E",
+   "title": "no report grant: entity breakdown denied",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P",
+   "module": "Laporan Payroll",
+   "role": "H",
+   "title": "grant ENTITY_BREAKDOWN report",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P-view",
+   "module": "Laporan Payroll",
+   "role": "P",
+   "title": "grantee reads entity breakdown",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P-scope",
+   "module": "Laporan Payroll",
+   "role": "P",
+   "title": "ENTITY grant does not open PPh21 view",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P-other",
+   "module": "Laporan Payroll",
+   "role": "E2",
+   "title": "non-grantee still denied",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "GRANT-P-revoke",
+   "module": "Laporan Payroll",
+   "role": "H",
+   "title": "revoked grant denies again",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "PAY-PIN-wrong",
+   "module": "Payroll",
+   "role": "H",
+   "title": "wrong payroll PIN rejected",
+   "expected": "deny/false",
+   "actual": "200 false",
+   "result": "PASS"
+  },
+  {
+   "id": "PAY-PIN-comp",
+   "module": "Payroll",
+   "role": "H",
+   "title": "compensation read without correct PIN refused",
+   "expected": "deny",
+   "actual": 422,
+   "result": "PASS"
+  },
+  {
+   "id": "CAND-link",
+   "module": "Rekrutmen",
+   "role": "H",
+   "title": "issue candidate self-fill link",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "CAND-link-deny",
+   "module": "Rekrutmen",
+   "role": "E",
+   "title": "employee cannot issue candidate links",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "CAND-open",
+   "module": "Rekrutmen",
+   "role": "C",
+   "title": "candidate opens self-fill form anonymously",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "CAND-invalid",
+   "module": "Rekrutmen",
+   "role": "C",
+   "title": "invalid candidate token refused",
+   "expected": "deny",
+   "actual": "400/400",
+   "result": "PASS"
+  },
+  {
+   "id": "WF-leave-card",
+   "module": "Cuti / Izin",
+   "role": "H",
+   "title": "employee leave control card data",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-leave-card-deny",
+   "module": "Cuti / Izin",
+   "role": "E",
+   "title": "employee cannot read leave cards",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-employee-edit",
+   "module": "Karyawan",
+   "role": "H",
+   "title": "edit employee identity/organization",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-employee-edit-deny",
+   "module": "Karyawan",
+   "role": "D",
+   "title": "director cannot edit employees",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-employee-persisted",
+   "module": "Karyawan",
+   "role": "H",
+   "title": "edit persisted (V17 upper-cases names), denied edit did not",
+   "expected": "UAT6A-8E390C SECOND EMPLOYEE EDITED",
+   "actual": "UAT6A-8E390C SECOND EMPLOYEE EDITED",
+   "result": "PASS"
+  },
+  {
+   "id": "WF-ann-publish",
+   "module": "Pengumuman",
+   "role": "H",
+   "title": "publish all-staff announcement",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-ann-publish-deny",
+   "module": "Pengumuman",
+   "role": "D",
+   "title": "director cannot publish (V17 SQL rejects)",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-ann-visible",
+   "module": "Pengumuman",
+   "role": "E2",
+   "title": "employee sees it as unread and important",
+   "expected": "unread",
+   "actual": "read=false",
+   "result": "PASS"
+  },
+  {
+   "id": "WF-ann-read",
+   "module": "Pengumuman",
+   "role": "E2",
+   "title": "mark as read",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-ann-read-state",
+   "module": "Pengumuman",
+   "role": "E2",
+   "title": "read state persisted per employee",
+   "expected": true,
+   "actual": true,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-task-create",
+   "module": "Penugasan",
+   "role": "D",
+   "title": "manager assigns a task to a direct report",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-task-progress",
+   "module": "Penugasan",
+   "role": "E2",
+   "title": "assignee reports progress",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-task-progress-deny",
+   "module": "Penugasan",
+   "role": "E",
+   "title": "unrelated employee cannot update the task",
+   "expected": "deny",
+   "actual": 422,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-chat-send",
+   "module": "Chat Armada",
+   "role": "E2",
+   "title": "send a chat message to a coworker",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-chat-receive",
+   "module": "Chat Armada",
+   "role": "E",
+   "title": "recipient reads the message",
+   "expected": "message present",
+   "actual": 1,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-chat-unlinked",
+   "module": "Chat Armada",
+   "role": "SA",
+   "title": "unlinked account cannot chat",
+   "expected": "deny",
+   "actual": 403,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-settings-theme",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "save theme and compact mode",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-settings-persisted",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "preference persisted",
+   "expected": "ocean",
+   "actual": true,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-settings-invalid",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "unknown theme rejected",
+   "expected": 400,
+   "actual": 400,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-own-password",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "change own password",
+   "expected": 200,
+   "actual": 200,
+   "result": "PASS"
+  },
+  {
+   "id": "WF-own-password-weak",
+   "module": "Pengaturan",
+   "role": "E2",
+   "title": "weak own password rejected",
+   "expected": 400,
+   "actual": 400,
+   "result": "PASS"
+  }
+ ]
+}
