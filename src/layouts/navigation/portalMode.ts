@@ -17,17 +17,29 @@ export function canSwitchPortal(caps: Caps) {
   return Boolean(caps?.hcga && caps.employee_linked && !caps.director);
 }
 
+/** Active V17 portal: Directors and unlinked HCGA admins always use the admin portal; employees have none. */
+export function effectivePortal(mode: PortalMode, caps: Caps): PortalMode | null {
+  if (!caps) return null;
+  return caps.director ? "admin" : caps.hcga ? (caps.employee_linked ? mode : "admin") : null;
+}
+
 /** Filters the capability-based menu down to the active V17 portal. */
 export function portalItems<T extends string>(items: Array<[T, string]>, mode: PortalMode, caps: Caps, payrollReportGrants = 0): Array<[T, string]> {
   if (!caps) return items;
   const linked = Boolean(caps.employee_linked);
-  const effective: PortalMode | null = caps.director ? "admin" : caps.hcga ? (linked ? mode : "admin") : null;
+  const effective = effectivePortal(mode, caps);
   return items.filter(([screen]) => {
     if (!linked && NEEDS_EMPLOYEE.has(screen)) return false;
     if (effective === "admin") return !EMPLOYEE_ONLY.has(screen) || (caps.director && screen === "settings");
-    if (effective === "employee") return !ADMIN_ONLY.has(screen) && (screen !== "payrollReport" || payrollReportGrants > 0);
+    // V17 employee portal has a single "Pelatihan & Pengembangan" (employee view, LegacyHome.tsx:6565).
+    if (effective === "employee") return !ADMIN_ONLY.has(screen) && screen !== "trainingSelf" && (screen !== "payrollReport" || payrollReportGrants > 0);
     return true;
   });
+}
+
+/** True when module screens shared by both portals should render their admin variant (LegacyHome.tsx:6555-6571). */
+export function adminPortalActive(mode: PortalMode, caps: Caps) {
+  return effectivePortal(mode, caps) === "admin";
 }
 
 /** V17 "Portal Karyawan" / "Mode Admin" profile-menu label. */

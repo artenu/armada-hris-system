@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canSwitchPortal, portalItems, portalSwitchLabel } from '../src/layouts/navigation/portalMode.ts';
+import { adminPortalActive, canSwitchPortal, effectivePortal, portalItems, portalSwitchLabel } from '../src/layouts/navigation/portalMode.ts';
 import { addressProgress, profileCompletion, profileSubmitBannerVisible } from '../src/features/profile/profileCompletion.ts';
 
 const menu = [['landing', 'Beranda'], ['profile', 'Profil Saya'], ['directory', 'Karyawan'], ['attendanceAdmin', 'Absensi'], ['attendance', 'Absensi Saya'],
@@ -28,6 +28,22 @@ test('V17 portal menus (LegacyHome.tsx:6070-6094)', () => {
   // Directors: executive workspace, no "Saya" screens, Pengaturan kept.
   assert.deepEqual(screens('employee', { director: true, employee_linked: true }), ['landing', 'directory', 'attendanceAdmin', 'requests', 'approvals', 'payroll', 'payrollReport', 'kpi', 'tasks', 'accounts', 'settings']);
   assert.deepEqual(portalItems(menu, 'admin', { employee_linked: true }), menu, 'employees: capability menu unchanged');
+});
+
+test('Shared modules follow V17 !isEmployeePortal (LegacyHome.tsx:6555-6571)', () => {
+  const hcga = { hcga: true, employee_linked: true, director: false };
+  assert.equal(adminPortalActive('admin', hcga), true);
+  assert.equal(adminPortalActive('employee', hcga), false, 'HCGA in Portal Karyawan gets the self-service views');
+  assert.equal(adminPortalActive('employee', { hcga: true, employee_linked: false }), true, 'unlinked Super Admin stays in the admin portal');
+  assert.equal(adminPortalActive('employee', { director: true, employee_linked: true }), true, 'Directors never switch portal');
+  assert.equal(effectivePortal('admin', { employee_linked: true }), null, 'employees have no portal switch');
+  const withTraining = [['training', 'Pelatihan & Pengembangan'], ['trainingSelf', 'Pelatihan Saya']];
+  assert.deepEqual(portalItems(withTraining, 'employee', hcga).map(([screen]) => screen), ['training'], 'one training item in Portal Karyawan');
+  assert.deepEqual(portalItems(withTraining, 'admin', hcga).map(([screen]) => screen), ['training']);
+  const workspace = readFileSync(new URL('../src/layouts/Phase2Workspace.tsx', import.meta.url), 'utf8');
+  for (const module of ['TrainingModule', 'OfficeVehicleModule', 'TravelModule']) assert.match(workspace, new RegExp(`<${module} admin=\\{portalAdmin\\} director=\\{portalDirector\\}`));
+  assert.match(workspace, /canManageAccess=\{caps\.hcga && adminPortal\}/);
+  assert.match(readFileSync(new URL('../src/layouts/StandaloneAuthShell.tsx', import.meta.url), 'utf8'), /<Phase2Workspace screen=\{screen as Phase2Screen\} caps=\{caps\} portal=\{portalMode\} \/>/);
 });
 
 test('V17 profile completion formula and banner states', () => {

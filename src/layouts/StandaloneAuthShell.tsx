@@ -284,7 +284,7 @@ export default function StandaloneAuthShell() {
       {screen === "deposits" && caps?.hcga && <DepositsWorkspace />}
       {screen === "payslip" && caps?.employee_linked && <PayslipWorkspace />}
       {screen === "payrollReport" && (caps?.hcga || caps?.director || payrollReportGrants.length > 0) && <PayrollReportWorkspace director={Boolean(caps?.director)} privileged={Boolean(caps?.hcga || caps?.director)} grants={payrollReportGrants} />}
-      {caps && extraScreens.some(([item]) => item === screen) && <Phase2Workspace screen={screen as Phase2Screen} caps={caps} />}
+      {caps && extraScreens.some(([item]) => item === screen) && <Phase2Workspace screen={screen as Phase2Screen} caps={caps} portal={portalMode} />}
     </section>
     {employeePortal && user.employee_id && <EmployeeChat ref={chatRef} myEmployeeId={user.employee_id} />}
   </main>;
