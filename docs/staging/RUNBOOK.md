@@ -71,32 +71,43 @@ $pg = "$S\pgsql\bin"; $port = <staging cluster port>
 & "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d postgres -Atc "select current_setting('port'), current_user"
 ```
 
-Roles and database. Use the SQL shipped in the release:
+Roles and database, in this order (rehearsed). The dump's grants need
+`armada_app_dev` to exist **before** the restore. The runtime bootstrap needs
+the restored schemas, so it runs **after** the restore.
 
 ```powershell
 $R = "$S\releases\<sha>\backend\database"
-& "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d postgres -v ON_ERROR_STOP=1 -f "$R\baseline\000_cluster_roles.sql"
-& "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE armada_ass_staging"
-& "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d postgres -c "\password armada_app_dev"   # after the restore creates/uses the role
+$Q = @('-h','127.0.0.1','-p',$port,'-U','postgres','-v','ON_ERROR_STOP=1')
+& "$pg\psql.exe" @Q -d postgres -f "$R\baseline\000_cluster_roles.sql"
+& "$pg\psql.exe" @Q -d postgres -c "CREATE ROLE armada_app_dev LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+& "$pg\psql.exe" @Q -d postgres -c "\password armada_app_dev"
+& "$pg\psql.exe" @Q -d postgres -c "CREATE DATABASE armada_ass_staging"
 ```
 
 ## 4. Restore the UAT data
 
 ```powershell
 & "$pg\pg_restore.exe" -h 127.0.0.1 -p $port -U postgres -d armada_ass_staging --exit-on-error --no-owner --role=postgres "$S\import\<date>\db\ass-uat.dump"
-& "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d armada_ass_staging -v ON_ERROR_STOP=1 -f "$R\bootstrap\001_runtime_role.sql"
-& "$pg\psql.exe" -h 127.0.0.1 -p $port -U postgres -d postgres -c "\password armada_app_dev"
+& "$pg\psql.exe" @Q -d armada_ass_staging -f "$R\bootstrap\001_runtime_role.sql"
 & "$pg\pg_dump.exe" -h 127.0.0.1 -p $port -U postgres -d armada_ass_staging -Fc -f "$S\backups\after-restore.dump"
 ```
 
-Check that the row counts equal `data-manifest.json` → `row_counts`.
+Checks:
+- Row counts equal `data-manifest.json` → `row_counts`.
+- `armada_app_dev` has no superuser, CREATEDB, CREATEROLE or BYPASSRLS.
+- `pg_has_role('armada_app_dev','authenticated','member')` is true.
+
+The local rehearsal of this exact sequence restored a database identical to
+its source: 458 executable functions, 6 table grants, 171 RLS tables, 250
+policies, the same owners and the same row counts.
 
 ## 5. Storage on the NAS
 
 1. Create the marker `<STORAGE_NAS_ROOT>\.armada-ass-nas-volume` with the
-   exact volume ID.
+   exact volume ID, and no trailing text.
 2. Copy `$S\import\<date>\storage\*` to `<STORAGE_NAS_ROOT>\`.
-3. Verify each copied object against the data package's `SHA256SUMS`.
+3. Verify each copied object against the `storage/...` lines of the data
+   package's `SHA256SUMS`.
 4. Take a NAS snapshot.
 
 ## 6. Configuration and access
@@ -112,14 +123,17 @@ $env:PGHOST='127.0.0.1'; $env:PGPORT=$port; $env:PGUSER='postgres'; $env:PGPASSW
 Remove-Item Env:PGPASSWORD
 ```
 
+The script prints only counts. Every active account receives a new temporary
+password and must change it at first login. The payroll PIN is replaced.
+Deliver the file to testers through an approved channel, then delete it.
+
 ## 7. Start the backend (service account)
 
-Working directory: `$S\releases\<sha>\backend`.
-Command: `$S\runtime\node-v20\node.exe src/server.js`.
-Environment: load `$S\config\backend.env` through the service manager, or run
-a start script that sets `DOTENV_CONFIG_PATH`. Only `.env` in the working
-directory is read by default, so never place secrets inside the release
-folder.
+- **Working directory:** `$S\releases\<sha>\backend`.
+- **Command:** `$S\runtime\node-v20\node.exe src/server.js`.
+- **Environment:** set `DOTENV_CONFIG_PATH=$S\config\backend.env` in the
+  service definition (rehearsed). Only `.env` in the working directory is read
+  by default, so never place secrets inside the release folder.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:<PORT>/health   # database armada_ass_staging / armada_app_dev, storage nas ok
@@ -139,6 +153,25 @@ Then, from a browser on an approved workstation:
 
 Then hand over to Phase 6B with checklist §2 and the §7 NAS gate.
 
-## 9. Rollback
+## 9. Local rehearsal record
+
+This sequence was rehearsed locally on 2026-10-13 on a throwaway PostgreSQL
+17.11 cluster (127.0.0.1, SCRAM). The packaged backend ran on Node v20.20.2
+with `NODE_ENV=production`, `STORAGE_DRIVER=nas` (a local folder with a
+marker) and `DOTENV_CONFIG_PATH`. 23/23 checks passed:
+
+- `/health` reported `armada_ass_staging` / `armada_app_dev` / nas ok.
+- Each role logged in with its issued temporary password and was forced to
+  change it. The refresh cookie was Secure and HttpOnly.
+- The old DEV password was rejected.
+- Role denials held. The issued payroll PIN was accepted and a wrong PIN
+  refused.
+- A fleet document downloaded from NAS storage was byte-identical.
+- A wrong NAS marker made `/health` report `NAS_UNAVAILABLE`, and storage
+  recovered when the marker was restored.
+
+It does not replace the server checks in §5–§8.
+
+## 10. Rollback
 
 See `SERVER-REQUIREMENTS.md` §7.
