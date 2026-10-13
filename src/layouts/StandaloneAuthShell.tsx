@@ -52,6 +52,7 @@ function errorMessage(error: unknown): string {
   if (error instanceof AuthNetworkError) return "Tidak dapat menghubungi API. Periksa koneksi atau alamat API.";
   if (error instanceof AuthApiError) {
     if (error.code === "INVALID_CREDENTIALS") return "Nama pengguna/email atau kata sandi belum sesuai.";
+    if (error.code === "RATE_LIMITED") return "Terlalu banyak percobaan masuk. Tunggu satu menit lalu coba lagi.";
     if (error.code === "INVALID_REQUEST") return "Periksa kembali data yang dimasukkan.";
     if (error.code === "UNAUTHORIZED") return "Sesi berakhir. Silakan masuk kembali.";
     return `Layanan autentikasi mengembalikan HTTP ${error.status}.`;

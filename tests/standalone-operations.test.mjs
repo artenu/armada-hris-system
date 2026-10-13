@@ -66,6 +66,7 @@ test('rule/API error states retain normalized code and friendly message',async()
  await assert.rejects(submitCorrection({date:'2026-10-06',first_in:null,last_out:null,status:'present',reason:'DEV correction'},client),e=>e instanceof AuthApiError&&e.code==='CORRECTION_ALREADY_PENDING');
  assert.match(operationMessage(new AuthApiError('CORRECTION_ALREADY_PENDING',409)),/koreksi aktif/);
  assert.match(operationMessage(new AuthApiError('INSUFFICIENT_LEAVE_BALANCE',422)),/Saldo cuti/);
+ assert.match(operationMessage(new AuthApiError('LEAVE_INTERVAL_OVERLAP',409)),/bertabrakan/);
  assert.match(operationMessage(new AuthApiError('FORBIDDEN',403)),/tidak berwenang/);
 });
 test('Phase 1 views render loading/forms without administrator controls for employee',()=>{

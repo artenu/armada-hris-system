@@ -78,6 +78,13 @@ staging URL must be **HTTPS**. One reverse proxy must:
   `index.html` (see `frontend/.htaccess` for the Apache equivalent);
 - forward `/api/*` and `/health` to `http://127.0.0.1:<PORT>` with the
   `Host` header preserved;
+- overwrite `X-Forwarded-For` with the actual client address (or append that
+  address as the rightmost entry); never pass a client-supplied value through
+  unchanged. Strip client-supplied `X-Forwarded-Host` and `X-Forwarded-Proto`
+  and set them from the proxy's verified request. Set backend
+  `TRUSTED_PROXY_IPS` to the exact IP address of the
+  approved proxy's connection to the backend (for a same-host IPv4 proxy,
+  `127.0.0.1`). Without this setting, forwarded addresses are ignored.
 - use a staging certificate; HTTP redirects to HTTPS.
 
 Do **not** add this to a production web-server site or binding without the
