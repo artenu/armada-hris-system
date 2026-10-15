@@ -6,4 +6,4 @@ Import `Modal`, `ConfirmDialog`, `PageHeader`, `EmptyState`, and `StatusPill` fr
 
 `ConfirmDialog` focuses Cancel first, blocks cancellation while `pending`, and supports a destructive confirm style. `PageHeader` supplies a page heading and optional actions. `EmptyState` supplies a heading, explanation, and action. `StatusPill` uses an explicit `neutral`, `success`, `warning`, `danger`, or `info` tone instead of interpreting business statuses.
 
-Run `npm run test:ui-components` with Node 22 to check the rendered components and dialog interactions in Edge. This test does not use application data or credentials.
+Run `npm run test:ui-components` with Node 22 to check the rendered components and dialog interactions in Edge. This test does not use application data or credentials. It needs Microsoft Edge, so it is not part of `npm test`, which stays platform-independent.
