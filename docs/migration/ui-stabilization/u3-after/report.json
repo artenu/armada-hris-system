@@ -1,0 +1,5558 @@
+{
+ "generated_at": "2026-10-15T09:31:53.141Z",
+ "database": "armada_ass_uat6c_dev",
+ "frontend": "http://localhost:3012/",
+ "widths": [
+  1365,
+  1024,
+  960,
+  901,
+  900,
+  820,
+  768,
+  721,
+  720,
+  390
+ ],
+ "roles": {
+  "H-admin": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "721": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "768": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "820": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "900": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   }
+  },
+  "E": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "721": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "768": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "820": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "900": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya6",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "6 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Profil Saya",
+    "title_after_navigation": "Profil Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Profil Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   }
+  },
+  "D": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "721": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "768": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "820": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "900": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "4 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Layanan Saya",
+    "title_after_navigation": "Layanan Saya · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Layanan Saya"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   }
+  },
+  "SA": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "721": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "768": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "820": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "900": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": true
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": true
+     }
+    ],
+    "title_on_home": "Beranda · ARMADA SINGLE SYSTEM",
+    "current_on_home": [
+     "Beranda"
+    ],
+    "tab_focus": [
+     {
+      "label": "Beranda",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "SDM & Kinerja",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Operasional",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Keuangan",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Aset & Inventaris",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Lainnya",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "3 notifikasi",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     },
+     {
+      "label": "Buka menu profil",
+      "style": "solid",
+      "width": 2,
+      "color": "rgb(200, 16, 46)"
+     }
+    ],
+    "ring_after_mouse_click": false,
+    "escape_closes_group": true,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": true,
+    "escape_closes_profile": true,
+    "one_menu_at_a_time_mouse": true,
+    "one_menu_at_a_time_keyboard": true,
+    "navigates_from_panel": true,
+    "opened_screen": "Pengumuman",
+    "title_after_navigation": "Pengumuman · ARMADA SINGLE SYSTEM",
+    "current_after_navigation": {
+     "items": [
+      "Pengumuman"
+     ],
+     "group": "true"
+    },
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": true,
+     "escape_closes_group": true,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": true,
+     "escape_closes_profile": true,
+     "one_menu_at_a_time_mouse": true,
+     "one_menu_at_a_time_keyboard": true,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true,
+     "focus_ring_on_tab": true,
+     "no_ring_on_mouse_click": true,
+     "current_page_marked": true,
+     "current_group_marked": true,
+     "title_on_home": true,
+     "title_after_navigation": true
+    },
+    "pass": true
+   }
+  }
+ },
+ "network": {
+  "supabase_requests": 0,
+  "external_websockets": 0,
+  "page_exceptions": [],
+  "api_errors": [],
+  "not_found": []
+ },
+ "summary": {
+  "role_width_runs": 40,
+  "passed": 40,
+  "failures": [],
+  "failed_by_check": {},
+  "layout_by_width": {
+   "390": "bottom-bar",
+   "720": "bottom-bar",
+   "721": "bottom-bar",
+   "768": "bottom-bar",
+   "820": "bottom-bar",
+   "900": "bottom-bar",
+   "901": "top",
+   "960": "top",
+   "1024": "top",
+   "1365": "top"
+  },
+  "nav_font_px_by_width": {
+   "390": 10,
+   "720": 10,
+   "721": 10,
+   "768": 10,
+   "820": 10,
+   "900": 10,
+   "901": 9,
+   "960": 9,
+   "1024": 9,
+   "1365": 9.828
+  }
+ }
+}

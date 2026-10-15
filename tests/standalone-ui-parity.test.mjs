@@ -101,14 +101,20 @@ test('U1 tablet widths (721-900px) use the V17 bottom menu bar instead of no men
   const css = readFileSync('src/styles/globals.css', 'utf8').replace(/\r\n/g, '\n');
   assert.match(css, /@media \(max-width: 900px\) \{\n  nav \{\n    display: none;/, 'the V17 rule that hides the header menu up to 900px');
   const block = (query) => css.match(new RegExp(`@media ${query.replace(/[()]/g, '\\$&')} \\{\\n([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
-  const mobile = block('(max-width:720px)');
-  const tablet = block('(min-width:721px) and (max-width:900px)');
+  // U3 merged the 720px rules and the U1 tablet rules into one bottom-bar block up to 900px.
+  const blocks = (query) => [...css.matchAll(new RegExp(`@media ${query.replace(/[()]/g, '\\$&')} \\{\\n([\\s\\S]*?)\\n\\}`, 'g'))].map((m) => m[1]);
+  const bars = blocks('(max-width:900px)').filter((text) => text.includes('.topbar nav {'));
+  assert.equal(bars.length, 1, 'one bottom-bar block');
+  const bar = bars[0];
   const rule = (text, selector) => text.split('\n').map((line) => line.trim()).find((line) => line.startsWith(`${selector} {`));
-  for (const selector of ['.app-shell', '.topbar nav', '.topbar nav button', '.topbar nav .nav-group', '.topbar nav .nav-group>button', '.nav-group-panel']) {
-    assert.ok(rule(mobile, selector), `mobile rule ${selector}`);
-    assert.equal(rule(tablet, selector), rule(mobile, selector), `tablet ${selector} matches the mobile bottom bar`);
-  }
-  assert.match(tablet, /\.app-shell \.content \{ padding-bottom:92px !important; \}/, 'page end clears the bottom bar');
+  assert.equal(rule(bar, '.topbar nav'), '.topbar nav { position:fixed; z-index:var(--z-bottom-nav); left:10px; right:10px; bottom:8px; display:flex; overflow-x:auto; gap:4px; padding:7px; border:1px solid var(--nav-bar-border); border-radius:17px; background:var(--nav-bar-background); box-shadow:var(--nav-bar-shadow); }');
+  assert.equal(rule(bar, '.topbar nav button'), '.topbar nav button { flex:0 0 auto; min-width:76px; padding:9px 10px; font-size:10px; }');
+  assert.equal(rule(bar, '.topbar nav .nav-group>button'), '.topbar nav .nav-group>button { min-width:76px; padding:9px 10px; font-size:10px; }');
+  assert.match(rule(bar, '.nav-group-panel'), /position:fixed; z-index:var\(--z-bottom-nav-panel\); top:auto; bottom:var\(--bottom-nav-panel-bottom\);/);
+  assert.equal(rule(bar, '.app-shell'), '.app-shell { padding-bottom:var(--bottom-nav-clearance); }');
+  assert.equal(rule(bar, '.app-shell .content'), '.app-shell .content { padding-bottom:var(--bottom-nav-content-clearance) !important; }', 'page end clears the bottom bar');
+  assert.equal(rule(block('(max-width:720px)'), '.topbar nav'), undefined, 'no second copy at 720px');
+  assert.doesNotMatch(css, /@media \(min-width:721px\) and \(max-width:900px\)/, 'no separate tablet copy');
   assert.match(readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8'), /const BOTTOM_NAV_MAX_WIDTH = 900;[\s\S]*window\.innerWidth <= BOTTOM_NAV_MAX_WIDTH \? createPortal/,
     'group panels are portaled out of the scrolling bar up to the same width');
 });
@@ -132,9 +138,36 @@ test('U2 current navigation is announced and keyboard focus is clearly visible',
   assert.match(topbar, /aria-current=\{activeLabel === label \? "page" : undefined\}/, 'active screen is the current page');
   assert.match(topbar, /aria-current=\{group\.items\.includes\(activeLabel \|\| ""\) \? "true" : undefined\}/, 'its group contains the current page');
   const css = readFileSync('src/styles/globals.css', 'utf8').replace(/\r\n/g, '\n');
-  const ring = css.match(/\n(:where\(button[^{]*\):where\(:focus-visible\)) \{\n  outline: 2px solid #c8102e;\n  outline-offset: 2px;\n\}/);
+  const ring = css.match(/\n(:where\(button[^{]*\):where\(:focus-visible\)) \{\n  outline: 2px solid var\(--focus-ring\);\n  outline-offset: 2px;\n\}/);
   assert.ok(ring, 'one 2px keyboard focus ring');
+  assert.match(css, /\n  --focus-ring: #c8102e;\n/);
   assert.doesNotMatch(ring[1], /input|select|textarea/, 'text fields keep their own focus styles');
   assert.doesNotMatch(ring[1].replace(/:where\([^()]*(\([^()]*\)[^()]*)*\)/g, ''), /\S/, 'zero specificity: existing module focus styles still win');
-  assert.match(css, /:where\(\.exec-hero, [^{]*\) :where\([^{]*\):where\(:focus-visible\) \{\n  outline-color: #fff;\n\}/, 'white ring on the dark hero cards');
+  assert.match(css, /:where\(\.exec-hero, [^{]*\) :where\([^{]*\):where\(:focus-visible\) \{\n  outline-color: var\(--focus-ring-on-dark\);\n\}/, 'white ring on the dark hero cards');
+  assert.match(css, /\n  --focus-ring-on-dark: #fff;\n/);
+});
+
+test('U3 header and navigation CSS: shared values as variables, no ineffective rules', () => {
+  const css = readFileSync('src/styles/globals.css', 'utf8').replace(/\r\n/g, '\n');
+  const root = css.match(/\n:root \{\n([\s\S]*?)\n\}/)[1];
+  // Variables carry the exact values the rules used before (zero computed-style change).
+  const values = { '--header-offset': '72px', '--bottom-nav-clearance': '78px', '--bottom-nav-panel-bottom': '86px', '--bottom-nav-content-clearance': '92px',
+    '--nav-panel-border': '#e1e6ed', '--nav-panel-shadow': '0 20px 55px rgba(17,35,61,.16)', '--nav-bar-border': '#dce3ed', '--nav-bar-background': 'rgba(255,255,255,.96)',
+    '--nav-bar-shadow': '0 12px 35px rgba(12,31,58,.18)', '--z-bottom-nav': '20', '--z-nav-panel': '30', '--z-bottom-nav-panel': '45', '--z-topbar': '50', '--z-brand-line': '52',
+    '--z-profile-menu': '120', '--muted': '#667085', '--focus-ring': '#c8102e', '--focus-ring-on-dark': '#fff' };
+  for (const [name, value] of Object.entries(values)) assert.match(root, new RegExp(`\\n  ${name}: ${value.replace(/[().]/g, '\\$&')};`), name);
+  assert.match(css, /\.app-shell \{ padding-top: var\(--header-offset\); \}\n\.brand-line \{[^}]*z-index: var\(--z-brand-line\); \}\n\.topbar \{ position: fixed !important;[^}]*z-index: var\(--z-topbar\); \}/);
+  assert.match(css, /\.nav-group-panel\{position:absolute;z-index:var\(--z-nav-panel\);[^}]*border:1px solid var\(--nav-panel-border\);[^}]*box-shadow:var\(--nav-panel-shadow\);/);
+  assert.match(css, /\.profile-dropdown\{position:absolute;z-index:var\(--z-profile-menu\);[^}]*border:1px solid var\(--nav-panel-border\);/);
+  // Declarations a later rule for the same selector always overrode are gone;
+  // fallbacks for newer CSS (clamp, dvh) stay.
+  const first = (selector) => css.match(new RegExp(`\\n${selector.replace(/[.]/g, '\\.')} \\{\\n([^}]*)\\}`))[1];
+  assert.doesNotMatch(first('.topbar'), /height|gap|position|top:|z-index/);
+  assert.match(first('.topbar'), /padding: 0 5vw;/, 'fallback for the clamp() padding');
+  assert.doesNotMatch(first('.content'), /width|padding/);
+  assert.doesNotMatch(first('.brand'), /min-width/);
+  assert.doesNotMatch(first('nav button'), /padding|font-size/);
+  assert.match(first('.app-shell'), /min-height: 100vh;/, 'fallback for 100dvh');
+  // Rules for markup that no longer exists.
+  assert.doesNotMatch(readFileSync('src/styles/standalone-auth.css', 'utf8'), /standalone-mobile-|standalone-legacy-/);
 });

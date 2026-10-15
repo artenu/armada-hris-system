@@ -1,0 +1,15 @@
+{
+ "states": 168,
+ "elements": 30961,
+ "network": {
+  "supabase_requests": 0,
+  "external_websockets": 0,
+  "page_exceptions": 0,
+  "api_errors": 0,
+  "not_found": 0
+ },
+ "compared_with": "before-final.json",
+ "states_with_differences": 0,
+ "elements_with_differences": 0,
+ "diff": {}
+}

@@ -122,6 +122,46 @@ Both expectations were checked against the current rules from `637ace8`; no back
 
 Known limitation (V17 does the same at 720px and below): at 900px and below, an open group panel is portaled to the end of the page so the bottom bar cannot clip it. Tab from a group button therefore goes to the next header control, not into the panel. Mouse and touch are unaffected.
 
+## U3 — header and navigation CSS cleanup (no visual change)
+
+**Change** (`src/styles/globals.css`, `src/styles/standalone-auth.css`)
+
+- **Variables:** `:root` gains header and navigation variables with the exact values the rules already used:
+  - header offset 72px; bottom-bar clearances 78, 86 and 92px;
+  - menu panel border and shadow; bottom-bar border, background and shadow;
+  - layers: bottom bar 20, panel 30, bottom-bar panel 45, header 50, brand line 52, profile menu 120;
+  - focus ring colours.
+  The header, menu, profile-menu and focus rules use them. `nav button` now uses the existing `--muted` (same `#667085`).
+- **One bottom-bar block:** the 720px menu rules and the U1 tablet copy are merged into one `@media (max-width:900px)` block, in the 720px block's old place.
+- **Removed declarations** that a later rule for the same selector always overrides with a plain value:
+  - `.topbar` height, gap, position, top and z-index;
+  - `.content` width and max-width, plus the first padding;
+  - `.brand` min-width;
+  - `nav button` padding and font-size.
+
+  Fallbacks for newer CSS stay: `.topbar` `padding: 0 5vw` (for `clamp()`), `.app-shell` `100vh` (for `dvh`) and the second `.content` padding (for `clamp()`).
+- **Removed dead rules:** the `.standalone-mobile-*` and `.standalone-legacy-*` rules, which no markup uses.
+- Not touched: module CSS, print and `@page`, colours, font sizes, `!important` flags.
+
+**Zero-difference check:** `tests/browser-style-snapshot.mjs` (new)
+
+- **Coverage:** 4 roles × 7 widths (1365, 1024, 900, 820, 721, 720, 390) × 6 states (Beranda, group panel open, profile menu open, keyboard focus, two opened screens) = 168 states.
+- **What is compared:** every element's computed style (all standard properties), its `::before`/`::after` and its box.
+- **Noise:** two runs on unchanged code gave 0 style differences (`u3-snapshot-noise/report.json`). The only entries were portaled panels at another `<body>` index, with identical hashes, so body-level layers are now keyed by class.
+- **Result:** after U3 compared with before U3 gives **0 of 168 states and 0 of 30,961 element snapshots different** (`u3-snapshot-after/report.json`).
+- **Mutation check:** changing `--z-topbar` to 51 made exactly one element (the header) differ in each of the 6 states of a run, so the check does detect changes. The change was reverted byte-for-byte.
+
+| Check | Result |
+| --- | --- |
+| Computed-style snapshot, before vs after | 0 differences (168 states, 30,961 elements) |
+| `browser-ui-shell.mjs` (4 roles × 10 widths) | 40/40 |
+| `browser-phase6a.mjs` screens | 177/177; menus identical to the baseline; 0 Supabase, exceptions, API errors |
+| Frontend tests | 75/75 (adds 1; U1/U2 tests updated for the merged block and variables) |
+| Backend tests | 323/323 |
+| cPanel build, TypeScript, mojibake, `git diff --check` | PASS, 0 Supabase hosts; 3 known legacy errors only; 0; clean |
+
+The Super Admin "Akun" row count went from 16 to 17 in the 177-screen run. That is clone data, not UI: the role harness run for `a403345` added one synthetic UAT6A account.
+
 ## Re-run
 
 ```
@@ -131,6 +171,9 @@ NODE_ENV=development PORT=3011 DB_NAME=armada_ass_uat6c_dev FRONTEND_ORIGIN=http
 VITE_STANDALONE_AUTH=true VITE_API_BASE_URL=http://localhost:3011 node node_modules/vinext/dist/cli.js dev --port 3012
 # Shell check
 ASS_DEV_CREDENTIALS_FILE=<ignored credential file> ASS_EVIDENCE_DIR=docs/migration/ui-stabilization/<run> node tests/browser-ui-shell.mjs
+# Zero-difference check: snapshot before a CSS change, then compare after it (hash files stay outside Git)
+ASS_DEV_CREDENTIALS_FILE=<…> ASS_SNAPSHOT_OUT=<private>/before.json node tests/browser-style-snapshot.mjs
+ASS_DEV_CREDENTIALS_FILE=<…> ASS_SNAPSHOT_OUT=<private>/after.json ASS_SNAPSHOT_COMPARE=<private>/before.json ASS_SNAPSHOT_DETAIL=1 ASS_EVIDENCE_DIR=docs/migration/ui-stabilization/<run> node tests/browser-style-snapshot.mjs
 ```
 
 Do not edit `src/` or run a build while a browser check runs: the dev server reloads, and the run can fail on a transient HTTP 500.

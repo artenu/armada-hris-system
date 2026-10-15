@@ -1,0 +1,76 @@
+{
+ "states": 168,
+ "elements": 30961,
+ "network": {
+  "supabase_requests": 0,
+  "external_websockets": 0,
+  "page_exceptions": 0,
+  "api_errors": 0,
+  "not_found": 0
+ },
+ "compared_with": "before-a.json",
+ "states_with_differences": 10,
+ "elements_with_differences": 300,
+ "diff": {
+  "H-admin|900|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "H-admin|820|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "H-admin|721|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "H-admin|720|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "H-admin|390|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "D|900|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "D|820|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "D|721|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "D|720|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  },
+  "D|390|group-open": {
+   "changed": 0,
+   "added": 15,
+   "removed": 15,
+   "missing_state": false
+  }
+ }
+}

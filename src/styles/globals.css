@@ -10,6 +10,24 @@
   --muted: #667085;
   --line: #e7e9ee;
   --canvas: #f6f7f9;
+  /* Header and navigation: shared values, unchanged from the rules that use them. */
+  --header-offset: 72px;
+  --bottom-nav-clearance: 78px;
+  --bottom-nav-panel-bottom: 86px;
+  --bottom-nav-content-clearance: 92px;
+  --nav-panel-border: #e1e6ed;
+  --nav-panel-shadow: 0 20px 55px rgba(17,35,61,.16);
+  --nav-bar-border: #dce3ed;
+  --nav-bar-background: rgba(255,255,255,.96);
+  --nav-bar-shadow: 0 12px 35px rgba(12,31,58,.18);
+  --z-bottom-nav: 20;
+  --z-nav-panel: 30;
+  --z-bottom-nav-panel: 45;
+  --z-topbar: 50;
+  --z-brand-line: 52;
+  --z-profile-menu: 120;
+  --focus-ring: #c8102e;
+  --focus-ring-on-dark: #fff;
 }
 
 /* V15.33 - KPI governance and employee confirmation assessment */
@@ -41,22 +59,16 @@ button {
   background: var(--red);
 }
 .topbar {
-  height: 78px;
   background: #fff;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   padding: 0 5vw;
-  gap: 38px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 220px;
 }
 .brand img {
   width: 48px;
@@ -89,11 +101,9 @@ nav {
 nav button {
   border: 0;
   background: transparent;
-  color: #667085;
-  padding: 0 13px;
+  color: var(--muted);
   cursor: pointer;
   border-bottom: 3px solid transparent;
-  font-size: 13px;
   font-weight: 600;
 }
 nav button.active {
@@ -120,7 +130,7 @@ nav button.active {
 .nav-badge { display:inline-flex; min-width:19px; height:19px; align-items:center; justify-content:center; padding:0 5px; border-radius:999px; color:#fff; background:#ef1d2f; font-size:10px; font-style:normal; font-weight:800; box-shadow:0 0 0 3px rgba(239,29,47,.1); }
 .nav-group{position:relative;display:flex;align-items:center}
 .nav-group-caret{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin-left:2px;opacity:.65}
-.nav-group-panel{position:absolute;z-index:30;top:calc(100% + 10px);left:0;min-width:200px;padding:6px;border:1px solid #e1e6ed;border-radius:14px;background:#fff;box-shadow:0 20px 55px rgba(17,35,61,.16);display:flex;flex-direction:column;gap:2px}
+.nav-group-panel{position:absolute;z-index:var(--z-nav-panel);top:calc(100% + 10px);left:0;min-width:200px;padding:6px;border:1px solid var(--nav-panel-border);border-radius:14px;background:#fff;box-shadow:var(--nav-panel-shadow);display:flex;flex-direction:column;gap:2px}
 .nav-group-panel button{width:100%;text-align:left;border-radius:9px;padding:9px 12px;color:#3c4a5e;font-size:13px;font-weight:600;border-bottom:none!important}
 .nav-group-panel button:hover{background:#f5f7fb}
 .nav-group-panel button.active{color:var(--red);background:#fff1f2}
@@ -174,9 +184,7 @@ nav button.active {
   margin-top: 2px;
 }
 .content {
-  width: min(1180px, 90vw);
   margin: 0 auto;
-  padding: 38px 0 54px;
 }
 .welcome {
   display: flex;
@@ -986,8 +994,6 @@ nav button {
   font-size: 11px;
 }
 .content {
-  width: calc(100% - clamp(32px, 5vw, 76px));
-  max-width: 1480px;
   flex: 1;
   padding: 24px 0 30px;
 }
@@ -3478,14 +3484,19 @@ h1 {
   .ess-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .attendance-summary-detailed { grid-template-columns:repeat(6,minmax(125px,1fr)); }
 }
-@media (max-width:720px) {
-  .app-shell { padding-bottom:78px; }
-  .topbar { padding:10px 14px; }
-  .topbar nav { position:fixed; z-index:20; left:10px; right:10px; bottom:8px; display:flex; overflow-x:auto; gap:4px; padding:7px; border:1px solid #dce3ed; border-radius:17px; background:rgba(255,255,255,.96); box-shadow:0 12px 35px rgba(12,31,58,.18); }
+/* Header menu as the V17 bottom bar up to 900px (V17 used it up to 720px; U1
+   extended it to tablets). StandaloneTopbar portals group panels up to 900px. */
+@media (max-width:900px) {
+  .app-shell { padding-bottom:var(--bottom-nav-clearance); }
+  .app-shell .content { padding-bottom:var(--bottom-nav-content-clearance) !important; }
+  .topbar nav { position:fixed; z-index:var(--z-bottom-nav); left:10px; right:10px; bottom:8px; display:flex; overflow-x:auto; gap:4px; padding:7px; border:1px solid var(--nav-bar-border); border-radius:17px; background:var(--nav-bar-background); box-shadow:var(--nav-bar-shadow); }
   .topbar nav button { flex:0 0 auto; min-width:76px; padding:9px 10px; font-size:10px; }
   .topbar nav .nav-group { flex:0 0 auto; }
   .topbar nav .nav-group>button { min-width:76px; padding:9px 10px; font-size:10px; }
-  .nav-group-panel { position:fixed; z-index:45; top:auto; bottom:86px; left:12px; right:12px; min-width:0; width:auto; max-height:55vh; overflow-y:auto; }
+  .nav-group-panel { position:fixed; z-index:var(--z-bottom-nav-panel); top:auto; bottom:var(--bottom-nav-panel-bottom); left:12px; right:12px; min-width:0; width:auto; max-height:55vh; overflow-y:auto; }
+}
+@media (max-width:720px) {
+  .topbar { padding:10px 14px; }
   .user-copy { display:none; }
   .content { padding:14px; }
   .ess-hero { padding:20px; border-radius:19px; }
@@ -3665,7 +3676,7 @@ body {
 
 @media (max-width: 760px) {
   .content {
-    padding: 14px 10px 92px !important;
+    padding: 14px 10px var(--bottom-nav-content-clearance) !important;
   }
 }
 
@@ -3794,9 +3805,9 @@ body {
 .dashboard-shortcuts .shortcut-order button:last-child { color: #a33b45; background: #ffe9ec; }
 .dashboard-shortcuts .shortcut-order button:disabled { cursor: not-allowed; opacity: .35; }
 .shortcut-fixed-label { padding: 8px 12px; border-radius: 999px; color: #627086; background: #edf1f6; font-size: 10px; font-weight: 800; }
-.app-shell { padding-top: 72px; }
-.brand-line { position: fixed; top: 0; left: 0; right: 0; z-index: 52; }
-.topbar { position: fixed !important; top: 4px; left: 0; right: 0; z-index: 50; }
+.app-shell { padding-top: var(--header-offset); }
+.brand-line { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-brand-line); }
+.topbar { position: fixed !important; top: 4px; left: 0; right: 0; z-index: var(--z-topbar); }
 .employee-attendance-detail td { vertical-align: top; }
 .employee-attendance-detail td small { display: block; margin-top: 3px; color: #8b5b00; font-size: 7px; font-weight: 800; white-space: nowrap; }
 .employee-attendance-detail td.corrected,.employee-attendance-detail td.corrected-time { background: #f2ebff !important; box-shadow: inset 0 -3px #7c4dce; }
@@ -3808,7 +3819,7 @@ body {
 .correction-original span { color: #718096; font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .correction-original b { font-size: 11px; }
 .correction-original em { padding: 5px 8px; border-radius: 999px; color: #536176; background: #e8edf3; font-size: 9px; font-style: normal; font-weight: 800; }
-@media(max-width:720px){.app-shell{padding-top:72px!important}.correction-original{grid-template-columns:1fr 1fr}.correction-original span{grid-column:1/-1}}
+@media(max-width:720px){.app-shell{padding-top:var(--header-offset)!important}.correction-original{grid-template-columns:1fr 1fr}.correction-original span{grid-column:1/-1}}
 .dashboard-shortcuts .shortcut-empty { margin-top: 14px; padding: 16px; border: 1px dashed #d9e0e9; border-radius: 12px; color: #718096; text-align: center; }
 @media (max-width: 900px) {
   .dashboard-shortcuts .shortcut-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -3940,7 +3951,7 @@ body {
 .profile-menu-trigger .avatar{position:relative;width:42px;height:42px}
 .online-dot{position:absolute;right:0;bottom:0;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#18b879}
 .profile-chevron{color:#7b8798;font-size:16px;line-height:1}
-.profile-dropdown{position:absolute;z-index:120;top:calc(100% + 10px);right:0;width:275px;padding:8px;border:1px solid #e1e6ed;border-radius:17px;background:#fff;box-shadow:0 20px 55px rgba(17,35,61,.18)}
+.profile-dropdown{position:absolute;z-index:var(--z-profile-menu);top:calc(100% + 10px);right:0;width:275px;padding:8px;border:1px solid var(--nav-panel-border);border-radius:17px;background:#fff;box-shadow:0 20px 55px rgba(17,35,61,.18)}
 .profile-dropdown header{display:grid;gap:3px;margin:2px 2px 7px;padding:12px 13px;border-bottom:1px solid #edf0f4}
 .profile-dropdown header strong{font-size:12px;color:#132038}
 .profile-dropdown header span{display:flex;align-items:center;gap:5px;color:#68778b;font-size:9px}
@@ -5995,29 +6006,15 @@ button.ovm-fuelbar-seg:not(:disabled){cursor:pointer}
   .payroll-page .modal-actions>button{width:100%}
 }
 
-/* UI stabilization U1 - tablet navigation. The early `nav{display:none}` rule
-   (max-width:900px) hides the header menu, but the bottom menu bar only starts
-   at 720px, so 721-900px had no menu at all. Use the same V17 bottom bar there;
-   StandaloneTopbar portals open group panels up to the same width. */
-@media (min-width:721px) and (max-width:900px) {
-  .app-shell { padding-bottom:78px; }
-  .app-shell .content { padding-bottom:92px !important; }
-  .topbar nav { position:fixed; z-index:20; left:10px; right:10px; bottom:8px; display:flex; overflow-x:auto; gap:4px; padding:7px; border:1px solid #dce3ed; border-radius:17px; background:rgba(255,255,255,.96); box-shadow:0 12px 35px rgba(12,31,58,.18); }
-  .topbar nav button { flex:0 0 auto; min-width:76px; padding:9px 10px; font-size:10px; }
-  .topbar nav .nav-group { flex:0 0 auto; }
-  .topbar nav .nav-group>button { min-width:76px; padding:9px 10px; font-size:10px; }
-  .nav-group-panel { position:fixed; z-index:45; top:auto; bottom:86px; left:12px; right:12px; min-width:0; width:auto; max-height:55vh; overflow-y:auto; }
-}
-
 /* UI stabilization U2 - visible keyboard focus. Browsers only draw a thin 1px
    ring on keyboard focus; give every control one clear ring instead. All
    selectors sit in :where(), so any focus style a module already defines still
    wins, and :focus-visible keeps the ring off mouse clicks. Text fields keep
    their own focus styles. The ring turns white on the dark hero cards. */
 :where(button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])):where(:focus-visible) {
-  outline: 2px solid #c8102e;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 :where(.exec-hero, .dashboard-id-card, .ess-hero, .assessment-v2-hero, .chat-panel header) :where(button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])):where(:focus-visible) {
-  outline-color: #fff;
+  outline-color: var(--focus-ring-on-dark);
 }
