@@ -82,3 +82,32 @@ test('V17 header: nav badges, profile menu entries and approval queue are wired'
   assert.match(queue, /workflow-summary/);
   assert.match(readFileSync('src/features/dashboard/StandaloneDashboard.tsx', 'utf8'), /ess-submit-banner/);
 });
+
+test('U1 header menus close on outside mousedown and Escape, one at a time (V17 LegacyHome.tsx:3366-3384)', () => {
+  const topbar = readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8');
+  assert.match(topbar, /document\.addEventListener\("mousedown", closeOutside\)/);
+  assert.match(topbar, /if \(!target\?\.closest\("\.profile-menu-shell"\)\) setProfileOpen\(false\);/);
+  assert.match(topbar, /if \(!target\?\.closest\("\.nav-group"\) && !target\?\.closest\("\.nav-group-panel"\)\) setOpenGroup\(null\);/,
+    'the portaled mobile panel counts as inside, as in V17');
+  assert.match(topbar, /if \(event\.key !== "Escape"\) return;/);
+  assert.match(topbar, /trigger\?\.focus\(\)/, 'Escape returns focus to the menu button');
+  // Keyboard activation fires no mousedown, so opening one menu closes the other explicitly.
+  assert.match(topbar, /onClick=\{\(\) => \{ setProfileOpen\(false\); setOpenGroup\(\(current\) => current === group\.key \? null : group\.key\); \}\}/);
+  assert.match(topbar, /onClick=\{\(\) => \{ setOpenGroup\(null\); setProfileOpen\(\(current\) => !current\); \}\}/);
+});
+
+test('U1 tablet widths (721-900px) use the V17 bottom menu bar instead of no menu', () => {
+  const css = readFileSync('src/styles/globals.css', 'utf8').replace(/\r\n/g, '\n');
+  assert.match(css, /@media \(max-width: 900px\) \{\n  nav \{\n    display: none;/, 'the V17 rule that hides the header menu up to 900px');
+  const block = (query) => css.match(new RegExp(`@media ${query.replace(/[()]/g, '\\$&')} \\{\\n([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
+  const mobile = block('(max-width:720px)');
+  const tablet = block('(min-width:721px) and (max-width:900px)');
+  const rule = (text, selector) => text.split('\n').map((line) => line.trim()).find((line) => line.startsWith(`${selector} {`));
+  for (const selector of ['.app-shell', '.topbar nav', '.topbar nav button', '.topbar nav .nav-group', '.topbar nav .nav-group>button', '.nav-group-panel']) {
+    assert.ok(rule(mobile, selector), `mobile rule ${selector}`);
+    assert.equal(rule(tablet, selector), rule(mobile, selector), `tablet ${selector} matches the mobile bottom bar`);
+  }
+  assert.match(tablet, /\.app-shell \.content \{ padding-bottom:92px !important; \}/, 'page end clears the bottom bar');
+  assert.match(readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8'), /const BOTTOM_NAV_MAX_WIDTH = 900;[\s\S]*window\.innerWidth <= BOTTOM_NAV_MAX_WIDTH \? createPortal/,
+    'group panels are portaled out of the scrolling bar up to the same width');
+});

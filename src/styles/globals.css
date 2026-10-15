@@ -5994,3 +5994,17 @@ button.ovm-fuelbar-seg:not(:disabled){cursor:pointer}
   .payroll-page .modal-actions{display:grid;grid-template-columns:1fr}
   .payroll-page .modal-actions>button{width:100%}
 }
+
+/* UI stabilization U1 - tablet navigation. The early `nav{display:none}` rule
+   (max-width:900px) hides the header menu, but the bottom menu bar only starts
+   at 720px, so 721-900px had no menu at all. Use the same V17 bottom bar there;
+   StandaloneTopbar portals open group panels up to the same width. */
+@media (min-width:721px) and (max-width:900px) {
+  .app-shell { padding-bottom:78px; }
+  .app-shell .content { padding-bottom:92px !important; }
+  .topbar nav { position:fixed; z-index:20; left:10px; right:10px; bottom:8px; display:flex; overflow-x:auto; gap:4px; padding:7px; border:1px solid #dce3ed; border-radius:17px; background:rgba(255,255,255,.96); box-shadow:0 12px 35px rgba(12,31,58,.18); }
+  .topbar nav button { flex:0 0 auto; min-width:76px; padding:9px 10px; font-size:10px; }
+  .topbar nav .nav-group { flex:0 0 auto; }
+  .topbar nav .nav-group>button { min-width:76px; padding:9px 10px; font-size:10px; }
+  .nav-group-panel { position:fixed; z-index:45; top:auto; bottom:86px; left:12px; right:12px; min-width:0; width:auto; max-height:55vh; overflow-y:auto; }
+}

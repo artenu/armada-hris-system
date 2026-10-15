@@ -1,0 +1,2147 @@
+{
+ "generated_at": "2026-10-15T07:14:48.477Z",
+ "database": "armada_ass_uat6c_dev",
+ "frontend": "http://localhost:3012/",
+ "widths": [
+  1365,
+  1024,
+  960,
+  901,
+  900,
+  820,
+  768,
+  721,
+  720,
+  390
+ ],
+ "roles": {
+  "H-admin": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "721": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "768": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "820": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "900": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   }
+  },
+  "E": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "721": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya6"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "768": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya6"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "820": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya6"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "900": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya6"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 1,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya6",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   }
+  },
+  "D": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "721": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 5,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "768": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 5,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "820": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 5,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "900": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 5,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 5,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 7,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 4,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   }
+  },
+  "SA": {
+   "390": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": true,
+    "doc_overflow": 0,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": 0,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "720": {
+    "display": "flex",
+    "position": "fixed",
+    "layout": "bottom-bar",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 10,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "content_clears_bottom_bar": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "721": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "768": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "820": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "900": {
+    "display": "none",
+    "position": "static",
+    "layout": "hidden",
+    "visible": false,
+    "buttons": 6,
+    "misplaced": [
+     "Beranda",
+     "SDM & Kinerja",
+     "Operasional",
+     "Keuangan",
+     "Aset & Inventaris",
+     "Lainnya"
+    ],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [],
+    "checks": {
+     "visible": false
+    },
+    "pass": false
+   },
+   "901": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "960": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1024": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   },
+   "1365": {
+    "display": "flex",
+    "position": "static",
+    "layout": "top",
+    "visible": true,
+    "buttons": 6,
+    "misplaced": [],
+    "scrollable": false,
+    "doc_overflow": -15,
+    "nav_font_px": 9.828,
+    "groups": [
+     {
+      "label": "SDM & Kinerja",
+      "expanded": true,
+      "items": 8,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Operasional",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Keuangan",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Aset & Inventaris",
+      "expanded": true,
+      "items": 3,
+      "visible": true,
+      "closed_by_outside_click": false
+     },
+     {
+      "label": "Lainnya",
+      "expanded": true,
+      "items": 2,
+      "visible": true,
+      "closed_by_outside_click": false
+     }
+    ],
+    "escape_closes_group": false,
+    "profile_menu_visible": true,
+    "profile_closed_by_outside_click": false,
+    "escape_closes_profile": false,
+    "one_menu_at_a_time_mouse": false,
+    "one_menu_at_a_time_keyboard": false,
+    "navigates_from_panel": true,
+    "doc_overflow_on_screen": -15,
+    "checks": {
+     "visible": true,
+     "no_misplaced_buttons": true,
+     "no_page_overflow": true,
+     "group_panels": false,
+     "escape_closes_group": false,
+     "profile_menu_visible": true,
+     "profile_closed_by_outside_click": false,
+     "escape_closes_profile": false,
+     "one_menu_at_a_time_mouse": false,
+     "one_menu_at_a_time_keyboard": false,
+     "navigates_from_panel": true,
+     "content_clears_bottom_bar": true
+    },
+    "pass": false
+   }
+  }
+ },
+ "network": {
+  "supabase_requests": 0,
+  "external_websockets": 0,
+  "page_exceptions": [],
+  "api_errors": [],
+  "not_found": []
+ },
+ "summary": {
+  "role_width_runs": 40,
+  "passed": 0,
+  "failures": [
+   "H-admin 390: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "H-admin 720: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "H-admin 721: visible",
+   "H-admin 768: visible",
+   "H-admin 820: visible",
+   "H-admin 900: visible",
+   "H-admin 901: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "H-admin 960: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "H-admin 1024: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "H-admin 1365: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 390: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 720: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 721: visible",
+   "E 768: visible",
+   "E 820: visible",
+   "E 900: visible",
+   "E 901: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 960: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 1024: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "E 1365: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 390: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 720: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 721: visible",
+   "D 768: visible",
+   "D 820: visible",
+   "D 900: visible",
+   "D 901: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 960: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 1024: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "D 1365: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 390: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 720: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 721: visible",
+   "SA 768: visible",
+   "SA 820: visible",
+   "SA 900: visible",
+   "SA 901: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 960: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 1024: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard",
+   "SA 1365: group_panels, escape_closes_group, profile_closed_by_outside_click, escape_closes_profile, one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard"
+  ],
+  "failed_by_check": {
+   "visible": 16,
+   "group_panels": 24,
+   "escape_closes_group": 24,
+   "profile_closed_by_outside_click": 24,
+   "escape_closes_profile": 24,
+   "one_menu_at_a_time_mouse": 24,
+   "one_menu_at_a_time_keyboard": 24
+  },
+  "layout_by_width": {
+   "390": "bottom-bar",
+   "720": "bottom-bar",
+   "721": "hidden",
+   "768": "hidden",
+   "820": "hidden",
+   "900": "hidden",
+   "901": "top",
+   "960": "top",
+   "1024": "top",
+   "1365": "top"
+  },
+  "nav_font_px_by_width": {
+   "390": 10,
+   "720": 10,
+   "721": 9,
+   "768": 9,
+   "820": 9,
+   "900": 9,
+   "901": 9,
+   "960": 9,
+   "1024": 9,
+   "1365": 9.828
+  }
+ }
+}
