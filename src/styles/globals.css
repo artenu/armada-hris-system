@@ -6008,3 +6008,16 @@ button.ovm-fuelbar-seg:not(:disabled){cursor:pointer}
   .topbar nav .nav-group>button { min-width:76px; padding:9px 10px; font-size:10px; }
   .nav-group-panel { position:fixed; z-index:45; top:auto; bottom:86px; left:12px; right:12px; min-width:0; width:auto; max-height:55vh; overflow-y:auto; }
 }
+
+/* UI stabilization U2 - visible keyboard focus. Browsers only draw a thin 1px
+   ring on keyboard focus; give every control one clear ring instead. All
+   selectors sit in :where(), so any focus style a module already defines still
+   wins, and :focus-visible keeps the ring off mouse clicks. Text fields keep
+   their own focus styles. The ring turns white on the dark hero cards. */
+:where(button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])):where(:focus-visible) {
+  outline: 2px solid #c8102e;
+  outline-offset: 2px;
+}
+:where(.exec-hero, .dashboard-id-card, .ess-hero, .assessment-v2-hero, .chat-panel header) :where(button, a[href], summary, [role="button"], [tabindex]:not([tabindex="-1"])):where(:focus-visible) {
+  outline-color: #fff;
+}

@@ -1,0 +1,1380 @@
+{
+ "generated_at": "2026-10-15T08:13:40.066Z",
+ "database": "armada_ass_uat6c_dev",
+ "frontend": "http://localhost:3012/",
+ "viewports": [
+  "1365x768",
+  "390x844"
+ ],
+ "roles": {
+  "E": {
+   "account": "dev.employee",
+   "portal": "default",
+   "menu": [
+    "Pelatihan & Pengembangan",
+    "KPI Saya",
+    "Assessment Saya",
+    "Assessment Organisasi Saya",
+    "Absensi Saya",
+    "Perjalanan Dinas",
+    "Penugasan",
+    "Slip Gaji",
+    "Tanda Terima",
+    "Inventaris Saya",
+    "Inventaris Kantor",
+    "Profil Saya",
+    "Layanan Saya",
+    "Pengumuman",
+    "Pengaturan"
+   ],
+   "groups": [
+    "SDM & Kinerja",
+    "Operasional",
+    "Keuangan",
+    "Aset & Inventaris",
+    "Lainnya6"
+   ],
+   "v17_missing": [],
+   "v17_missing_known": [],
+   "extra_vs_v17": [],
+   "desktop": {
+    "Beranda": {
+     "ok": true,
+     "overflow": -15
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Training & Materi",
+     "overflow": -15,
+     "errors": []
+    },
+    "KPI Saya": {
+     "ok": true,
+     "heading": "Kinerja saya & tim",
+     "overflow": -15,
+     "errors": []
+    },
+    "Assessment Saya": {
+     "ok": true,
+     "heading": "Riwayat assessment saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi Saya": {
+     "ok": true,
+     "heading": "Assessment kebutuhan saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi Saya": {
+     "ok": true,
+     "heading": "Ringkasan kehadiran",
+     "overflow": -15,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": -15,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Dashboard Penugasan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Slip Gaji": {
+     "ok": true,
+     "heading": "Penghasilan saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Tanda Terima": {
+     "ok": true,
+     "heading": "Tanda Terima Barang/Dokumen",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Saya": {
+     "ok": true,
+     "heading": "Tanda terima inventaris digital",
+     "overflow": -15,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": -15,
+     "errors": []
+    },
+    "Profil Saya": {
+     "ok": true,
+     "heading": "Data pribadi & pekerjaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Pengaturan portal",
+     "overflow": -15,
+     "errors": []
+    }
+   },
+   "mobile": {
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Training & Materi",
+     "overflow": 0,
+     "errors": []
+    },
+    "KPI Saya": {
+     "ok": true,
+     "heading": "Kinerja saya & tim",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Saya": {
+     "ok": true,
+     "heading": "Riwayat assessment saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi Saya": {
+     "ok": true,
+     "heading": "Assessment kebutuhan saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi Saya": {
+     "ok": true,
+     "heading": "Ringkasan kehadiran",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Dashboard Penugasan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Slip Gaji": {
+     "ok": true,
+     "heading": "Penghasilan saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Tanda Terima": {
+     "ok": true,
+     "heading": "Tanda Terima Barang/Dokumen",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Saya": {
+     "ok": true,
+     "heading": "Tanda terima inventaris digital",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": 0,
+     "errors": []
+    },
+    "Profil Saya": {
+     "ok": true,
+     "heading": "Data pribadi & pekerjaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Pengaturan portal",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "actions": {
+    "portal_variants": {
+     "training_view": "employee",
+     "travel_review_tab": false,
+     "expected": "employee",
+     "pass": true
+    },
+    "leave_form": true,
+    "announcement_reader": true,
+    "profile_menu": [
+     "Pengaturan AkunProfil dan keamanan",
+     "KeluarAkhiri sesi dengan aman"
+    ]
+   }
+  },
+  "H-admin": {
+   "account": "dev.hcga",
+   "portal": "default",
+   "menu": [
+    "Karyawan",
+    "Rekrutmen",
+    "HCGA Command Center",
+    "Pelatihan & Pengembangan",
+    "KPI",
+    "Assessment",
+    "Assessment Organisasi",
+    "Absensi",
+    "Persetujuan",
+    "Perjalanan Dinas",
+    "Penugasan",
+    "Payroll",
+    "Kasbon & Deposit",
+    "Laporan Payroll",
+    "Inventaris Karyawan",
+    "Aset Management",
+    "Inventaris Kantor",
+    "Layanan Saya",
+    "Pengumuman"
+   ],
+   "groups": [
+    "SDM & Kinerja",
+    "Operasional",
+    "Keuangan",
+    "Aset & Inventaris",
+    "Lainnya"
+   ],
+   "v17_missing": [],
+   "v17_missing_known": [],
+   "extra_vs_v17": [
+    "Laporan Payroll"
+   ],
+   "desktop": {
+    "Beranda": {
+     "ok": true,
+     "overflow": -15
+    },
+    "Karyawan": {
+     "ok": true,
+     "heading": "Database Karyawan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": -15,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": -15,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kendali kinerja perusahaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Assessment & evaluasi karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi": {
+     "ok": true,
+     "heading": "Pusat Absensi",
+     "overflow": -15,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": -15,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Payroll": {
+     "ok": true,
+     "heading": "Pusat Proses Payroll",
+     "overflow": -15,
+     "errors": []
+    },
+    "Kasbon & Deposit": {
+     "ok": true,
+     "heading": "Kasbon & Saldo Deposit",
+     "overflow": -15,
+     "errors": []
+    },
+    "Laporan Payroll": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Karyawan": {
+     "ok": true,
+     "heading": "Kelola inventaris & tanda terima",
+     "overflow": -15,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": -15,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": -15,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": -15,
+     "errors": []
+    }
+   },
+   "mobile": {
+    "Karyawan": {
+     "ok": true,
+     "heading": "Database Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": 0,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": 0,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kendali kinerja perusahaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Assessment & evaluasi karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi": {
+     "ok": true,
+     "heading": "Pusat Absensi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Payroll": {
+     "ok": true,
+     "heading": "Pusat Proses Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Kasbon & Deposit": {
+     "ok": true,
+     "heading": "Kasbon & Saldo Deposit",
+     "overflow": 0,
+     "errors": []
+    },
+    "Laporan Payroll": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Karyawan": {
+     "ok": true,
+     "heading": "Kelola inventaris & tanda terima",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": 0,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "actions": {
+    "portal_variants": {
+     "training_view": "admin",
+     "travel_review_tab": true,
+     "expected": "admin",
+     "pass": true
+    },
+    "employee_detail": true,
+    "payroll_pin_modal": true,
+    "persetujuan_heading": "Antrean Persetujuan"
+   }
+  },
+  "H-employee": {
+   "account": "dev.hcga",
+   "portal": "Portal Karyawan",
+   "menu": [
+    "Pelatihan & Pengembangan",
+    "KPI Saya",
+    "Assessment Saya",
+    "Assessment Organisasi Saya",
+    "Absensi Saya",
+    "Persetujuan",
+    "Perjalanan Dinas",
+    "Penugasan",
+    "Slip Gaji",
+    "Tanda Terima",
+    "Inventaris Saya",
+    "Aset Management",
+    "Inventaris Kantor",
+    "Profil Saya",
+    "Layanan Saya",
+    "Pengumuman",
+    "Pengaturan"
+   ],
+   "groups": [
+    "SDM & Kinerja",
+    "Operasional",
+    "Keuangan",
+    "Aset & Inventaris",
+    "Lainnya"
+   ],
+   "v17_missing": [],
+   "v17_missing_known": [],
+   "extra_vs_v17": [],
+   "desktop": {
+    "Beranda": {
+     "ok": true,
+     "overflow": -15
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Training & Materi",
+     "overflow": -15,
+     "errors": []
+    },
+    "KPI Saya": {
+     "ok": true,
+     "heading": "Kinerja saya & tim",
+     "overflow": -15,
+     "errors": []
+    },
+    "Assessment Saya": {
+     "ok": true,
+     "heading": "Riwayat assessment saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi Saya": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi Saya": {
+     "ok": true,
+     "heading": "Ringkasan kehadiran",
+     "overflow": -15,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Dashboard Penugasan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Slip Gaji": {
+     "ok": true,
+     "heading": "Penghasilan saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Tanda Terima": {
+     "ok": true,
+     "heading": "Tanda Terima Barang/Dokumen",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Saya": {
+     "ok": true,
+     "heading": "Tanda terima inventaris digital",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": -15,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": -15,
+     "errors": []
+    },
+    "Profil Saya": {
+     "ok": true,
+     "heading": "Data pribadi & pekerjaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Pengaturan portal",
+     "overflow": -15,
+     "errors": []
+    }
+   },
+   "mobile": {
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Training & Materi",
+     "overflow": 0,
+     "errors": []
+    },
+    "KPI Saya": {
+     "ok": true,
+     "heading": "Kinerja saya & tim",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Saya": {
+     "ok": true,
+     "heading": "Riwayat assessment saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi Saya": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi Saya": {
+     "ok": true,
+     "heading": "Ringkasan kehadiran",
+     "overflow": 0,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Dashboard Penugasan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Slip Gaji": {
+     "ok": true,
+     "heading": "Penghasilan saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Tanda Terima": {
+     "ok": true,
+     "heading": "Tanda Terima Barang/Dokumen",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Saya": {
+     "ok": true,
+     "heading": "Tanda terima inventaris digital",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": 0,
+     "errors": []
+    },
+    "Profil Saya": {
+     "ok": true,
+     "heading": "Data pribadi & pekerjaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Pengaturan portal",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "actions": {
+    "portal_variants": {
+     "training_view": "employee",
+     "travel_review_tab": false,
+     "expected": "employee",
+     "pass": true
+    }
+   }
+  },
+  "D": {
+   "account": "dev.director",
+   "portal": "default",
+   "menu": [
+    "Rekrutmen",
+    "HCGA Command Center",
+    "Pelatihan & Pengembangan",
+    "KPI",
+    "Assessment",
+    "Assessment Organisasi",
+    "Organisasi",
+    "Persetujuan",
+    "Perjalanan Dinas",
+    "Penugasan",
+    "Aset Management",
+    "Inventaris Kantor",
+    "Layanan Saya",
+    "Laporan Eksekutif",
+    "Pengumuman",
+    "Pengaturan"
+   ],
+   "groups": [
+    "SDM & Kinerja",
+    "Operasional",
+    "Aset & Inventaris",
+    "Lainnya"
+   ],
+   "v17_missing": [],
+   "v17_missing_known": [],
+   "extra_vs_v17": [],
+   "desktop": {
+    "Beranda": {
+     "ok": true,
+     "overflow": -15
+    },
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": -15,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": -15,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kinerja pimpinan & tim",
+     "overflow": -15,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Keputusan dan laporan evaluasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Rekap kebutuhan & pengembangan organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Organisasi": {
+     "ok": true,
+     "heading": "Struktur Perusahaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": -15,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": -15,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": -15,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": -15,
+     "errors": []
+    },
+    "Laporan Eksekutif": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Profil & keamanan eksekutif",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "mobile": {
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": 0,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": 0,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kinerja pimpinan & tim",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Keputusan dan laporan evaluasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Rekap kebutuhan & pengembangan organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Organisasi": {
+     "ok": true,
+     "heading": "Struktur Perusahaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Perjalanan Dinas": {
+     "ok": true,
+     "heading": "Pengajuan & persetujuan perjalanan dinas",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": 0,
+     "errors": []
+    },
+    "Layanan Saya": {
+     "ok": true,
+     "heading": "Layanan Saya",
+     "overflow": 0,
+     "errors": []
+    },
+    "Laporan Eksekutif": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengaturan": {
+     "ok": true,
+     "heading": "Profil & keamanan eksekutif",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "actions": {
+    "portal_variants": {
+     "training_view": "admin",
+     "travel_review_tab": true,
+     "expected": "admin",
+     "pass": true
+    },
+    "executive_report": "Laporan Payroll"
+   }
+  },
+  "SA": {
+   "account": "dev.superadmin",
+   "portal": "default",
+   "menu": [
+    "Karyawan",
+    "Rekrutmen",
+    "HCGA Command Center",
+    "Pelatihan & Pengembangan",
+    "KPI",
+    "Assessment",
+    "Assessment Organisasi",
+    "Organisasi",
+    "Absensi",
+    "Persetujuan",
+    "Penugasan",
+    "Payroll",
+    "Kasbon & Deposit",
+    "Laporan Payroll",
+    "Inventaris Karyawan",
+    "Aset Management",
+    "Inventaris Kantor",
+    "Pengumuman",
+    "Akun"
+   ],
+   "groups": [
+    "SDM & Kinerja",
+    "Operasional",
+    "Keuangan",
+    "Aset & Inventaris",
+    "Lainnya"
+   ],
+   "v17_missing": [],
+   "v17_missing_known": [
+    "Perjalanan Dinas",
+    "Layanan Saya"
+   ],
+   "extra_vs_v17": [
+    "Laporan Payroll"
+   ],
+   "known_note": "Unlinked Super Admin has no employee record",
+   "desktop": {
+    "Beranda": {
+     "ok": true,
+     "overflow": -15
+    },
+    "Karyawan": {
+     "ok": true,
+     "heading": "Database Karyawan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": -15,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": -15,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kendali kinerja perusahaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Assessment & evaluasi karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Organisasi": {
+     "ok": true,
+     "heading": "Struktur Perusahaan",
+     "overflow": -15,
+     "errors": []
+    },
+    "Absensi": {
+     "ok": true,
+     "heading": "Pusat Absensi",
+     "overflow": -15,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Payroll": {
+     "ok": true,
+     "heading": "Pusat Proses Payroll",
+     "overflow": -15,
+     "errors": []
+    },
+    "Kasbon & Deposit": {
+     "ok": true,
+     "heading": "Kasbon & Saldo Deposit",
+     "overflow": -15,
+     "errors": []
+    },
+    "Laporan Payroll": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Karyawan": {
+     "ok": true,
+     "heading": "Kelola inventaris & tanda terima",
+     "overflow": -15,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": -15,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": -15,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": -15,
+     "errors": []
+    },
+    "Akun": {
+     "ok": true,
+     "heading": "Manajemen Akun",
+     "overflow": -15,
+     "errors": []
+    }
+   },
+   "mobile": {
+    "Karyawan": {
+     "ok": true,
+     "heading": "Database Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Rekrutmen": {
+     "ok": true,
+     "heading": "Dashboard Rekrutmen",
+     "overflow": 0,
+     "errors": []
+    },
+    "HCGA Command Center": {
+     "ok": true,
+     "heading": "Dashboard Instruksi Kerja HCGA",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pelatihan & Pengembangan": {
+     "ok": true,
+     "heading": "Kalender & Materi Training",
+     "overflow": 0,
+     "errors": []
+    },
+    "KPI": {
+     "ok": true,
+     "heading": "Kendali kinerja perusahaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment": {
+     "ok": true,
+     "heading": "Assessment & evaluasi karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Assessment Organisasi": {
+     "ok": true,
+     "heading": "Kelola cycle assessment organisasi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Organisasi": {
+     "ok": true,
+     "heading": "Struktur Perusahaan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Absensi": {
+     "ok": true,
+     "heading": "Pusat Absensi",
+     "overflow": 0,
+     "errors": []
+    },
+    "Persetujuan": {
+     "ok": true,
+     "heading": "Antrean Persetujuan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Penugasan": {
+     "ok": true,
+     "heading": "Monitor Penugasan Karyawan",
+     "overflow": 0,
+     "errors": []
+    },
+    "Payroll": {
+     "ok": true,
+     "heading": "Pusat Proses Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Kasbon & Deposit": {
+     "ok": true,
+     "heading": "Kasbon & Saldo Deposit",
+     "overflow": 0,
+     "errors": []
+    },
+    "Laporan Payroll": {
+     "ok": true,
+     "heading": "Laporan Payroll",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Karyawan": {
+     "ok": true,
+     "heading": "Kelola inventaris & tanda terima",
+     "overflow": 0,
+     "errors": []
+    },
+    "Aset Management": {
+     "ok": true,
+     "heading": "Aset Management",
+     "overflow": 0,
+     "errors": []
+    },
+    "Inventaris Kantor": {
+     "ok": true,
+     "heading": "Pemakaian mobil kantor",
+     "overflow": 0,
+     "errors": []
+    },
+    "Pengumuman": {
+     "ok": true,
+     "heading": "Pengumuman",
+     "overflow": 0,
+     "errors": []
+    },
+    "Akun": {
+     "ok": true,
+     "heading": "Manajemen Akun",
+     "overflow": 0,
+     "errors": []
+    }
+   },
+   "actions": {
+    "account_rows": 16
+   }
+  }
+ },
+ "network": {
+  "supabase_requests": 0,
+  "external_websockets": 0,
+  "page_exceptions": [],
+  "api_errors": [],
+  "not_found": []
+ },
+ "summary": {
+  "screens_opened": 177,
+  "screens_ok": 177,
+  "screens_with_overflow": [],
+  "screens_with_error_banner": [],
+  "menu_v17_missing": {
+   "E": [],
+   "H-admin": [],
+   "H-employee": [],
+   "D": [],
+   "SA": []
+  },
+  "menu_extra_vs_v17": {
+   "E": [],
+   "H-admin": [
+    "Laporan Payroll"
+   ],
+   "H-employee": [],
+   "D": [],
+   "SA": [
+    "Laporan Payroll"
+   ]
+  },
+  "portal_variants": {
+   "E": {
+    "training_view": "employee",
+    "travel_review_tab": false,
+    "expected": "employee",
+    "pass": true
+   },
+   "H-admin": {
+    "training_view": "admin",
+    "travel_review_tab": true,
+    "expected": "admin",
+    "pass": true
+   },
+   "H-employee": {
+    "training_view": "employee",
+    "travel_review_tab": false,
+    "expected": "employee",
+    "pass": true
+   },
+   "D": {
+    "training_view": "admin",
+    "travel_review_tab": true,
+    "expected": "admin",
+    "pass": true
+   }
+  },
+  "key_actions": {
+   "E": {
+    "leave_form": true,
+    "announcement_reader": true,
+    "profile_menu": [
+     "Pengaturan AkunProfil dan keamanan",
+     "KeluarAkhiri sesi dengan aman"
+    ]
+   },
+   "H-admin": {
+    "employee_detail": true,
+    "payroll_pin_modal": true,
+    "persetujuan_heading": "Antrean Persetujuan"
+   },
+   "H-employee": {},
+   "D": {
+    "executive_report": "Laporan Payroll"
+   },
+   "SA": {
+    "account_rows": 16
+   }
+  }
+ }
+}

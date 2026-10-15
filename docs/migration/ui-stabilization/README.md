@@ -81,6 +81,40 @@ Reports: `u1-before/report.json`, `u1-after/report.json`, and `../phase6c-browse
 
 Header menu text is 9–10px at every width (`nav_font_px_by_width` in the reports). That is left for the typography step (U5).
 
+U1 was committed as `88c95b3`.
+
+## U2 — keyboard focus, current navigation, tab titles
+
+**Change**
+
+- `src/styles/globals.css`: one 2px keyboard focus ring (`#c8102e`, offset 2px) for buttons, links, `summary` and focusable elements; white on the dark hero cards.
+  - Every selector is inside `:where()`, so existing module focus styles (payroll, assessment) still win.
+  - `:focus-visible` keeps it off mouse clicks.
+  - Text fields keep their own styles.
+- `src/layouts/StandaloneTopbar.tsx`: `aria-current="page"` on the active menu item; `aria-current="true"` on the group that contains it.
+- `src/layouts/navigation/screenTitle.ts` (new) and `StandaloneAuthShell.tsx`: the tab title is "<menu label> · ARMADA SINGLE SYSTEM". The label comes from the menu the user is already permitted to see; sign-in steps use their heading.
+- No change to menus, permissions, API calls or business logic.
+
+**Tests**
+
+- `tests/browser-ui-shell.mjs` adds 6 checks:
+  - a ring on each header control reached with Tab;
+  - no ring after a mouse click;
+  - the current page marked on Beranda and after opening a screen;
+  - the group marked;
+  - tab titles on Beranda and after navigation.
+- `tests/standalone-ui-parity.test.mjs` adds 2 tests.
+
+| Check | Before U2 | After U2 |
+| --- | --- | --- |
+| `browser-ui-shell.mjs` (4 roles × 10 widths) | 0/40 (fails only the U2 checks: thin `auto` 1px ring, no `aria-current`, static title) | 40/40 |
+| `browser-phase6a.mjs` screens | 177/177 | 177/177; menus and key actions identical to the baseline |
+| Frontend tests | 72/72 | 74/74 |
+| Backend tests | 323/323 | 323/323 |
+| cPanel build, TypeScript, mojibake, `git diff --check` | — | PASS, 0 Supabase hosts; 3 known legacy errors only; 0; clean |
+
+Known limitation (V17 does the same at 720px and below): at 900px and below, an open group panel is portaled to the end of the page so the bottom bar cannot clip it. Tab from a group button therefore goes to the next header control, not into the panel. Mouse and touch are unaffected.
+
 ## Re-run
 
 ```

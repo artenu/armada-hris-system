@@ -49,8 +49,9 @@ export function StandaloneTopbar({ user, items, active, busy, onNavigate, onLogo
   const activeLabel = items.find(([screen]) => screen === active)?.[1];
   const badgeFor = (label: string) => badges[byLabel.get(label) ?? ""] ?? 0;
   const navigate = (screen: string) => { setOpenGroup(null); setProfileOpen(false); onNavigate(screen); };
+  // The active screen is announced as the current page; its group as containing it.
   const navButton = (label: string) => <button type="button" key={label} className={activeLabel === label ? "active" : ""}
-    onClick={() => navigate(byLabel.get(label)!)}><span className="nav-label">{label}{badgeFor(label) > 0 && <em className="nav-badge">{badgeText(badgeFor(label))}</em>}</span></button>;
+    aria-current={activeLabel === label ? "page" : undefined} onClick={() => navigate(byLabel.get(label)!)}><span className="nav-label">{label}{badgeFor(label) > 0 && <em className="nav-badge">{badgeText(badgeFor(label))}</em>}</span></button>;
   return <header className="topbar" ref={headerRef}>
     <div className="brand"><img src="/armada-logo.png" alt="Logo Armada Group" /><div><strong>ARMADA</strong><span>SINGLE SYSTEM</span></div></div>
     <nav aria-label="Navigasi utama">
@@ -58,6 +59,7 @@ export function StandaloneTopbar({ user, items, active, busy, onNavigate, onLogo
       {groups.map((group) => { const total = group.items.reduce((sum, label) => sum + badgeFor(label), 0);
         return <div className="nav-group" key={group.key}>
         <button type="button" className={group.items.includes(activeLabel || "") ? "active" : ""} aria-haspopup="true"
+          aria-current={group.items.includes(activeLabel || "") ? "true" : undefined}
           aria-expanded={openGroup === group.key} onClick={() => { setProfileOpen(false); setOpenGroup((current) => current === group.key ? null : group.key); }}>
           <span className="nav-label">{group.label}{total > 0 && <em className="nav-badge">{badgeText(total)}</em>}<i className="nav-group-caret" aria-hidden="true" /></span></button>
         {openGroup === group.key && (() => { const panel = <div className="nav-group-panel">{group.items.map(navButton)}</div>;

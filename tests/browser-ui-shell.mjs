@@ -75,7 +75,7 @@ async function click(selectorExpression) {
   await clickAt(point.x, point.y); return true;
 }
 async function key(name) {
-  const code = { Escape: 27, Enter: 13 }[name];
+  const code = { Escape: 27, Enter: 13, Tab: 9 }[name];
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: name, code: name, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code, ...(name === 'Enter' ? { text: '\r' } : {}) });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code: name, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code });
   await sleep(300);
@@ -116,7 +116,23 @@ async function resetMenus() {
   if (open >= 0) await click(GROUP_BUTTON(open));
 }
 const CHECKS = ['visible', 'no_misplaced_buttons', 'no_page_overflow', 'group_panels', 'escape_closes_group', 'profile_menu_visible',
-  'profile_closed_by_outside_click', 'escape_closes_profile', 'one_menu_at_a_time_mouse', 'one_menu_at_a_time_keyboard', 'navigates_from_panel', 'content_clears_bottom_bar'];
+  'profile_closed_by_outside_click', 'escape_closes_profile', 'one_menu_at_a_time_mouse', 'one_menu_at_a_time_keyboard', 'navigates_from_panel', 'content_clears_bottom_bar',
+  'focus_ring_on_tab', 'no_ring_on_mouse_click', 'current_page_marked', 'current_group_marked', 'title_on_home', 'title_after_navigation'];
+const APP_TITLE = 'ARMADA SINGLE SYSTEM';
+const itemLabel = (text) => text.trim().replace(/\s*\d+\+?$/, '');
+// Tabs from the brand block through the header; returns each focused control's ring.
+async function tabThroughHeader() {
+  await clickOutside();
+  const seen = [];
+  for (let i = 0; i < 14; i++) {
+    await key('Tab');
+    const focus = await evaluate(`(() => { const el=document.activeElement; if (!el || !el.closest('header.topbar, .nav-group-panel, .profile-dropdown')) return null;
+      const s=getComputedStyle(el); return { label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 40), style: s.outlineStyle, width: parseFloat(s.outlineWidth), color: s.outlineColor }; })()`);
+    if (!focus) break;
+    seen.push(focus);
+  }
+  return seen;
+}
 
 async function checkWidth(width) {
   await viewport(width, heightFor(width));
@@ -131,6 +147,14 @@ async function checkWidth(width) {
       nav_font_px: Math.min(...buttons.map((b) => parseFloat(getComputedStyle(b).fontSize))) }; })()`);
   const result = { ...layout, groups: [] };
   if (!layout.visible) return { ...result, checks: { visible: false }, pass: false };
+  // Home: tab title and the current-page marker on Beranda.
+  result.title_on_home = await evaluate(`document.title`);
+  result.current_on_home = await evaluate(`[...document.querySelectorAll('header.topbar nav [aria-current="page"]')].map((b) => b.textContent.trim())`);
+  // Keyboard focus: Tab through the header; then a mouse click must not show the ring.
+  result.tab_focus = await tabThroughHeader();
+  await resetMenus(); await click(GROUP_BUTTON(0));
+  result.ring_after_mouse_click = await evaluate(`document.activeElement === ${GROUP_BUTTON(0)} && document.activeElement.matches(':focus-visible')`);
+  await resetMenus();
   const groupCount = await evaluate(`document.querySelectorAll('header.topbar nav .nav-group > button').length`);
   for (let index = 0; index < groupCount; index++) {
     await resetMenus();
@@ -163,9 +187,17 @@ async function checkWidth(width) {
   await resetMenus();
   // Open a screen from the last group, then check the page end clears the bottom bar.
   await click(GROUP_BUTTON(groupCount - 1));
+  const target = itemLabel(await evaluate(`document.querySelector('.nav-group-panel button:not(.active)')?.textContent ?? ''`));
   const opened = await click(`document.querySelector('.nav-group-panel button:not(.active)')`);
   result.navigates_from_panel = opened && await until(`Boolean(document.querySelector('.context-backbar'))`, 10000) && !(await evaluate(panelOpen));
   await sleep(800);
+  // The opened screen names the tab and is marked current inside its reopened group.
+  result.opened_screen = target;
+  result.title_after_navigation = await evaluate(`document.title`);
+  await click(GROUP_BUTTON(groupCount - 1));
+  result.current_after_navigation = await evaluate(`({ items: [...document.querySelectorAll('.nav-group-panel [aria-current="page"]')].map((b) => b.textContent.trim()),
+    group: ${GROUP_BUTTON(groupCount - 1)}.getAttribute('aria-current') })`);
+  await resetMenus();
   if (layout.layout === 'bottom-bar') {
     await evaluate(`window.scrollTo(0, document.documentElement.scrollHeight)`); await sleep(300);
     result.content_clears_bottom_bar = await evaluate(`(() => { const c=document.querySelector('.app-shell .content'); const nav=document.querySelector('header.topbar nav');
@@ -181,7 +213,14 @@ async function checkWidth(width) {
     escape_closes_group: result.escape_closes_group, profile_menu_visible: result.profile_menu_visible,
     profile_closed_by_outside_click: result.profile_closed_by_outside_click, escape_closes_profile: result.escape_closes_profile,
     one_menu_at_a_time_mouse: result.one_menu_at_a_time_mouse, one_menu_at_a_time_keyboard: result.one_menu_at_a_time_keyboard,
-    navigates_from_panel: Boolean(result.navigates_from_panel), content_clears_bottom_bar: result.layout !== 'bottom-bar' || Boolean(result.content_clears_bottom_bar) };
+    navigates_from_panel: Boolean(result.navigates_from_panel), content_clears_bottom_bar: result.layout !== 'bottom-bar' || Boolean(result.content_clears_bottom_bar),
+    focus_ring_on_tab: result.tab_focus.length >= 3 && result.tab_focus.every((f) => f.style === 'solid' && f.width >= 2),
+    no_ring_on_mouse_click: result.ring_after_mouse_click === false,
+    current_page_marked: result.current_on_home.length === 1 && result.current_on_home[0] === 'Beranda'
+      && result.current_after_navigation.items.length === 1 && itemLabel(result.current_after_navigation.items[0]) === target,
+    current_group_marked: result.current_after_navigation.group === 'true',
+    title_on_home: result.title_on_home === `Beranda · ${APP_TITLE}`,
+    title_after_navigation: result.title_after_navigation === `${target} · ${APP_TITLE}` };
   return { ...result, checks, pass: Object.values(checks).every(Boolean) };
 }
 

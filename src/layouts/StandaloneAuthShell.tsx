@@ -32,6 +32,7 @@ import { EmployeeChat, type EmployeeChatHandle } from "../features/chat/Employee
 import { ApprovalQueue } from "../features/approvals/ApprovalQueue.tsx";
 import { getLeaveSummary } from "../lib/api/leave.ts";
 import { canSwitchPortal, portalItems, portalSwitchLabel, type PortalMode } from "./navigation/portalMode.ts";
+import { documentTitle } from "./navigation/screenTitle.ts";
 import { useNotificationCenter } from "../hooks/useNotificationCenter.ts";
 import { usePresenceHeartbeat } from "../hooks/usePresenceHeartbeat.ts";
 import { APP_VERSION_LABEL } from "../lib/version";
@@ -227,6 +228,9 @@ export default function StandaloneAuthShell() {
   usePresenceHeartbeat(Boolean(user && caps && !user.must_change_password));
   const notificationCenter = useNotificationCenter({ enabled: Boolean(user && caps && !user.must_change_password), admin: Boolean(caps?.director || adminPortal),
     hcga: Boolean(caps?.hcga), myEmployeeId: user?.employee_id ?? null, onNavigate: (item) => navigate(item as Screen) });
+  // The browser tab names the active screen: its menu label, or the sign-in step.
+  const screenLabel = user ? visibleItems.find(([item]) => item === screen)?.[1] : undefined;
+  useEffect(() => { document.title = documentTitle(screen, screenLabel); }, [screen, screenLabel]);
 
   if (!user || ["loading", "login", "password", "mfa", "invited"].includes(screen)) return <main className="auth-shell standalone-v17-login">
     <section className="auth-brand-panel">

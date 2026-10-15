@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { adminPortalActive, canSwitchPortal, effectivePortal, portalItems, portalSwitchLabel } from '../src/layouts/navigation/portalMode.ts';
 import { addressProgress, profileCompletion, profileSubmitBannerVisible } from '../src/features/profile/profileCompletion.ts';
+import { APP_TITLE, documentTitle } from '../src/layouts/navigation/screenTitle.ts';
 
 const menu = [['landing', 'Beranda'], ['profile', 'Profil Saya'], ['directory', 'Karyawan'], ['attendanceAdmin', 'Absensi'], ['attendance', 'Absensi Saya'],
   ['leave', 'Cuti / Izin'], ['requests', 'Layanan Saya'], ['approvals', 'Persetujuan'], ['payroll', 'Payroll'], ['payslip', 'Slip Gaji'], ['payrollReport', 'Laporan Payroll'],
@@ -110,4 +111,30 @@ test('U1 tablet widths (721-900px) use the V17 bottom menu bar instead of no men
   assert.match(tablet, /\.app-shell \.content \{ padding-bottom:92px !important; \}/, 'page end clears the bottom bar');
   assert.match(readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8'), /const BOTTOM_NAV_MAX_WIDTH = 900;[\s\S]*window\.innerWidth <= BOTTOM_NAV_MAX_WIDTH \? createPortal/,
     'group panels are portaled out of the scrolling bar up to the same width');
+});
+
+test('U2 browser tab titles follow the active screen', () => {
+  assert.equal(APP_TITLE, 'ARMADA SINGLE SYSTEM');
+  assert.match(readFileSync('app/layout.tsx', 'utf8'), /title: "ARMADA SINGLE SYSTEM"/, 'same base title as the page metadata');
+  assert.equal(documentTitle('landing', 'Beranda'), 'Beranda · ARMADA SINGLE SYSTEM');
+  assert.equal(documentTitle('payroll', 'Payroll'), 'Payroll · ARMADA SINGLE SYSTEM');
+  assert.equal(documentTitle('login'), 'Masuk ke sistem · ARMADA SINGLE SYSTEM');
+  assert.equal(documentTitle('password'), 'Buat password pribadi · ARMADA SINGLE SYSTEM');
+  assert.equal(documentTitle('settings'), 'Pengaturan · ARMADA SINGLE SYSTEM', 'opened from the profile menu outside the portal menu');
+  assert.equal(documentTitle('loading'), 'ARMADA SINGLE SYSTEM');
+  const shell = readFileSync('src/layouts/StandaloneAuthShell.tsx', 'utf8');
+  assert.match(shell, /const screenLabel = user \? visibleItems\.find\(\(\[item\]\) => item === screen\)\?\.\[1\] : undefined;/, 'label comes from the permitted menu');
+  assert.match(shell, /useEffect\(\(\) => \{ document\.title = documentTitle\(screen, screenLabel\); \}, \[screen, screenLabel\]\);/);
+});
+
+test('U2 current navigation is announced and keyboard focus is clearly visible', () => {
+  const topbar = readFileSync('src/layouts/StandaloneTopbar.tsx', 'utf8');
+  assert.match(topbar, /aria-current=\{activeLabel === label \? "page" : undefined\}/, 'active screen is the current page');
+  assert.match(topbar, /aria-current=\{group\.items\.includes\(activeLabel \|\| ""\) \? "true" : undefined\}/, 'its group contains the current page');
+  const css = readFileSync('src/styles/globals.css', 'utf8').replace(/\r\n/g, '\n');
+  const ring = css.match(/\n(:where\(button[^{]*\):where\(:focus-visible\)) \{\n  outline: 2px solid #c8102e;\n  outline-offset: 2px;\n\}/);
+  assert.ok(ring, 'one 2px keyboard focus ring');
+  assert.doesNotMatch(ring[1], /input|select|textarea/, 'text fields keep their own focus styles');
+  assert.doesNotMatch(ring[1].replace(/:where\([^()]*(\([^()]*\)[^()]*)*\)/g, ''), /\S/, 'zero specificity: existing module focus styles still win');
+  assert.match(css, /:where\(\.exec-hero, [^{]*\) :where\([^{]*\):where\(:focus-visible\) \{\n  outline-color: #fff;\n\}/, 'white ring on the dark hero cards');
 });
