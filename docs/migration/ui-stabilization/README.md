@@ -83,6 +83,13 @@ Header menu text is 9–10px at every width (`nav_font_px_by_width` in the repor
 
 U1 was committed as `88c95b3`.
 
+## Outdated test expectations (updated after confirmation)
+
+Both expectations were checked against the current rules from `637ace8`; no backend code changed.
+
+- `scripts/verify-operations-dev.mjs`: the rolled-back "permit" leave on `dateAt(0)` overlaps the leave the suite approves on that date. Migration 033's `guard_leave_interval` trigger rejects that, so the stage now expects `LEAVE_INTERVAL_OVERLAP` and still checks that nothing persists and the user context is cleared. Result on the clone: full PASS.
+- `scripts/uat-phase6a-roles.mjs` `AUTH-rate`: `createLoginLimiter` allows 5 attempts per account and IP per minute; it replaced the earlier 5-per-IP limit. The case now makes the 6th attempt for the same account. Result: 307/307.
+
 ## U2 — keyboard focus, current navigation, tab titles
 
 **Change**
