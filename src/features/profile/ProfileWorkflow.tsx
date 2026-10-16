@@ -121,7 +121,8 @@ type Review = { employee_id: string; employee_no: string; full_name: string; com
   status: string; employee_submitted_at: string | null; missing_fields: string[]; verification_note: string | null;
   personal_email: string | null; mobile_phone: string | null; id_number: string | null;
   npwp_number: string | null; bpjs_health: string | null; bpjs_employment: string | null };
-export function ProfileReviewWorkspace() {
+// `embedded`: shown as a section of Persetujuan (heading level 2) instead of a page.
+export function ProfileReviewWorkspace({ embedded = false }: { embedded?: boolean } = {}) {
   const [items, setItems] = useState<Review[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [missing, setMissing] = useState<Record<string, string>>({});
@@ -141,8 +142,10 @@ export function ProfileReviewWorkspace() {
     } catch (error) { setMessage(errorText(error, "Verifikasi belum tersimpan.")); }
     finally { setBusy(false); }
   }
-  return <section className="ess-detail-page profile-workflow"><div className="employee-titlebar"><div>
-    <p className="eyebrow">HCGA</p><h1>Verifikasi Profil Karyawan</h1><p>Periksa data yang dikirim karyawan.</p></div></div>
+  return <section className={embedded ? "persetujuan-section persetujuan-profile-reviews profile-workflow" : "ess-detail-page profile-workflow"}>{embedded
+    ? <header className="persetujuan-section-header"><div><p className="eyebrow">HCGA</p><h2>Verifikasi Profil Karyawan</h2><p>Periksa data yang dikirim karyawan.</p></div></header>
+    : <div className="employee-titlebar"><div>
+    <p className="eyebrow">HCGA</p><h1>Verifikasi Profil Karyawan</h1><p>Periksa data yang dikirim karyawan.</p></div></div>}
     {message && <div className="request-feedback" role="status">{message}</div>}
     <div className="approval-list">{items.length === 0 ? <div className="ess-empty">Belum ada profil menunggu verifikasi.</div> : items.map(row =>
       <article className="approval-card" key={row.employee_id}><div className="approval-main"><b>{row.employee_no} · {row.full_name}</b>

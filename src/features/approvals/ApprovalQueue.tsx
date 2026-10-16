@@ -4,10 +4,12 @@ import { getRequests, decideRequest, requestDetail } from "../../lib/api/request
 import { getLeaveSummary, getLeaveRequests, decideLeave, leaveDetail } from "../../lib/api/leave.ts";
 import type { AuthApiError, OperationRequest } from "../../lib/api/client.ts";
 import { standaloneAuthClient } from "../../lib/api/apiClient.ts";
-import { RequestList } from "../../components/RequestList.ts";
 import { jakartaDate } from "../../lib/operations.ts";
 import { useWorkflow } from "../../hooks/useWorkflow.ts";
 import { ProfileReviewWorkspace } from "../profile/ProfileWorkflow";
+import { EmptyState, PageHeader, StatusPill } from "../../components/ui";
+import { ApprovalRequestDetail, ApprovalRequestList } from "./ApprovalRequestList";
+import "./approvals.css";
 
 // V17.37 "Persetujuan" (LegacyHome.tsx:8187-8333): one approval queue with the
 // workflow summary, the leave decisions of direct reports, the service inbox
@@ -32,24 +34,30 @@ export function ApprovalQueue({ employeeLinked, reviewer, hcga, onAuthError }: {
   const requests = state.data?.requests ?? [], leave = state.data?.leave ?? [];
   const waiting = requests.filter(request => request.status === "submitted" || request.status === "in_review").length + (state.data?.submittedProfiles ?? 0);
   const actionableLeave = leave.filter(request => request.can_decide);
-  return <section className="workflow-page approval-queue">
-    <div className="employee-titlebar"><div><p className="eyebrow">WORKFLOW · TAHAP 1</p><h1>Antrean Persetujuan</h1>
-      <p>Keputusan terpusat dengan status dan jejak proses yang jelas.</p></div></div>
-    <div className="workflow-summary">
+  // U5: one heading per section, readable cards and dialogs from the shared Modal.
+  // What is shown, the counts and every decision call are unchanged.
+  return <section className="workflow-page approval-queue persetujuan-page">
+    <PageHeader eyebrow="WORKFLOW · TAHAP 1" title="Antrean Persetujuan" subtitle="Keputusan terpusat dengan status dan jejak proses yang jelas." />
+    <div className="workflow-summary persetujuan-summary">
       <article><span>Menunggu keputusan</span><strong>{waiting}</strong></article>
       <article><span>Disetujui</span><strong>{requests.filter(request => request.status === "approved").length}</strong></article>
       <article><span>Ditolak</span><strong>{requests.filter(request => request.status === "rejected").length}</strong></article>
     </div>
     {state.error && <div className="request-feedback" role="alert">{state.error}</div>}
-    {actionableLeave.length > 0 && <section className="leave-approval-section">
-      <div className="section-heading compact"><div><p className="eyebrow">KEPUTUSAN ANDA</p><h2>Cuti & izin bawahan</h2></div><span>{actionableLeave.length} menunggu</span></div>
-      <RequestList title="Cuti & izin bawahan" items={actionableLeave} busy={state.busy} onDetail={showLeave}
+    {actionableLeave.length > 0 && <section className="persetujuan-section" aria-labelledby="persetujuan-leave-heading">
+      <header className="persetujuan-section-header"><div><p className="eyebrow">KEPUTUSAN ANDA</p><h2 id="persetujuan-leave-heading">Cuti & izin bawahan</h2></div>
+        <StatusPill tone="warning">{actionableLeave.length} menunggu</StatusPill></header>
+      <ApprovalRequestList label="Cuti & izin bawahan" items={actionableLeave} busy={state.busy} error={state.error} onDetail={showLeave}
         onDecide={(id, action, body) => state.run(() => decideLeave(id, action, body))} />
     </section>}
-    {reviewer && <RequestList title="Inbox Layanan HCGA" items={requests} busy={state.busy} onDetail={showRequest}
-      onDecide={(id, action, body) => state.run(() => decideRequest(id, action, body))} />}
-    {selected && <RequestList title="Detail Pengajuan" items={[selected]} busy={state.busy} onDetail={() => setSelected(null)} />}
-    {hcga && <ProfileReviewWorkspace />}
-    {!state.busy && !actionableLeave.length && !requests.length && !hcga && <div className="empty-state"><b>Tidak ada antrean persetujuan</b><span>Pengajuan yang memerlukan keputusan Anda akan muncul di sini.</span></div>}
+    {reviewer && <section className="persetujuan-section" aria-labelledby="persetujuan-inbox-heading">
+      <header className="persetujuan-section-header"><div><h2 id="persetujuan-inbox-heading">Inbox Layanan HCGA</h2></div></header>
+      <ApprovalRequestList label="Inbox Layanan HCGA" items={requests} busy={state.busy} error={state.error} onDetail={showRequest}
+        onDecide={(id, action, body) => state.run(() => decideRequest(id, action, body))} />
+    </section>}
+    {selected && <ApprovalRequestDetail request={selected} busy={state.busy} onClose={() => setSelected(null)} />}
+    {hcga && <ProfileReviewWorkspace embedded />}
+    {!state.busy && !actionableLeave.length && !requests.length && !hcga && <EmptyState title="Tidak ada antrean persetujuan"
+      description="Pengajuan yang memerlukan keputusan Anda akan muncul di sini." />}
   </section>;
 }

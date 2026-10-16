@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { adminPortalActive, canSwitchPortal, effectivePortal, portalItems, portalSwitchLabel } from '../src/layouts/navigation/portalMode.ts';
 import { addressProgress, profileCompletion, profileSubmitBannerVisible } from '../src/features/profile/profileCompletion.ts';
 import { APP_TITLE, documentTitle } from '../src/layouts/navigation/screenTitle.ts';
+import { approvalStatus } from '../src/features/approvals/approvalStatus.ts';
 
 const menu = [['landing', 'Beranda'], ['profile', 'Profil Saya'], ['directory', 'Karyawan'], ['attendanceAdmin', 'Absensi'], ['attendance', 'Absensi Saya'],
   ['leave', 'Cuti / Izin'], ['requests', 'Layanan Saya'], ['approvals', 'Persetujuan'], ['payroll', 'Payroll'], ['payslip', 'Slip Gaji'], ['payrollReport', 'Laporan Payroll'],
@@ -170,4 +171,53 @@ test('U3 header and navigation CSS: shared values as variables, no ineffective r
   assert.match(first('.app-shell'), /min-height: 100vh;/, 'fallback for 100dvh');
   // Rules for markup that no longer exists.
   assert.doesNotMatch(readFileSync('src/styles/standalone-auth.css', 'utf8'), /standalone-mobile-|standalone-legacy-/);
+});
+
+test('U5 Persetujuan status labels are display-only', () => {
+  assert.deepEqual(approvalStatus('submitted'), { label: 'Menunggu', tone: 'warning' });
+  assert.deepEqual(approvalStatus('in_review'), { label: 'Diproses', tone: 'info' });
+  assert.deepEqual(approvalStatus('approved'), { label: 'Disetujui', tone: 'success' });
+  assert.deepEqual(approvalStatus('rejected'), { label: 'Ditolak', tone: 'danger' });
+  assert.deepEqual(approvalStatus('cancelled'), { label: 'Dibatalkan', tone: 'neutral' });
+  assert.deepEqual(approvalStatus('something_new'), { label: 'something_new', tone: 'neutral' }, 'unknown codes stay visible as-is');
+  const list = readFileSync('src/features/approvals/ApprovalRequestList.tsx', 'utf8');
+  assert.match(list, /data-status=\{request\.status\}/, 'the raw status stays on the element');
+});
+
+test('U5 Persetujuan keeps its data, decisions and conditions', () => {
+  const queue = readFileSync('src/features/approvals/ApprovalQueue.tsx', 'utf8');
+  assert.doesNotMatch(queue, /RequestList\.ts/, 'Persetujuan has its own list');
+  for (const call of ['getRequests(true)', 'getLeaveRequests(true)', '"/api/profile-reviews"', 'leaveDetail(id, true)', 'requestDetail(id, true)',
+    'state.run(() => decideLeave(id, action, body))', 'state.run(() => decideRequest(id, action, body))']) assert.ok(queue.includes(call), call);
+  for (const condition of ['actionableLeave.length > 0 &&', '{reviewer && <section', '{selected && <ApprovalRequestDetail', '{hcga && <ProfileReviewWorkspace embedded />}',
+    '!state.busy && !actionableLeave.length && !requests.length && !hcga &&']) assert.ok(queue.includes(condition), condition);
+  assert.match(queue, /<PageHeader eyebrow="WORKFLOW · TAHAP 1" title="Antrean Persetujuan"/);
+  const list = readFileSync('src/features/approvals/ApprovalRequestList.tsx', 'utf8');
+  // Same decision payload as the shared RequestList: the form fields via formValues.
+  assert.match(list, /const values = formValues\(event\);/);
+  assert.match(list, /onDecide\(request\.id, action, \{ note: values\.note, takeover_reason: values\.takeover_reason \}\)\s*\.then\(\(ok\) => \{ if \(ok\) onClose\(\); \}\)/);
+  assert.match(list, /<textarea ref=\{noteRef\} name="note" maxLength=\{5000\} \/>/);
+  assert.match(list, /\{request\.takeover_required && <label>Alasan ambil alih HCGA<textarea name="takeover_reason" required maxLength=\{5000\} \/><\/label>\}/);
+  assert.match(list, /onDecide=\{request\.can_decide \?/, 'decision buttons only where the API allows a decision');
+  // A typed note: Escape, backdrop and the close button are guarded by the Modal; Batal asks too.
+  assert.match(list, /closeOnEscape closeOnBackdrop dirty=\{dirty\} onCloseBlocked=\{\(\) => setConfirmDiscard\(true\)\}/);
+  assert.match(list, /const requestClose = \(\) => \{ if \(dirty\) setConfirmDiscard\(true\); else onClose\(\); \};/);
+  assert.match(list, /onClick=\{requestClose\}>Batal</);
+  assert.match(list, /title="Buang catatan keputusan\?"/);
+  assert.match(list, /\{attempted && error && <p role="alert"/, 'decision errors inside the dialog');
+  // The shared RequestList used by Absensi, Cuti / Izin and Layanan Saya is unchanged.
+  const shared = readFileSync('src/components/RequestList.ts', 'utf8');
+  assert.match(shared, /onMouseDown: \(\) => setDecision\(null\)/);
+  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, request\.status\)/);
+});
+
+test('U5 Persetujuan styles stay on Persetujuan', () => {
+  const css = readFileSync('src/features/approvals/approvals.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const selectors = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith('@'))
+    .flatMap((s) => s.split(/,(?![^(]*\))/).map((part) => part.trim()));
+  const outside = selectors.filter((s) => !/^(\.persetujuan-|\.ass-ui-button\.persetujuan-reject|\.ass-ui-modal\.persetujuan-dialog)/.test(s));
+  assert.deepEqual(outside, []);
+  const profile = readFileSync('src/features/profile/ProfileWorkflow.tsx', 'utf8');
+  assert.match(profile, /export function ProfileReviewWorkspace\(\{ embedded = false \}/);
+  assert.match(profile, /: <div className="employee-titlebar"><div>\s*<p className="eyebrow">HCGA<\/p><h1>Verifikasi Profil Karyawan<\/h1>/, 'the stand-alone page keeps its heading');
 });

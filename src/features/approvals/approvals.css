@@ -1,0 +1,63 @@
+/* Persetujuan (UI stabilization U5). Every rule is scoped to this screen
+   (.persetujuan-*) or to its dialogs (.persetujuan-dialog, portaled by the
+   shared Modal), so no other screen changes. */
+.persetujuan-page { display: grid; gap: 18px; }
+.persetujuan-page .ass-ui-page-header h1 { font-size: 20px; letter-spacing: -0.3px; }
+.persetujuan-page .ass-ui-page-eyebrow { letter-spacing: .12em; }
+.persetujuan-page .ass-ui-page-subtitle { font-size: 13px; }
+.persetujuan-page .workflow-summary.persetujuan-summary { margin: 0; }
+.persetujuan-summary span { font-size: 12px; }
+.persetujuan-page .ass-ui-status-pill { font-size: 12px; }
+
+.persetujuan-section { display: grid; gap: 14px; padding: 20px 22px; border: 1px solid #e1e6ed; border-radius: 18px; background: #fff; }
+.persetujuan-section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.persetujuan-section-header .eyebrow { margin: 0 0 4px; font-size: 11px; }
+.persetujuan-section-header h2 { margin: 0; color: #17263b; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.persetujuan-section-header p:not(.eyebrow) { margin: 4px 0 0; color: #5f6d82; font-size: 13px; }
+
+.persetujuan-list { display: grid; gap: 12px; }
+.persetujuan-list-empty { margin: 0; padding: 18px; border: 1px dashed #d9dde4; border-radius: 12px; color: #5f6d82; font-size: 13px; text-align: center; }
+.persetujuan-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; padding: 16px 18px; border: 1px solid #e0e6ef; border-radius: 14px; background: #fff; }
+.persetujuan-card-status { padding-top: 1px; }
+.persetujuan-card-body { display: grid; gap: 4px; min-width: 0; }
+.persetujuan-card-body strong { color: #17263b; font-size: 14px; line-height: 1.35; }
+.persetujuan-card-meta { color: #5f6d82; font-size: 12px; }
+.persetujuan-card-body p { margin: 2px 0 0; color: #3d4b5f; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.persetujuan-card-body details { margin-top: 4px; color: #5f6d82; font-size: 12px; }
+.persetujuan-card-body summary { cursor: pointer; color: #29364a; font-weight: 700; }
+.persetujuan-card-body details p { color: #5f6d82; font-size: 12px; }
+.persetujuan-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.persetujuan-actions .ass-ui-button,
+.persetujuan-dialog .ass-ui-modal-actions .ass-ui-button { min-height: 40px; font-size: 13px; white-space: nowrap; }
+.ass-ui-button.persetujuan-reject { border-color: #e3a19c; background: #fff; color: #b3261e; }
+
+/* Verifikasi Profil inside Persetujuan: same fields and actions, readable sizes. */
+.persetujuan-profile-reviews .approval-card { padding: 16px 18px; }
+.persetujuan-profile-reviews .approval-main b { font-size: 14px; }
+.persetujuan-profile-reviews .approval-main p { font-size: 13px; }
+.persetujuan-profile-reviews .profile-review-data span { font-size: 11px; }
+.persetujuan-profile-reviews .profile-review-data strong { font-size: 13px; }
+.persetujuan-profile-reviews label { font-size: 12px; }
+.persetujuan-profile-reviews label input,
+.persetujuan-profile-reviews label textarea { min-height: 40px; font-size: 13px; }
+.persetujuan-profile-reviews .profile-review-actions button { min-height: 40px; padding: 9px 14px; font-size: 12px; }
+.persetujuan-profile-reviews .ess-empty { padding: 18px; font-size: 13px; }
+
+/* Dialogs: the shared Modal layer sits above the header, the bottom menu and the chat. */
+.ass-ui-modal.persetujuan-dialog { width: min(560px, 100%); }
+.persetujuan-decision-form { display: grid; gap: 14px; }
+.persetujuan-decision-form label { display: grid; gap: 7px; color: #29364a; font-size: 12px; font-weight: 800; }
+.persetujuan-decision-form textarea { box-sizing: border-box; width: 100%; min-height: 110px; padding: 11px 12px; border: 1px solid #d6dde7; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 400; line-height: 1.5; resize: vertical; }
+.persetujuan-decision-form textarea:focus { border-color: #ef1d2f; outline: 0; box-shadow: 0 0 0 3px rgba(239, 29, 47, .12); }
+.persetujuan-dialog-summary { margin: 0; padding: 12px 14px; border-radius: 10px; background: #f5f7fa; color: #29364a; font-size: 13px; overflow-wrap: anywhere; }
+.persetujuan-dialog-error { margin: 0; padding: 11px 13px; border: 1px solid #f0aaaa; border-radius: 10px; background: #fdeaea; color: #8a1f1f; font-size: 13px; font-weight: 700; }
+.persetujuan-detail .persetujuan-card { padding: 0; border: 0; }
+
+@media (max-width: 600px) {
+  .persetujuan-section { padding: 16px 14px; }
+  .persetujuan-section-header { align-items: flex-start; flex-direction: column; }
+  .persetujuan-card { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .persetujuan-actions .ass-ui-button { flex: 1 1 calc(50% - 4px); }
+  .persetujuan-actions .ass-ui-button:first-child { flex-basis: 100%; }
+  .persetujuan-dialog .ass-ui-modal-actions .ass-ui-button { flex: 1 1 calc(50% - 4px); }
+}
