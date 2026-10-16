@@ -500,27 +500,28 @@ function TrainingEss() {
   if (loading) return <section className="fleet-module"><p>Memuat Pelatihan &amp; Pengembangan…</p></section>;
 
   return (
-    <section className="fleet-module ovm-module">
-      <div className="employee-titlebar">
-        <div>
-          <p className="eyebrow">PELATIHAN &amp; PENGEMBANGAN</p>
-          <h1>Training &amp; Materi</h1>
-          <p>Lihat jadwal training dan unduh materi yang tersedia untuk Anda.</p>
+    <section className="fleet-module ovm-module training-ess">
+      <div className="training-page-head">
+        <div className="employee-titlebar">
+          <div>
+            <p className="eyebrow">PELATIHAN &amp; PENGEMBANGAN</p>
+            <h1>Training &amp; Materi</h1>
+            <p>Lihat jadwal training dan unduh materi yang tersedia untuk Anda.</p>
+          </div>
         </div>
+        <nav className="icon-tabs" aria-label="Bagian Pelatihan & Pengembangan">
+          <button type="button" aria-label="Kalender" className={`icon-tab${tab === "kalender" ? " active" : ""}`} onClick={() => setTab("kalender")}>
+            <span className="icon-tab-circle amber" aria-hidden="true">📅</span>
+            <span className="icon-tab-tooltip">Kalender · {workspace?.sessions.length || 0}</span>
+          </button>
+          <button type="button" aria-label="Riwayat Saya" className={`icon-tab${tab === "riwayat" ? " active" : ""}`} onClick={() => setTab("riwayat")}>
+            <span className="icon-tab-circle green" aria-hidden="true">🗂️</span>
+            <span className="icon-tab-tooltip">Riwayat Saya · {workspace?.history.length || 0}</span>
+          </button>
+        </nav>
       </div>
 
       {message && <div className="fleet-message"><span>{message}</span><button type="button" onClick={() => setMessage("")} aria-label="Tutup">×</button></div>}
-
-      <nav className="icon-tabs" aria-label="Bagian Pelatihan & Pengembangan">
-        <button type="button" aria-label="Kalender" className={`icon-tab${tab === "kalender" ? " active" : ""}`} onClick={() => setTab("kalender")}>
-          <span className="icon-tab-circle amber" aria-hidden="true">📅</span>
-          <span className="icon-tab-tooltip">Kalender · {workspace?.sessions.length || 0}</span>
-        </button>
-        <button type="button" aria-label="Riwayat Saya" className={`icon-tab${tab === "riwayat" ? " active" : ""}`} onClick={() => setTab("riwayat")}>
-          <span className="icon-tab-circle green" aria-hidden="true">🗂️</span>
-          <span className="icon-tab-tooltip">Riwayat Saya · {workspace?.history.length || 0}</span>
-        </button>
-      </nav>
 
       {tab === "kalender" ? (
         <div className="training-session-list">

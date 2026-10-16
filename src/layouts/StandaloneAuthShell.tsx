@@ -263,7 +263,9 @@ export default function StandaloneAuthShell() {
       settingsScreen={visibleItems.some(([item]) => item === "settings") ? "settings" : visibleItems.some(([item]) => item === "accounts") ? "accounts" : caps?.employee_linked ? "settings" : null}
       badges={notificationCenter.badges} portalSwitch={switchable ? { label: portalSwitchLabel(portalMode), onSwitch: switchPortal } : null} />
     <section className="content standalone-v17-content">
-      {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>←</button></span></div>}
+      {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg><span>Kembali</span>
+      </button></span></div>}
       {screen === "landing" && <StandaloneDashboard user={user} profile={profile} reviewer={adminPortal} director={Boolean(caps?.director)} items={visibleItems} summary={dashboardSummary} loading={profileLoading} error={profileError} onRetry={() => void loadProfile()} onNavigate={(item) => navigate(item as Screen)}
         onReload={reloadDashboard} onBirthdayWish={employeePortal && user.employee_id ? () => chatRef.current?.open() : undefined} />}
       {screen === "profile" && (profile ? <ProfileWorkflow profile={profile} onReload={loadProfile} /> : <div className="ess-loading">{profileLoading ? "Memuat profil…" : profileError || "Profil belum tersedia."}</div>)}

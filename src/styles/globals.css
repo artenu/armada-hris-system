@@ -3241,8 +3241,8 @@ h1 {
 .ess-profile-state span { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
 .ess-profile-state strong { font-size:17px; line-height:1.35; }
 .ess-profile-state button { align-self:flex-start; margin-top:6px; padding:9px 13px; border:0; border-radius:9px; color:#15334b; background:#fff; font-weight:800; cursor:pointer; }
-.ess-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-.ess-summary-grid > button,.ess-summary-grid > article { display:grid; gap:7px; min-height:132px; padding:19px; border:1px solid #e0e6ef; border-radius:17px; text-align:left; color:#172b47; background:#fff; box-shadow:0 8px 24px rgba(15,35,65,.05); }
+.ess-summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.ess-summary-grid > button,.ess-summary-grid > article { display:grid; align-content:start; gap:7px; min-width:0; min-height:132px; padding:19px; border:1px solid #e0e6ef; border-radius:17px; text-align:left; color:#172b47; background:#fff; box-shadow:0 8px 24px rgba(15,35,65,.05); }
 .ess-summary-grid > button { cursor:pointer; }
 .ess-summary-grid > button:hover { transform:translateY(-2px); border-color:#aebdd1; }
 .ess-summary-grid span { color:#6a788d; font-size:12px; font-weight:700; }
@@ -3258,12 +3258,16 @@ h1 {
 .attendance-summary-inline article:first-child { color:#fff; border-color:#183653; background:linear-gradient(135deg,#142b47,#1d6657); }
 .attendance-summary-inline article:first-child span { color:rgba(255,255,255,.8); }
 .attendance-summary-inline strong { font-size:20px!important; }
-.ess-main-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:16px; }
+.ess-main-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; }
 .ess-main-grid > article,.ess-payroll-card { padding:22px; border:1px solid #e0e6ef; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(15,35,65,.05); }
+.ess-main-grid > article { display:flex; min-width:0; min-height:194px; flex-direction:column; }
+.ess-main-grid > article > .outline-action { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; min-height:38px; margin-top:auto; padding:9px 15px; border:1px solid #ef233c; border-radius:10px; color:#d7192b; background:#fff; font-size:11px; font-weight:800; line-height:1; white-space:nowrap; transition:background-color .15s ease,color .15s ease,box-shadow .15s ease; }
+.ess-main-grid > article > .outline-action:hover { color:#fff; background:#ef233c; box-shadow:0 7px 16px rgba(239,35,60,.18); }
+.ess-main-grid > article > .outline-action:focus-visible { outline:3px solid rgba(239,35,60,.18); outline-offset:2px; }
 .ess-main-grid h2 { margin:5px 0 18px; }
 .ess-attendance-line { display:grid; grid-template-columns:1fr repeat(3,auto); gap:12px; align-items:center; margin-bottom:18px; padding:15px; border-radius:13px; background:#f5f8fb; }
 .ess-attendance-line span,.ess-attendance-line em { font-size:12px; font-style:normal; color:#5f6d82; }
-.ess-request-card > div { display:grid; grid-template-columns:100px 1fr auto; gap:10px; align-items:center; padding:11px 0; border-bottom:1px solid #edf0f4; }
+.ess-request-card > div { display:grid; grid-template-columns:minmax(90px,100px) minmax(0,1fr) auto; gap:10px; align-items:center; padding:11px 0; border-bottom:1px solid #edf0f4; }
 .ess-request-card > div span { color:#6b788a; font-size:11px; }
 .ess-submit-banner { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:20px 22px; border:1px solid #dce5ef; border-radius:18px; background:#f6f9fc; }
 .ess-submit-banner div { display:grid; gap:5px; }
@@ -3492,6 +3496,7 @@ h1 {
   .ess-attendance-line { grid-template-columns:1fr 1fr; }
   .ess-request-card > div { grid-template-columns:1fr auto; }
   .ess-request-card > div span { grid-column:1/-1; }
+  .ess-main-grid > article > .outline-action { width:100%; }
   .ess-submit-banner { align-items:stretch; flex-direction:column; }
   .ess-submit-banner button { width:100%; }
   .account-toolbar,.profile-review-inputs { grid-template-columns:1fr; flex-direction:column; }
@@ -3665,6 +3670,8 @@ body {
 }
 
 /* V14.46 — shortcut dashboard dapat dipasang dan dilepas. */
+.dashboard-shortcuts { --shortcut-columns: 4; }
+.dashboard-shortcuts.employee { --shortcut-columns: 3; }
 .dashboard-shortcuts .shortcut-heading {
   display: flex !important;
   grid-template-columns: none !important;
@@ -3689,7 +3696,7 @@ body {
 }
 .dashboard-shortcuts .shortcut-grid {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(var(--shortcut-columns),minmax(0,1fr));
   gap: 10px;
   margin-top: 14px;
 }
@@ -3946,6 +3953,558 @@ body {
 .profile-dropdown .logout-menu{margin-top:4px;border-top:1px solid #edf0f4;color:#d71e30}
 .profile-dropdown .logout-menu svg{color:#d71e30}
 .system-signature{display:block;margin-top:7px;color:#8c98a8;font-size:8px;letter-spacing:.04em}
+
+/* Header depth and interaction polish. */
+.brand-line {
+  background: linear-gradient(90deg,#c81020 0%,#ef233c 45%,#ff5a64 72%,#d4142a 100%);
+  box-shadow: 0 1px 8px rgba(212,20,42,.28);
+}
+.topbar {
+  border-bottom-color: #e4e9f0;
+  background:
+    radial-gradient(circle at 10% -80%,rgba(239,35,60,.11),transparent 31%),
+    linear-gradient(105deg,#fff 0%,#fff 68%,#fff9fa 100%);
+  box-shadow: 0 8px 28px rgba(20,35,58,.08);
+}
+.topbar .brand {
+  position: relative;
+  padding-right: clamp(8px,1vw,16px);
+}
+.topbar .brand::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(transparent,#dfe4eb,transparent);
+}
+.topbar .brand img {
+  border: 2px solid #fff;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(203,22,39,.16),0 0 0 1px rgba(216,28,46,.08);
+  transition: transform .2s ease,box-shadow .2s ease;
+}
+.topbar .brand:hover img {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(203,22,39,.22),0 0 0 1px rgba(216,28,46,.12);
+}
+.topbar > nav {
+  justify-content: center;
+  gap: clamp(3px,.5vw,10px);
+}
+.topbar > nav > button,
+.topbar > nav > .nav-group > button {
+  position: relative;
+  align-self: center;
+  height: 42px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 12px;
+  transition: color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.topbar > nav > button:hover,
+.topbar > nav > .nav-group > button:hover {
+  color: #26364c;
+  background: rgba(242,245,249,.88);
+  box-shadow: inset 0 0 0 1px rgba(214,221,231,.72),0 5px 14px rgba(22,38,61,.06);
+  transform: translateY(-1px);
+}
+.topbar > nav > button.active,
+.topbar > nav > .nav-group > button.active {
+  color: #d7192b;
+  background: linear-gradient(135deg,#fff7f8,#ffedf0);
+  box-shadow: inset 0 0 0 1px rgba(239,35,60,.12),0 7px 18px rgba(239,35,60,.09);
+}
+.topbar > nav > button.active::after,
+.topbar > nav > .nav-group > button.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 22px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#ef233c,#ff5b67);
+  box-shadow: 0 2px 7px rgba(239,35,60,.3);
+  transform: translateX(-50%);
+}
+.topbar .nav-group-caret {
+  transition: transform .18s ease,opacity .18s ease;
+}
+.topbar .nav-group > button[aria-expanded="true"] .nav-group-caret {
+  opacity: 1;
+  transform: rotate(225deg) translate(-1px,-1px);
+}
+.topbar .nav-group-panel {
+  border-color: rgba(218,225,234,.94);
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 22px 60px rgba(17,35,61,.18),0 2px 8px rgba(17,35,61,.06);
+  backdrop-filter: blur(14px);
+  animation: header-menu-in .16s ease-out;
+}
+.topbar .nav-group-panel button {
+  transition: color .15s ease,background-color .15s ease,transform .15s ease;
+}
+.topbar .nav-group-panel button:hover {
+  color: #d7192b;
+  background: linear-gradient(90deg,#fff0f2,#fff8f9);
+  transform: translateX(2px);
+}
+.topbar .nav-badge {
+  background: linear-gradient(135deg,#ff3148,#dc1329);
+  box-shadow: 0 0 0 3px rgba(239,29,47,.1),0 4px 10px rgba(220,19,41,.22);
+}
+.topbar .user-area {
+  padding-left: 4px;
+}
+.topbar .header-icon-button {
+  border-color: #dce3ec;
+  background: linear-gradient(145deg,#fff,#f7f9fc);
+  box-shadow: 0 5px 15px rgba(17,35,61,.07),inset 0 1px 0 #fff;
+}
+.topbar .header-icon-button:hover {
+  border-color: #f2a3aa;
+  background: linear-gradient(145deg,#fff8f9,#ffecef);
+  box-shadow: 0 8px 20px rgba(220,19,41,.12);
+}
+.topbar .profile-menu-trigger {
+  border-color: #e3e8ef;
+  background: linear-gradient(145deg,#fff,#f6f8fb);
+  box-shadow: 0 5px 15px rgba(17,35,61,.06),inset 0 1px 0 #fff;
+}
+.topbar .profile-menu-trigger:hover,
+.topbar .profile-menu-trigger[aria-expanded="true"] {
+  border-color: #f2a3aa;
+  color: #d7192b;
+  background: linear-gradient(145deg,#fff8f9,#ffecef);
+  box-shadow: 0 8px 20px rgba(220,19,41,.1);
+}
+.topbar .profile-menu-trigger .avatar {
+  border: 2px solid #fff;
+  background: linear-gradient(145deg,#fff1f3,#ffdfe3);
+  box-shadow: 0 4px 11px rgba(201,25,43,.14);
+}
+.topbar .profile-dropdown {
+  border-color: rgba(218,225,234,.95);
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 24px 64px rgba(17,35,61,.2),0 3px 10px rgba(17,35,61,.06);
+  backdrop-filter: blur(14px);
+  animation: header-menu-in .16s ease-out;
+}
+@keyframes header-menu-in {
+  from { opacity: 0; transform: translateY(-5px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar *,
+  .topbar *::before,
+  .topbar *::after { animation: none!important; transition: none!important; }
+}
+@media (max-width:1250px) {
+  .topbar .brand { padding-right: 0; }
+  .topbar .brand::after { display: none; }
+}
+
+/* Compact service page heading: keep its action with the title. */
+.standalone-services {
+  display: grid;
+  gap: 14px;
+}
+.standalone-services > .employee-titlebar {
+  align-items: flex-end;
+}
+.standalone-services > .employee-titlebar h1 {
+  margin-bottom: 0;
+}
+.standalone-services > .employee-titlebar .outline-action {
+  min-height: 40px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.standalone-services > .ess-layout {
+  margin-top: 0;
+}
+@media (max-width:600px) {
+  .standalone-services > .employee-titlebar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .standalone-services > .employee-titlebar .outline-action {
+    width: 100%;
+  }
+}
+@media (max-width:720px) {
+  .topbar > nav {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+}
+
+/* Layanan Saya: content driven cards without nested fixed scroll areas. */
+.standalone-services .ess-layout {
+  grid-template-columns: minmax(300px,.78fr) minmax(0,1.22fr);
+  align-items: start;
+  gap: 18px;
+}
+.standalone-services .ess-layout > .service-catalog {
+  grid-column: 1;
+  grid-row: 1;
+}
+.standalone-services .ess-layout > .standalone-leave,
+.standalone-services .ess-layout > .standalone-attendance-workflow,
+.standalone-services .ess-layout > .request-form {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.standalone-services .ess-layout > .service-history {
+  grid-column: 1;
+  grid-row: 2;
+}
+.standalone-services .ess-layout > .service-catalog,
+.standalone-services .ess-layout > .service-history,
+.standalone-services .ess-layout > .my-requests.service-history,
+.standalone-services .ess-layout .standalone-leave > .request-form,
+.standalone-services .ess-layout .standalone-leave > .service-history {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.standalone-services .ess-layout > .service-catalog,
+.standalone-services .ess-layout > .service-history,
+.standalone-services .ess-layout .standalone-leave > .request-form,
+.standalone-services .ess-layout .standalone-leave > .service-history {
+  border-color: #dfe5ed;
+  border-radius: 18px;
+  box-shadow: 0 9px 26px rgba(18,35,58,.055);
+}
+.standalone-services .ess-layout > .service-catalog {
+  padding: 20px;
+}
+.standalone-services .service-catalog > h2,
+.standalone-services .standalone-request-heading h2 {
+  margin: 0 0 14px;
+}
+.standalone-services .standalone-leave {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  align-content: start;
+}
+.standalone-services .standalone-leave > [role="status"],
+.standalone-services .standalone-leave > [role="alert"] {
+  margin: 0;
+}
+.standalone-services .standalone-leave > .leave-balance-card {
+  min-height: 118px;
+  margin: 0;
+  padding: 20px 22px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(23,38,59,.14);
+}
+.standalone-services .standalone-leave > .request-form,
+.standalone-services .standalone-leave > .service-history {
+  margin: 0;
+  padding: 20px 22px;
+}
+.standalone-services .standalone-leave > .request-form h2 {
+  margin-top: 0;
+}
+.standalone-services .ess-layout > .service-history {
+  margin: 0;
+  padding: 20px 22px;
+}
+.standalone-services .service-history > article:last-child {
+  border-bottom: 0;
+}
+@media (max-width:900px) {
+  .standalone-services .ess-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .standalone-services .ess-layout > .service-catalog,
+  .standalone-services .ess-layout > .standalone-leave,
+  .standalone-services .ess-layout > .standalone-attendance-workflow,
+  .standalone-services .ess-layout > .request-form,
+  .standalone-services .ess-layout > .service-history {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Clear, compact back navigation used by standalone screens. */
+.context-backbar {
+  margin-bottom: 10px;
+}
+.context-backbar .icon-only-btn {
+  width: auto;
+  min-width: 0;
+  height: 38px;
+  gap: 8px;
+  padding: 0 13px 0 11px;
+  border-color: #dce3ec;
+  border-radius: 11px;
+  color: #35445a;
+  background: linear-gradient(145deg,#fff,#f7f9fc);
+  box-shadow: 0 5px 14px rgba(17,35,61,.065),inset 0 1px 0 #fff;
+  font-size: 11px;
+  font-weight: 800;
+  transition: color .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.context-backbar .icon-only-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.context-backbar .icon-only-btn:hover {
+  border-color: #f0a4ab;
+  color: #d7192b;
+  background: linear-gradient(145deg,#fff8f9,#ffeef0);
+  box-shadow: 0 7px 18px rgba(215,25,43,.11);
+  transform: translateY(-1px);
+}
+.context-backbar .icon-only-btn:focus-visible {
+  outline: 3px solid rgba(239,35,60,.16);
+  outline-offset: 2px;
+}
+
+/* Compact employee training heading and tabs. */
+.training-ess {
+  gap: 12px;
+  padding-top: 0;
+}
+.training-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4px 2px 12px;
+  border-bottom: 1px solid #e7ebf1;
+}
+.training-page-head .employee-titlebar {
+  min-width: 0;
+}
+.training-page-head .employee-titlebar h1 {
+  margin: 0;
+}
+.training-page-head .icon-tabs {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+.training-ess > .training-session-list {
+  margin-top: 0;
+}
+.standalone-v17-content:has(> .training-ess) > .context-backbar {
+  margin-bottom: 4px;
+}
+@media (max-width:700px) {
+  .training-page-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .training-page-head .icon-tabs {
+    width: 100%;
+  }
+}
+
+/* Super Admin account directory: structured identity and security controls. */
+.accounts-page .account-toolbar {
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+.accounts-page .account-toolbar input,
+.accounts-page .account-toolbar select {
+  min-height: 42px;
+  border: 1px solid #dce3ec;
+  border-radius: 11px;
+  background: #fff;
+  padding: 0 13px;
+}
+.accounts-page .account-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+.accounts-page .account-head {
+  border: 1px solid #e2e7ee;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#f7f9fc,#fff);
+}
+.accounts-page .account-row {
+  display: grid;
+  grid-template-columns: 44px minmax(230px,1.1fr) minmax(230px,.9fr) minmax(360px,1.35fr) minmax(230px,.8fr);
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+  border: 1px solid #e1e7ee;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(18,35,58,.045);
+}
+.accounts-page .account-row:hover {
+  border-color: #d4dce6;
+  box-shadow: 0 10px 28px rgba(18,35,58,.075);
+}
+.accounts-page .account-row > div {
+  min-width: 0;
+  flex: none;
+}
+.accounts-page .account-avatar {
+  width: 44px;
+  height: 44px;
+  align-self: start;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#fff0f2,#ffe2e5);
+  box-shadow: inset 0 0 0 1px rgba(239,35,60,.06);
+  font-size: 11px;
+}
+.accounts-page .account-identity {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.accounts-page .account-identity b {
+  color: #13243a;
+  font-size: 12px;
+}
+.accounts-page .account-identity small {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.accounts-page .account-identity em {
+  width: fit-content;
+  margin-top: 4px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #536176;
+  background: #f0f3f7;
+  font-size: 8px;
+  font-weight: 800;
+}
+.accounts-page .identity-link-controls,
+.accounts-page .account-credential-controls,
+.accounts-page .account-controls {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.accounts-page .unlinked .identity-link-controls {
+  grid-column: 3 / 5;
+}
+.accounts-page .account-controls {
+  grid-column: 5;
+}
+.accounts-page .account-field-label {
+  color: #768398;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.accounts-page .account-control-row,
+.accounts-page .account-email-edit {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: stretch;
+  gap: 7px;
+}
+.accounts-page .account-control-row input,
+.accounts-page .account-control-row select,
+.accounts-page .account-email-edit input,
+.accounts-page .account-access-selects select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid #d8e0e9;
+  border-radius: 9px;
+  background: #fff;
+  padding: 0 10px;
+  font-size: 10px;
+}
+.accounts-page .account-control-row .outline-action,
+.accounts-page .account-email-edit .outline-action,
+.accounts-page .account-reset-password {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.accounts-page .account-credential-controls {
+  min-width: 0;
+}
+.accounts-page .account-reset-password {
+  width: 100%;
+}
+.accounts-page .account-access-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.accounts-page .account-action-feedback {
+  line-height: 1.4;
+}
+@media (max-width:1550px) {
+  .accounts-page .account-row {
+    grid-template-columns: 44px minmax(220px,1fr) minmax(260px,1fr) minmax(230px,.8fr);
+  }
+  .accounts-page .account-identity { grid-column: 2; grid-row: 1; }
+  .accounts-page .identity-link-controls { grid-column: 3; grid-row: 1; }
+  .accounts-page .unlinked .identity-link-controls { grid-column: 3; }
+  .accounts-page .account-controls { grid-column: 4; grid-row: 1; }
+  .accounts-page .account-credential-controls { grid-column: 2 / 5; grid-row: 2; }
+}
+@media (max-width:1100px) {
+  .accounts-page .account-row {
+    grid-template-columns: 44px minmax(0,1fr);
+    align-items: start;
+  }
+  .accounts-page .account-identity,
+  .accounts-page .identity-link-controls,
+  .accounts-page .unlinked .identity-link-controls,
+  .accounts-page .account-credential-controls,
+  .accounts-page .account-controls {
+    grid-column: 2;
+    grid-row: auto;
+    width: 100%;
+  }
+}
+@media (max-width:640px) {
+  .accounts-page .account-row {
+    grid-template-columns: 40px minmax(0,1fr);
+    gap: 12px;
+    padding: 15px;
+  }
+  .accounts-page .account-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .accounts-page .identity-link-controls,
+  .accounts-page .unlinked .identity-link-controls,
+  .accounts-page .account-credential-controls,
+  .accounts-page .account-controls {
+    grid-column: 1 / -1;
+  }
+  .accounts-page .account-control-row,
+  .accounts-page .account-email-edit,
+  .accounts-page .account-access-selects {
+    grid-template-columns: 1fr;
+  }
+}
 @media(max-width:720px){.profile-dropdown{position:fixed;top:70px;right:10px;left:10px;width:auto}.profile-menu-trigger .avatar{width:38px;height:38px}.header-icon-button{width:38px;height:38px}}
 .payroll-report-launcher{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0;padding:24px;border:1px solid #dce3ec;border-radius:20px;background:#fff}
 .payroll-report-launcher h2{margin:5px 0}.payroll-report-launcher>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
@@ -5381,4 +5940,57 @@ button.ovm-fuelbar-seg:not(:disabled){cursor:pointer}
 @media(max-width:640px){
   .testrun-card{padding:20px 18px 24px}
   .testmod-domain-row{grid-template-columns:90px 1fr 26px}
+}
+
+/* Payroll workspace button system */
+.payroll-page{--payroll-action-red:#ed1c24;--payroll-action-red-dark:#c91420;--payroll-action-navy:#172b47;--payroll-action-line:#d7e0eb}
+.payroll-page button{box-sizing:border-box;min-height:42px;border:1px solid var(--payroll-action-red);border-radius:11px;padding:10px 17px;color:#fff;background:linear-gradient(135deg,#f5222d,var(--payroll-action-red));box-shadow:0 7px 16px rgba(237,28,36,.16);font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.01em;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease,color .16s ease}
+.payroll-page button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--payroll-action-red-dark);background:linear-gradient(135deg,#e91b27,var(--payroll-action-red-dark));box-shadow:0 10px 22px rgba(201,20,32,.22)}
+.payroll-page button:active:not(:disabled){transform:translateY(0);box-shadow:0 4px 10px rgba(201,20,32,.18)}
+.payroll-page button:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(237,28,36,.28)}
+.payroll-page button:disabled{border-color:#e1e6ed;color:#98a3b2;background:#f1f4f7;box-shadow:none;cursor:not-allowed;opacity:1}
+.payroll-page .outline-action,.payroll-page .modal-actions>button:first-child{border-color:var(--payroll-action-line);color:var(--payroll-action-navy);background:#fff;box-shadow:0 4px 12px rgba(20,39,66,.07)}
+.payroll-page .outline-action:hover:not(:disabled),.payroll-page .modal-actions>button:first-child:hover:not(:disabled){border-color:#aebccd;color:#10243d;background:#f7f9fc;box-shadow:0 7px 16px rgba(20,39,66,.11)}
+.payroll-page .reject-button{border-color:#f1b8bd;color:#c61727;background:#fff5f6;box-shadow:none}
+.payroll-page .reject-button:hover:not(:disabled){border-color:#e85c68;color:#a9111e;background:#ffe8ea;box-shadow:0 7px 16px rgba(198,23,39,.1)}
+.payroll-page .employee-titlebar .title-actions{display:flex;align-items:center;justify-content:flex-end;align-self:center}
+.payroll-page .employee-titlebar .title-actions .outline-action{min-width:156px;min-height:46px;border-color:#f1aeb4;color:#d51625;background:#fff;box-shadow:0 8px 20px rgba(237,28,36,.1)}
+.payroll-page .employee-titlebar .title-actions .outline-action:hover{border-color:var(--payroll-action-red);color:#fff;background:var(--payroll-action-red)}
+.payroll-page .payroll-settings-grid>.standalone-v17-panel{display:flex;flex-direction:column;gap:16px}
+.payroll-page .payroll-settings-grid>.standalone-v17-panel h2,.payroll-page .payroll-settings-grid>.standalone-v17-panel p{margin:0}
+.payroll-page .payroll-settings-grid>.standalone-v17-panel>.outline-action{align-self:flex-start;min-width:132px}
+.payroll-page .payroll-period-option{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid #e7ecf2}
+.payroll-page .payroll-period-option:last-child{border-bottom:0}
+.payroll-page .payroll-period-option>span{display:grid;gap:5px;color:#172b47;font-weight:750}
+.payroll-page .payroll-period-option small{color:#748197;font-size:11px;font-weight:500;line-height:1.45}
+.payroll-page .payroll-period-option button{min-width:104px}
+.payroll-page .payroll-tabs{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;padding:6px;border:1px solid #dfe5ed;border-radius:14px;background:#fff;overflow-x:auto}
+.payroll-page .payroll-tabs button{min-height:38px;border-color:transparent;color:#637188;background:transparent;box-shadow:none;white-space:nowrap}
+.payroll-page .payroll-tabs button:hover:not(:disabled){transform:none;border-color:#e5e9ef;color:#172b47;background:#f4f7fa;box-shadow:none}
+.payroll-page .payroll-tabs button.active{border-color:var(--payroll-action-navy);color:#fff;background:var(--payroll-action-navy);box-shadow:0 6px 14px rgba(23,43,71,.18)}
+.payroll-page .payroll-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.payroll-page .payroll-actions button{min-width:142px}
+.payroll-page .payroll-roster+button{margin-top:15px}
+.payroll-page .payroll-roster+button+button{margin:15px 0 0 8px}
+.payroll-page .payroll-adjustment button,.payroll-page .payroll-compensation-grid button,.payroll-page .payroll-grant-form button{min-height:44px;align-self:end}
+.payroll-page .payroll-row-actions button{width:100%;min-height:36px;padding:8px 11px;border-radius:9px;font-size:10px}
+.payroll-page .payroll-row-actions .reject-button{color:#c61727;background:#fff5f6}
+.payroll-page .modal-heading>button{display:grid;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-color:#dfe5ec;border-radius:12px;color:#526071;background:#f3f6f9;box-shadow:none;font-size:23px;line-height:1}
+.payroll-page .modal-heading>button:hover:not(:disabled){transform:none;border-color:#f1aeb4;color:#c61727;background:#fff0f1;box-shadow:none}
+.payroll-page .modal-actions{display:flex;justify-content:flex-end;gap:10px}
+.payroll-page .modal-actions>button{min-width:118px}
+.payroll-page .payroll-accountability-attach-card button{min-height:30px;padding:6px 10px;border-radius:8px;font-size:10px}
+.payroll-page .payroll-accountability-attach-remove{width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:0;border-radius:50%;background:rgba(19,34,56,.82);box-shadow:none}
+@media(max-width:700px){
+  .payroll-page .employee-titlebar .title-actions,.payroll-page .employee-titlebar .title-actions .outline-action{width:100%}
+  .payroll-page .payroll-settings-grid>.standalone-v17-panel>.outline-action{width:100%}
+  .payroll-page .payroll-period-option{grid-template-columns:1fr}
+  .payroll-page .payroll-period-option button{width:100%}
+  .payroll-page .payroll-tabs{width:100%}
+  .payroll-page .payroll-tabs button{flex:1}
+  .payroll-page .payroll-actions{display:grid;grid-template-columns:1fr}
+  .payroll-page .payroll-actions button{width:100%}
+  .payroll-page .payroll-roster+button,.payroll-page .payroll-roster+button+button{width:100%;margin:10px 0 0}
+  .payroll-page .modal-actions{display:grid;grid-template-columns:1fr}
+  .payroll-page .modal-actions>button{width:100%}
 }

@@ -10,7 +10,6 @@ const NAV_GROUP_DEFS: { key: string; label: string; items: string[] }[] = [
 const STANDALONE_ITEMS: Record<string, string[]> = {
   sdm: ["Pelatihan Saya", "HCGA Command Center"],
   ops: ["Kehadiran", "Cuti / Izin"],
-  aset: ["Tanda Terima"],
   lain: ["Layanan / Request"],
 };
 

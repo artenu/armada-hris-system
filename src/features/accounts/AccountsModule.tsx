@@ -121,31 +121,31 @@ Pastikan akun ini benar milik ${employee?.employee_no} · ${employee?.full_name}
     </div>
     <div className="account-panel">
       <div className="account-head"><b>{visibleAccounts.length} dari {accounts.length} akun</b><span>Keterhubungan akun menggunakan Employee ID master</span></div>
-      {visibleAccounts.map(account => <article key={account.user_id}>
+      {visibleAccounts.map(account => <article key={account.user_id} className={`account-row ${account.employee_id ? "linked" : "unlinked"}`}>
         <span className="account-avatar">{(account.employee_name || account.full_name).slice(0, 2).toUpperCase()}</span>
-        <div><b>{account.employee_name || account.full_name}</b><small>{account.employee_no || "Belum terhubung"} · {account.email}</small>
+        <div className="account-identity"><b>{account.employee_name || account.full_name}</b><small>{account.employee_no || "Belum terhubung"} · {account.email}</small>
           {account.employee_no && <small>Fingerprint: {account.fingerprint_no || "Belum terhubung"}</small>}
           <em>{account.roles}</em>
           {account.employee_id && account.biodata_work_email && account.email.toLowerCase() !== account.biodata_work_email.toLowerCase() && <small className="account-email-mismatch">Tidak sama dengan email biodata ({account.biodata_work_email})</small>}</div>
         {!account.employee_id ? <div className="identity-link-controls">
-          <select aria-label="Karyawan untuk dihubungkan" value={accountEmployeeLinks[account.user_id] || ""} onChange={e => setAccountEmployeeLinks(current => ({ ...current, [account.user_id]: e.target.value }))}>
+          <small className="account-field-label">Keterhubungan karyawan</small><div className="account-control-row"><select aria-label="Karyawan untuk dihubungkan" value={accountEmployeeLinks[account.user_id] || ""} onChange={e => setAccountEmployeeLinks(current => ({ ...current, [account.user_id]: e.target.value }))}>
             <option value="">Pilih karyawan</option>{employees.filter(employee => employee.status !== "inactive" && !accounts.some(row => row.employee_id === employee.id)).map(employee => <option key={employee.id} value={employee.id}>{employee.employee_no} · {employee.full_name}</option>)}</select>
-          <button className="outline-action" onClick={() => void linkExistingAccount(account.user_id)}>Hubungkan</button></div>
-          : <div className="identity-link-controls"><input aria-label="Nomor fingerprint" value={fingerprintDrafts[account.user_id] ?? account.fingerprint_no ?? ""} onChange={e => setFingerprintDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="No. fingerprint" />
-            <button className="outline-action" onClick={() => void saveFingerprint(account)}>Simpan Fingerprint</button></div>}
+          <button className="outline-action" onClick={() => void linkExistingAccount(account.user_id)}>Hubungkan</button></div></div>
+          : <div className="identity-link-controls"><small className="account-field-label">Fingerprint mesin absensi</small><div className="account-control-row"><input aria-label="Nomor fingerprint" value={fingerprintDrafts[account.user_id] ?? account.fingerprint_no ?? ""} onChange={e => setFingerprintDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="No. fingerprint" />
+            <button className="outline-action" onClick={() => void saveFingerprint(account)}>Simpan</button></div></div>}
         {account.employee_id && <div className="account-credential-controls">
-          <div className="account-email-edit"><small>Email login (berbeda dari email biodata/kontak)</small><input type="email" aria-label="Email login" value={emailEditDrafts[account.user_id] ?? account.email} onChange={e => setEmailEditDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="Email login" />
+          <small className="account-field-label">Email login akun</small><div className="account-email-edit"><input type="email" aria-label="Email login" value={emailEditDrafts[account.user_id] ?? account.email} onChange={e => setEmailEditDrafts(current => ({ ...current, [account.user_id]: e.target.value }))} placeholder="Email login" />
             <button type="button" className="outline-action" disabled={savingAccountEmail === account.user_id} onClick={() => void saveAccountEmail(account)}>{savingAccountEmail === account.user_id ? "Menyimpan" : "Ubah Email Login"}</button></div>
           <button type="button" className="outline-action account-reset-password" disabled={resettingPassword === account.user_id} onClick={() => void resetAccountPassword(account)}>{resettingPassword === account.user_id ? "Memproses" : "Reset Password Sementara"}</button>
           {accountActionMessage[account.user_id] && <small className="account-action-feedback">{accountActionMessage[account.user_id]}</small>}</div>}
-        <div className="account-controls">
+        <div className="account-controls"><small className="account-field-label">Hak akses &amp; status</small><div className="account-access-selects">
           <select aria-label="Peran akses" value={account.roles.includes("super_admin") ? "super_admin" : account.roles.includes("DIRECTOR") ? "director" : account.roles.includes("function_admin") ? "function_admin" : "employee"}
             onChange={e => e.target.value !== "super_admin" && void changeAccountRole(account.user_id, e.target.value as AccountRole)} disabled={account.roles.includes("super_admin")}>
             <option value="employee">Employee</option><option value="function_admin">Admin HCGA</option><option value="director">Direktur</option>
             {account.roles.includes("super_admin") && <option value="super_admin">Super Admin</option>}</select>
           <select aria-label="Status akun" value={account.status} onChange={e => void changeAccountStatus(account.user_id, e.target.value as AccountRow["status"])}>
             <option value="active">Aktif</option><option value="invited">Diundang</option><option value="suspended">Ditangguhkan</option><option value="disabled">Nonaktif</option></select>
-        </div>
+        </div></div>
       </article>)}
     </div>
     {accountModal && <div className="modal-backdrop" onMouseDown={() => setAccountModal(false)}>

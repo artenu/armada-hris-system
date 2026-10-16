@@ -84,7 +84,7 @@ const groups = {
   'Pelatihan Saya': 'SDM & Kinerja', 'HCGA Command Center': 'SDM & Kinerja', 'KPI': 'SDM & Kinerja',
   'Assessment': 'SDM & Kinerja', 'Assessment Organisasi': 'SDM & Kinerja',
   'KPI Saya': 'SDM & Kinerja', 'Assessment Saya': 'SDM & Kinerja', 'Assessment Organisasi Saya': 'SDM & Kinerja',
-  'Absensi': 'Operasional', 'Absensi Saya': 'Operasional', 'Cuti / Izin': 'Operasional', 'Perjalanan Dinas': 'Operasional',
+  'Absensi': 'Operasional', 'Absensi Saya': 'Operasional', 'Persetujuan': 'Operasional', 'Cuti / Izin': 'Operasional', 'Perjalanan Dinas': 'Operasional',
   'Payroll': 'Keuangan', 'Kasbon & Deposit': 'Keuangan', 'Slip Gaji': 'Keuangan', 'Laporan Payroll': 'Keuangan', 'Laporan Eksekutif': 'Lainnya',
   'Aset Management': 'Aset & Inventaris', 'Inventaris Kantor': 'Aset & Inventaris',
   'Inventaris Karyawan': 'Aset & Inventaris', 'Inventaris Saya': 'Aset & Inventaris', 'Tanda Terima': 'Aset & Inventaris',
@@ -125,7 +125,7 @@ try {
     await fill('input[autocomplete=current-password]', passwordFor(role));
     await evaluate(`document.querySelector('.login-button').click(); true`);
     await until(`!!document.querySelector('header.topbar')`, 20000);
-    await until(`Array.from(document.querySelectorAll('header.topbar nav button')).some(x=>x.textContent.includes('Keuangan'))`, 12000);
+    await until(`document.querySelectorAll('header.topbar nav button').length > 0`, 12000);
     await new Promise((done) => setTimeout(done, 900));
     const roleResult = { desktop: {}, mobile: {}, interactions: {} };
     roleResult.desktop.dashboard = await evaluate(`({ heading:document.querySelector('.standalone-v17-content h1,.exec-hero h2,.dashboard-id-card h2')?.textContent||'', overflow:document.documentElement.scrollWidth-innerWidth })`);

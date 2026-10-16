@@ -25,9 +25,9 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
   const chosen = types.find((type) => type.code === typeCode) ?? types[0];
   return h("section", { className: "ess-page standalone-services" },
     h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "Layanan / Request"),
-      h("h1", {}, "Layanan Saya"), h("p", {}, "Pilih layanan dan ikuti status pengajuan Anda."))),
+      h("h1", {}, "Layanan Saya"), h("p", {}, "Pilih layanan dan ikuti status pengajuan Anda.")),
+      h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi")),
     state.busy && h("p", { role: "status" }, "Memuat…"), state.error && h("p", { role: "alert" }, state.error),
-    h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi"),
     h("div", { className: "ess-layout" }, h("div", { className: "service-catalog" }, h("h2", {}, "Katalog layanan"),
       h("div", { className: "service-grid" }, ...types.map((type) => h("button", { type: "button", key: type.code,
         className: `service-card ${chosen?.code === type.code ? "selected" : ""}`, onClick: () => setTypeCode(type.code) },
