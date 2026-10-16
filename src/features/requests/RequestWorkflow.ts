@@ -1,11 +1,11 @@
 import { createElement as h, useState } from "react";
 import { getRequestTypes, getRequests, submitRequest, requestDetail, decideRequest } from "../../lib/api/requests.ts";
 import type { AuthApiError, OperationRequest } from "../../lib/api/client.ts";
-import { RequestList } from "../../components/RequestList.ts";
 import { formValues } from "../../lib/operations.ts";
 import { useWorkflow } from "../../hooks/useWorkflow.ts";
 import { LeaveWorkflow } from "../leave/LeaveWorkflow.ts";
 import { AttendanceWorkflow } from "../attendance/AttendanceWorkflow.ts";
+import { ServiceRequestDetail, ServiceRequestList } from "./ServiceRequestList.ts";
 
 export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; onAuthError: (error: AuthApiError) => void }) {
   const [selected, setSelected] = useState<OperationRequest | null>(null);
@@ -23,14 +23,25 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
   const types = [{ code: "LEAVE", name: "Cuti / Izin" }, { code: "ATT_CORR", name: "Koreksi Kehadiran" },
     ...(state.data?.types ?? []).filter((type) => type.code !== "LEAVE" && type.code !== "ATT_CORR")];
   const chosen = types.find((type) => type.code === typeCode) ?? types[0];
-  return h("section", { className: "ess-page standalone-services" },
-    h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "Layanan / Request"),
-      h("h1", {}, "Layanan Saya"), h("p", {}, "Pilih layanan dan ikuti status pengajuan Anda.")),
-      h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi")),
-    state.busy && h("p", { role: "status" }, "Memuat…"), state.error && h("p", { role: "alert" }, state.error),
-    h("div", { className: "ess-layout" }, h("div", { className: "service-catalog" }, h("h2", {}, "Katalog layanan"),
+  return h("section", { className: "ess-page standalone-services layanan-saya-page" },
+    h("header", { className: "ass-ui-page-header" },
+      h("div", {},
+        h("p", { className: "ass-ui-page-eyebrow" }, "Layanan / Request"),
+        h("h1", {}, "Layanan Saya"),
+        h("p", { className: "ass-ui-page-subtitle" }, "Pilih layanan dan ikuti status pengajuan Anda.")),
+      h("div", { className: "ass-ui-page-actions" },
+        h("button", {
+          type: "button",
+          className: "ass-ui-button ass-ui-button-secondary",
+          disabled: state.busy,
+          onClick: () => { void state.run(); },
+        }, "Muat / Coba lagi"))),
+    (state.busy || state.error) && h("div", { className: "layanan-saya-status-slot" },
+      state.busy && h("p", { role: "status", className: "layanan-saya-loading" }, "Memuat…"),
+      state.error && h("p", { role: "alert", className: "layanan-saya-error" }, state.error)),
+    h("div", { className: "ess-layout layanan-saya-layout" }, h("div", { className: "service-catalog" }, h("h2", {}, "Katalog layanan"),
       h("div", { className: "service-grid" }, ...types.map((type) => h("button", { type: "button", key: type.code,
-        className: `service-card ${chosen?.code === type.code ? "selected" : ""}`, onClick: () => setTypeCode(type.code) },
+        className: `service-card ${chosen?.code === type.code ? "selected" : ""}`, "aria-pressed": chosen?.code === type.code, onClick: () => setTypeCode(type.code) },
         h("span", {}, type.name.slice(0, 2).toUpperCase()), h("b", {}, type.name), h("small", {}, type.code))))),
     // V17 LegacyHome.tsx:9229-9240: LEAVE and ATT_CORR use their dedicated forms.
     chosen?.code === "LEAVE" ? h(LeaveWorkflow, { onAuthError, embedded: true })
@@ -46,10 +57,10 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
     h("label", {}, "Judul", h("input", { name: "title", required: true, maxLength: 500 })),
     h("label", {}, "Rincian", h("textarea", { name: "details", required: true, maxLength: 5000 })),
     h("button", { className: "primary-action", disabled: state.busy || !types.length }, "Kirim Request")),
-    h(RequestList, { title: "Riwayat Layanan Saya", items: (state.data?.own ?? []).filter((request) => request.type_code !== "LEAVE"), busy: state.busy,
+    h(ServiceRequestList, { title: "Riwayat Layanan Saya", items: (state.data?.own ?? []).filter((request) => request.type_code !== "LEAVE"), busy: state.busy,
       onDetail: (id) => { void detail(id, false); } })),
-    reviewer && h(RequestList, { title: "Inbox Layanan HCGA", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,
+    reviewer && h(ServiceRequestList, { title: "Inbox Layanan HCGA", className: "layanan-saya-inbox-section", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); },
       onDecide: (id, action, body) => state.run(() => decideRequest(id, action, body)) }),
-    selected && h(RequestList, { title: "Detail Layanan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));
+    selected && h(ServiceRequestDetail, { title: "Detail Layanan", request: selected, busy: state.busy, onClose: () => setSelected(null) }));
 }

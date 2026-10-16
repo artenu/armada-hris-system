@@ -2,6 +2,7 @@ import { createElement as h, useState } from "react";
 import { getLeaveSummary, getLeaveRequests, previewLeave, submitLeave, cancelLeave, leaveDetail, decideLeave, type LeavePreview } from "../../lib/api/leave.ts";
 import type { AuthApiError, OperationRequest } from "../../lib/api/client.ts";
 import { RequestList } from "../../components/RequestList.ts";
+import { ServiceRequestDetail, ServiceRequestList } from "../requests/ServiceRequestList.ts";
 import { formValues, jakartaDate } from "../../lib/operations.ts";
 import { useWorkflow } from "../../hooks/useWorkflow.ts";
 
@@ -20,10 +21,12 @@ export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: 
   async function detail(id: string, inbox: boolean) {
     await state.run(async () => { setSelected((await leaveDetail(id, inbox)).request); });
   }
+  const ListComponent = embedded ? ServiceRequestList : RequestList;
   return h("section", { className: "ess-detail-page standalone-leave" },
     !embedded && h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "CUTI / IZIN"), h("h1", {}, "Pengajuan cuti & izin"),
       h("p", {}, "Saldo, pengajuan, dan persetujuan Anda."))),
-    state.busy && h("p", { role: "status" }, "Memuat…"), state.error && h("p", { role: "alert" }, state.error),
+    state.busy && h("p", { role: "status", className: embedded ? "layanan-saya-loading" : undefined }, "Memuat…"),
+    state.error && h("p", { role: "alert", className: embedded ? "layanan-saya-error" : undefined }, state.error),
     !embedded && h("button", { className: "outline-action", disabled: state.busy, onClick: () => { void state.run(); } }, "Muat / Coba lagi"),
     state.data && h("div", { className: "leave-balance-card" }, h("div", {}, h("small", {}, `SALDO CUTI ${state.data.summary.year}`),
       h("strong", {}, `${state.data.summary.available} hari`), h("span", {}, `Digunakan ${state.data.summary.used} · Dicadangkan ${state.data.summary.reserved}`))),
@@ -43,11 +46,14 @@ export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: 
     preview && h("p", { role: "status", className: "request-flow-note" }, `${preview.chargeable_days} hari kerja · ${preview.calendar_days} hari kalender · OFF/libur: ${preview.excluded_dates.join(", ") || "—"}`),
     h("label", {}, "Alasan / catatan", h("textarea", { name: "reason", required: true, maxLength: 5000 })),
     h("button", { className: "primary-action", disabled: state.busy }, "Kirim Pengajuan")),
-    h(RequestList, { title: "Pengajuan Saya", items: state.data?.own ?? [], busy: state.busy,
+    h(ListComponent, { title: "Pengajuan Saya", items: state.data?.own ?? [], busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, false); },
       onCancel: (id, reason) => { void state.run(() => cancelLeave(id, reason)).then((ok) => { if (ok) setSelected(null); }); } }),
     !embedded && state.data?.summary.can_approve && h(RequestList, { title: "Inbox Persetujuan Cuti / Izin", items: state.data.inbox, busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); },
       onDecide: (id, action, body) => state.run(() => decideLeave(id, action, body)) }),
-    selected && h(RequestList, { title: "Detail Pengajuan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) }));
+    selected && (embedded
+      ? h(ServiceRequestDetail, { title: "Detail Pengajuan", request: selected, busy: state.busy, onClose: () => setSelected(null) })
+      : h(RequestList, { title: "Detail Pengajuan", items: [selected], busy: state.busy, onDetail: () => setSelected(null) })));
 }
+

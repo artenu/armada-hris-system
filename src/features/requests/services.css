@@ -1,0 +1,622 @@
+/* Layanan Saya (UI stabilization U5). Every rule is scoped to this screen
+   (.layanan-saya-page / .standalone-services) or to its dialogs
+   (.layanan-saya-dialog, portaled by the shared Modal), so no other screen
+   changes. */
+.standalone-v17-app .standalone-services.layanan-saya-page {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 72px;
+}
+
+.layanan-saya-page .ass-ui-page-header h1 {
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+
+.layanan-saya-page .ass-ui-page-eyebrow {
+  letter-spacing: .12em;
+}
+
+.layanan-saya-page .ass-ui-page-subtitle {
+  font-size: 13px;
+}
+
+.layanan-saya-page .ass-ui-page-actions .ass-ui-button {
+  min-height: 40px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.layanan-saya-status-slot {
+  min-height: 6px;
+}
+
+.layanan-saya-loading {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #d6e4f5;
+  border-radius: 10px;
+  background: #f0f6ff;
+  color: #1e4269;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.layanan-saya-error {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #f0aaaa;
+  border-radius: 10px;
+  background: #fdeaea;
+  color: #8a1f1f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Three-column layout (>=1280px), two-column (761-1279px), one-column (<=760px). */
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.85fr) minmax(320px, 1.15fr) minmax(340px, 1.3fr);
+  gap: 16px;
+  margin-top: 0;
+  align-items: start;
+}
+
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .service-catalog,
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .request-form,
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-leave,
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-attendance-workflow,
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .my-requests.service-history {
+  box-sizing: border-box;
+  height: auto;
+  max-height: 680px;
+  min-height: 540px;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid #e1e6ed;
+  border-radius: 16px;
+  background: #fff;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.layanan-saya-page .service-catalog h2,
+.layanan-saya-page .request-form h2,
+.layanan-saya-page .layanan-saya-section-heading h2,
+.layanan-saya-page .standalone-request-heading h2 {
+  margin: 0;
+  color: #17263b;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Service catalog cards */
+.layanan-saya-page .service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.layanan-saya-page .service-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 12px;
+  padding: 13px 14px;
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.layanan-saya-page .service-card:hover {
+  border-color: #c5d0de;
+}
+
+.layanan-saya-page .service-card.selected {
+  border-color: var(--red, #ed1c24);
+  background: #fffafa;
+  box-shadow: 0 0 0 2px rgba(237, 28, 36, .09);
+}
+
+.layanan-saya-page .service-card > span {
+  grid-row: 1 / span 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #feecee;
+  color: var(--red, #ed1c24);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.layanan-saya-page .service-card b {
+  grid-column: 2;
+  color: #17263b;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.layanan-saya-page .service-card small {
+  grid-column: 2;
+  color: #5f6d82;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Middle column: forms & embedded workflows */
+.standalone-v17-app .layanan-saya-page .standalone-operation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > form.standalone-operation-form {
+  padding: 18px 20px;
+  border: 1px solid #e1e6ed;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-operation-form label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: #29364a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-operation-form input,
+.standalone-v17-app .layanan-saya-page .standalone-operation-form select,
+.standalone-v17-app .layanan-saya-page .standalone-operation-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #d6dde7;
+  border-radius: 9px;
+  background: #fff;
+  color: #17263b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-operation-form textarea {
+  min-height: 92px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-operation-form button.primary-action,
+.standalone-v17-app .layanan-saya-page .standalone-operation-form button.outline-action {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-operation-form button.primary-action {
+  align-self: flex-start;
+}
+
+/* Leave balance & form inside Layanan Saya */
+.layanan-saya-page .leave-balance-card {
+  margin: 0;
+  padding: 15px 16px;
+  border-radius: 13px;
+}
+
+.layanan-saya-page .leave-balance-card small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  opacity: .9;
+}
+
+.layanan-saya-page .leave-balance-card strong {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.layanan-saya-page .leave-balance-card span {
+  font-size: 12px;
+  opacity: .92;
+}
+
+.standalone-v17-app .layanan-saya-page .leave-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 0;
+}
+
+.standalone-v17-app .layanan-saya-page .leave-form-grid > label:first-child {
+  grid-column: 1 / -1;
+}
+
+.layanan-saya-page .request-flow-note {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #cfe2f7;
+  border-radius: 10px;
+  background: #eef6ff;
+  color: #1e4269;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Embedded AttendanceWorkflow (Koreksi Kehadiran) and LeaveWorkflow inside Layanan Saya */
+.standalone-v17-app .layanan-saya-page .standalone-leave .request-form.standalone-operation-form,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .request-form.standalone-operation-form {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  flex: none;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-leave .my-requests.service-history,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .my-requests.service-history {
+  height: auto;
+  max-height: none;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid #e5ebf3;
+  border-radius: 0;
+  overflow: visible;
+  flex: none;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-picker label {
+  font-size: 12px;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-picker input,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-picker button,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-period-navigation button,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-request button {
+  min-height: 40px;
+  padding: 9px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-period-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-period-navigation span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #29364a;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-overview article {
+  padding: 10px 12px;
+  border: 1px solid #e1e6ed;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-overview small,
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-overview span {
+  font-size: 12px;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-overview strong {
+  font-size: 13px;
+}
+
+.standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-correction-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Request cards & sections (ServiceRequestList) */
+.layanan-saya-section {
+  display: grid;
+  gap: 12px;
+}
+
+.layanan-saya-inbox-section {
+  padding: 18px 20px;
+  border: 1px solid #e1e6ed;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.layanan-saya-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.layanan-saya-list {
+  display: grid;
+  gap: 12px;
+}
+
+.layanan-saya-empty {
+  margin: 0;
+  padding: 20px 16px;
+  border: 1px dashed #d9dde4;
+  border-radius: 12px;
+  color: #5f6d82;
+  font-size: 13px;
+  text-align: center;
+}
+
+.layanan-saya-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #e0e6ef;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.layanan-saya-page .my-requests article > .layanan-saya-card-status,
+.layanan-saya-dialog .layanan-saya-card > .layanan-saya-card-status {
+  flex: none;
+  display: block;
+  padding-top: 1px;
+}
+
+.layanan-saya-page .ass-ui-status-pill,
+.layanan-saya-dialog .ass-ui-status-pill {
+  font-size: 12px;
+}
+
+.layanan-saya-page .my-requests article > .layanan-saya-card-body,
+.layanan-saya-dialog .layanan-saya-card > .layanan-saya-card-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.layanan-saya-card-body strong {
+  color: #17263b;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.layanan-saya-card.leave-history-card > div:nth-child(2) > span,
+.layanan-saya-card-body > .layanan-saya-card-meta,
+.layanan-saya-card-meta {
+  color: #5f6d82;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.layanan-saya-card-body p {
+  margin: 2px 0 0;
+  color: #3d4b5f;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.layanan-saya-card-body details {
+  margin-top: 4px;
+  color: #5f6d82;
+  font-size: 12px;
+}
+
+.layanan-saya-card-body summary {
+  cursor: pointer;
+  color: #29364a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.layanan-saya-card-body details p {
+  color: #5f6d82;
+  font-size: 12px;
+}
+
+.layanan-saya-page .my-requests article > .layanan-saya-actions {
+  grid-column: 1 / -1;
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.layanan-saya-page .my-requests article > .layanan-saya-actions > .ass-ui-button,
+.layanan-saya-dialog .ass-ui-modal-actions .ass-ui-button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 40px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ass-ui-button.layanan-saya-reject {
+  border-color: #e3a19c;
+  background: #fff;
+  color: #b3261e;
+}
+
+/* Dialogs */
+.ass-ui-modal.layanan-saya-dialog {
+  width: min(560px, 100%);
+}
+
+.layanan-saya-dialog-form {
+  display: grid;
+  gap: 14px;
+}
+
+.layanan-saya-dialog-form label {
+  display: grid;
+  gap: 7px;
+  color: #29364a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.layanan-saya-dialog-form textarea,
+.layanan-saya-dialog-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d6dde7;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.layanan-saya-dialog-form textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.layanan-saya-dialog-form textarea:focus,
+.layanan-saya-dialog-form input:focus {
+  border-color: #ef1d2f;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(239, 29, 47, .12);
+}
+
+.layanan-saya-dialog-summary {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f5f7fa;
+  color: #29364a;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.layanan-saya-dialog-hint {
+  margin: -6px 0 0;
+  color: #5f6d82;
+  font-size: 12px;
+}
+
+.layanan-saya-dialog-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #f0aaaa;
+  border-radius: 10px;
+  background: #fdeaea;
+  color: #8a1f1f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.layanan-saya-detail .layanan-saya-card {
+  padding: 0;
+  border: 0;
+}
+
+/* Tablet / intermediate desktop: 2 columns (761px - 1279px) */
+@media (max-width: 1279px) and (min-width: 761px) {
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout {
+    grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.22fr);
+  }
+
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .my-requests.service-history {
+    grid-column: 1 / -1;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .service-catalog,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .request-form,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-leave,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-attendance-workflow {
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+/* Mobile / narrow screens: 1 column (<=760px) */
+@media (max-width: 760px) {
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .service-catalog,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .request-form,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-leave,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .standalone-attendance-workflow,
+  .standalone-v17-app .layanan-saya-page .ess-layout.layanan-saya-layout > .my-requests.service-history {
+    min-height: 0;
+    max-height: none;
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .standalone-v17-app .layanan-saya-page .leave-form-grid,
+  .standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-correction-grid,
+  .standalone-v17-app .layanan-saya-page .standalone-attendance-workflow .standalone-schedule-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .layanan-saya-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .layanan-saya-page .my-requests article > .layanan-saya-actions > .ass-ui-button {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  .layanan-saya-page .my-requests article > .layanan-saya-actions > .ass-ui-button:first-child {
+    flex-basis: 100%;
+  }
+
+  .layanan-saya-dialog .ass-ui-modal-actions .ass-ui-button {
+    flex: 1 1 calc(50% - 4px);
+  }
+}
+

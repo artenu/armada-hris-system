@@ -38,6 +38,7 @@ import { usePresenceHeartbeat } from "../hooks/usePresenceHeartbeat.ts";
 import { APP_VERSION_LABEL } from "../lib/version";
 import "../styles/standalone-auth.css";
 import "../features/payroll/payroll.css";
+import "../features/requests/services.css";
 
 type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "approvals" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen | V17Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };

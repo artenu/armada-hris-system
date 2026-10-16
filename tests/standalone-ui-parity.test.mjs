@@ -221,3 +221,42 @@ test('U5 Persetujuan styles stay on Persetujuan', () => {
   assert.match(profile, /export function ProfileReviewWorkspace\(\{ embedded = false \}/);
   assert.match(profile, /: <div className="employee-titlebar"><div>\s*<p className="eyebrow">HCGA<\/p><h1>Verifikasi Profil Karyawan<\/h1>/, 'the stand-alone page keeps its heading');
 });
+
+test('U5 Layanan Saya keeps its API contracts, validations, cancel reason rule and decisions', () => {
+  const workflow = readFileSync('src/features/requests/RequestWorkflow.ts', 'utf8');
+  assert.match(workflow, /Promise\.all\(\[getRequestTypes\(\), getRequests\(\), reviewer \? getRequests\(true\) : Promise\.resolve\(\{ items: \[\] \}\)\]\)/);
+  assert.match(workflow, /submitRequest\(\{ type_code: chosen\?\.code \?\? values\.type_code, title: values\.title, details: values\.details \}\)/);
+  assert.match(workflow, /onDecide: \(id, action, body\) => state\.run\(\(\) => decideRequest\(id, action, body\)\)/);
+  const leave = readFileSync('src/features/leave/LeaveWorkflow.ts', 'utf8');
+  assert.match(leave, /onCancel: \(id, reason\) => \{ void state\.run\(\(\) => cancelLeave\(id, reason\)\)/);
+  assert.match(leave, /const ListComponent = embedded \? ServiceRequestList : RequestList/);
+  const list = readFileSync('src/features/requests/ServiceRequestList.ts', 'utf8');
+  assert.match(list, /import \{ approvalStatus \} from "\.\.\/approvals\/approvalStatus\.ts"/);
+  assert.match(list, /onDecide\(request\.id, action, \{ note: values\.note, takeover_reason: values\.takeover_reason \}\)/);
+  assert.match(list, /onCancel\(request\.id, values\.reason\)/);
+  assert.match(list, /minLength: 5/);
+  assert.match(list, /trimmed\.length < 5/);
+  assert.match(list, /title: "Buang alasan pembatalan\?"/);
+  assert.match(list, /title: "Buang catatan keputusan\?"/);
+  // The shared RequestList and AttendanceWorkflow remain untouched.
+  const shared = readFileSync('src/components/RequestList.ts', 'utf8');
+  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, request\.status\)/);
+});
+
+test('U5 Layanan Saya styles stay scoped to Layanan Saya and its dialogs', () => {
+  const css = readFileSync('src/features/requests/services.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const extractSelectors = (block) => {
+    const out = [];
+    for (const m of block.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
+      for (const part of m[1].split(/,(?![^(]*\))/)) out.push(part.trim());
+    }
+    return out;
+  };
+  const selectors = [
+    ...extractSelectors(css.replace(/@media[^{]+\{(?:[^{}]+\{[^{}]*\})+\s*\}/g, '')),
+    ...[...css.matchAll(/@media[^{]+\{((?:[^{}]+\{[^{}]*\})+\s*)\}/g)].flatMap((m) => extractSelectors(m[1])),
+  ];
+  const outside = selectors.filter((s) => !/^(\.layanan-saya-|\.standalone-v17-app \.standalone-services\.layanan-saya-page|\.standalone-v17-app \.layanan-saya-page|\.ass-ui-button\.layanan-saya-reject|\.ass-ui-modal\.layanan-saya-dialog)/.test(s));
+  assert.deepEqual(outside, []);
+});
+
