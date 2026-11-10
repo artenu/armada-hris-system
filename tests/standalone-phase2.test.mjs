@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { StandaloneAuthClient, AuthApiError } from '../src/lib/api/client.ts';
 import { recruitmentApi, candidatePublicApi } from '../src/features/recruitment/api/recruitment.ts';
+import { PAULI_BASE, PAULI_ROWS, itemsForModule, pauliDigits } from '../src/features/recruitment/testModuleContent.ts';
 import { hcgaApi } from '../src/lib/api/hcga.ts';
 import { inventoryApi } from '../src/features/inventory/api/inventory.ts';
 import { trainingApi } from '../src/lib/api/training.ts';
@@ -22,6 +23,20 @@ function mocked(handler = () => ({ body: { ok: true } })) {
   return { client, calls };
 }
 const json = call => call.init.body ? JSON.parse(call.init.body) : undefined;
+
+test('Pauli runner uses the same 40 by 30 digit grid as the SQL scorer', () => {
+  const sql = readFileSync(new URL('../../armada-single-system-be/database/migrations/034_recruitment_disc_pauli_tests.sql', import.meta.url), 'utf8');
+  const source = sql.match(/v_pauli_base int\[\] := array\[([\d,\s]+)\]/);
+  assert.ok(source);
+  const base = source[1].split(',').map(value => Number(value.trim()));
+  assert.deepEqual([...PAULI_BASE], base);
+  const rows = itemsForModule('pauli');
+  assert.equal(rows.length, PAULI_ROWS);
+  assert.equal(rows.reduce((count, row) => count + row.digits.length - 1, 0), 1160);
+  for (let row = 0; row < PAULI_ROWS; row++) {
+    assert.deepEqual(pauliDigits(row), Array.from({ length: 30 }, (_, col) => base[(row * 7 + col * 3 + col) % base.length]));
+  }
+});
 
 test('Recruitment uses purpose-built HCGA routes with explicit methods and no function names', async () => {
   const { client, calls } = mocked();

@@ -33,6 +33,7 @@ export type InterviewInfo = {
   hcga_interviewer_id: string | null; hcga_interviewer_name: string | null;
   user_interviewer_id: string | null; user_interviewer_name: string | null;
   recommendation: string | null; followup_note: string | null;
+  hr_notes: string | null;
   h_score: number | null; t_score: number | null; na_score: number | null; grade: string | null; mandatory_met: boolean | null;
   finalized_at: string | null; scores: ScoreEntry[];
 } | null;
@@ -76,14 +77,16 @@ export type OfferingLetter = {
 } | null;
 // Modul Test (V17.17) -- lihat migration 20260923120000_recruitment_test_module_v18.sql.
 // `result` bentuknya beda tergantung module_key: eq/gca/sta -> {overall, domains},
-// wpi -> {ipsative:true, dominant, domains}. Skor SELALU dihitung di server
+// wpi -> {ipsative:true, dominant, domains}, DISC -> {disc:true, domains}.
+// Skor SELALU dihitung di server
 // (score_hcga_recruitment_test), tidak pernah dihitung ulang di klien.
 export type TestResultDomain = { key: string; label: string; score: number };
 export type TestResult =
-  | { overall: number; domains: TestResultDomain[]; ipsative?: undefined }
-  | { ipsative: true; dominant: TestResultDomain; domains: TestResultDomain[] };
+  | { overall: number; domains: TestResultDomain[]; ipsative?: undefined; disc?: undefined }
+  | { ipsative: true; dominant: TestResultDomain; domains: TestResultDomain[]; disc?: undefined }
+  | { disc: true; domains: TestResultDomain[]; overall?: undefined; ipsative?: undefined };
 export type TestAssignment = {
-  id: string; mode: "online" | "offline"; module_key: "eq" | "gca" | "wpi" | "sta" | null; test_type: string;
+  id: string; mode: "online" | "offline"; module_key: "eq" | "gca" | "wpi" | "sta" | "disc" | "pauli" | null; test_type: string;
   status: "menunggu" | "selesai"; self_fill_token: string | null; self_fill_expires_at: string | null;
   result: TestResult | null; manual_score: string | null; manual_date: string | null; manual_note: string | null;
   completed_at: string | null; created_at: string;
@@ -95,6 +98,10 @@ export type CandidateRow = {
   recruited_employee_no: string | null;
   history: StatusEntry[]; profile: CandidateProfile; checklist: ChecklistEntry[]; interview: InterviewInfo;
   interview_letter: InterviewLetter; offering_letter: OfferingLetter;
+  interview_schedule_jenis: "test" | "wawancara" | null;
+  interview_schedule_date: string | null; interview_schedule_time: string | null;
+  interview_schedule_mode: "online" | "offline" | null;
+  interview_schedule_outcome: "selesai" | "tidak_hadir" | null;
   test_assignments: TestAssignment[];
   test_conclusion_status: "lulus" | "tidak_lulus" | "perlu_ditinjau" | null;
   test_conclusion_note: string | null; test_concluded_at: string | null; test_concluded_by_name: string | null;

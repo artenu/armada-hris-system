@@ -331,6 +331,36 @@ export default function CandidateTestForm({ token }: { token: string }) {
                   </div>
                 </>
               )}
+
+              {currentStep.kind === "pauli" && (
+                <>
+                  <p className="testrun-p">Jumlahkan dua angka yang berdampingan. Isi angka satuan hasilnya untuk setiap pasangan.</p>
+                  <div className="testrun-pauli-grid" role="group" aria-label={`Tes Pauli baris ${currentStep.row + 1}`}>
+                    {currentStep.digits.slice(0, -1).map((digit, col) => {
+                      const key = `pauli-${currentStep.row}-${col}`;
+                      return <label key={key} className="testrun-pauli-pair">
+                        <span>{digit} + {currentStep.digits[col + 1]}</span>
+                        <input aria-label={`Baris ${currentStep.row + 1} pasangan ${col + 1}`} inputMode="numeric" pattern="[0-9]" maxLength={1}
+                          value={answers[key] ?? ""} onChange={(event) => {
+                            const value = event.target.value;
+                            if (!/^[0-9]?$/.test(value)) return;
+                            setAnswers(previous => {
+                              const next = { ...previous };
+                              if (value === "") delete next[key]; else next[key] = Number(value);
+                              return next;
+                            });
+                          }} />
+                      </label>;
+                    })}
+                  </div>
+                  <div className="testrun-pauli-actions">
+                    <button type="button" disabled={idx === 0} onClick={() => setIdx(i => i - 1)}>Baris sebelumnya</button>
+                    {idx < steps.length - 1
+                      ? <button type="button" onClick={() => setIdx(i => i + 1)}>Baris berikutnya</button>
+                      : <button type="button" onClick={() => void finishAndSubmit(answers)}>Kirim jawaban Pauli</button>}
+                  </div>
+                </>
+              )}
             </>
           )}
         </div>

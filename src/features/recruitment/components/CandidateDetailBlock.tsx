@@ -6,6 +6,7 @@ import { BiodataPanel } from "./BiodataPanel";
 import { ChecklistPanel } from "./ChecklistPanel";
 import { TestModulePanel } from "./TestModulePanel";
 import { ScoringPanel } from "./ScoringPanel";
+import { InterviewSchedulePanel } from "./InterviewSchedulePanel";
 import { LettersAndHirePanel } from "./LettersAndHirePanel";
 
 // ================================================================
@@ -20,7 +21,7 @@ export function CandidateDetailBlock({
   onOpenStatusEditor: (row: CandidateRow, status: string, isUpdate?: boolean) => void;
   onOpenEdit: (row: CandidateRow) => void; onDelete: (id: string) => void;
 }) {
-  const [detailTab, setDetailTab] = useState<"biodata" | "checklist" | "test" | "scoring">("biodata");
+  const [detailTab, setDetailTab] = useState<"biodata" | "checklist" | "test" | "schedule" | "scoring">("biodata");
   const active = activeEntry(candidate.history);
   // V17.15: Penilaian Interview HARUS tetap terkunci sampai status kandidat
   // pernah diupdate ke "Wawancara" (atau tahap setelahnya) -- supaya alur
@@ -60,6 +61,12 @@ export function CandidateDetailBlock({
           {!reachedTestStage ? "🔒 " : ""}Modul Test <span className="recruit-hcga-only-tag">HCGA</span>
         </button>
         <button
+          className={detailTab === "schedule" ? "active" : ""}
+          disabled={!reachedTestStage}
+          title={!reachedTestStage ? 'Terkunci sampai status kandidat mencapai "Test"' : undefined}
+          onClick={() => reachedTestStage && setDetailTab("schedule")}
+        >Jadwal Test / Wawancara <span className="recruit-hcga-only-tag">HCGA</span></button>
+        <button
           className={detailTab === "scoring" ? "active" : ""}
           disabled={!reachedInterviewStage}
           title={!reachedInterviewStage ? 'Terkunci — akan terbuka otomatis saat status kandidat diupdate menjadi "Wawancara"' : undefined}
@@ -74,8 +81,12 @@ export function CandidateDetailBlock({
         ? <TestModulePanel candidate={candidate} readOnly={readOnly} onMessage={onMessage} onChanged={onChanged} />
         : <div className="recruit-locked-banner">🔒 Modul Test terkunci — akan terbuka otomatis saat status kandidat diupdate menjadi &quot;Test&quot;, supaya alur tidak tumpang tindih dengan tahap sebelumnya.</div>
       )}
+      {detailTab === "schedule" && (reachedTestStage
+        ? <InterviewSchedulePanel key={candidate.id} candidate={candidate} readOnly={readOnly} onMessage={onMessage} onChanged={onChanged} />
+        : <div className="recruit-locked-banner">Jadwal tersedia setelah kandidat mencapai tahap Test.</div>
+      )}
       {detailTab === "scoring" && (reachedInterviewStage
-        ? <ScoringPanel candidate={candidate} readOnly={readOnly} employeeOptions={employeeOptions} onMessage={onMessage} onChanged={onChanged} />
+        ? <ScoringPanel key={candidate.id} candidate={candidate} readOnly={readOnly} employeeOptions={employeeOptions} onMessage={onMessage} onChanged={onChanged} />
         : <div className="recruit-locked-banner">🔒 Penilaian Interview terkunci — akan terbuka otomatis saat status kandidat diupdate menjadi &quot;Wawancara&quot;, supaya alur tidak tumpang tindih dengan tahap sebelumnya.</div>
       )}
 

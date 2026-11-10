@@ -32,12 +32,21 @@ export function recruitmentApi(client: StandaloneAuthClient = standaloneAuthClie
     updateInterview: (id: string, body: Body) => send("PUT", `${base}/interviews/${enc(id)}`, body),
     saveScore: (scoreId: string, body: Body) => send("PUT", `${base}/interview-scores/${enc(scoreId)}`, body),
     finalizeInterview: (id: string, body: Body) => send("POST", `${base}/interviews/${enc(id)}/finalize`, body),
+    interviewSchedule: () => get<InterviewScheduleRow[]>(`${base}/interview-schedule`),
+    setInterviewSchedule: (candidateId: string, body: Body) => send("PUT", `${base}/candidates/${enc(candidateId)}/interview-schedule`, body),
+    setInterviewOutcome: (candidateId: string, outcome: "selesai" | "tidak_hadir") => send("PUT", `${base}/candidates/${enc(candidateId)}/interview-outcome`, { outcome }),
+    saveInterviewHrNotes: (interviewId: string, hr_notes: string | null) => send("PUT", `${base}/interviews/${enc(interviewId)}/hr-notes`, { hr_notes }),
     interviewLetter: (candidateId: string, body: Body) => send("POST", `${base}/candidates/${enc(candidateId)}/interview-letters`, body),
     offeringLetter: (candidateId: string, body: Body) => send("POST", `${base}/candidates/${enc(candidateId)}/offering-letters`, body),
     respondOffer: (letterId: string, response: "menerima" | "menolak") => send("POST", `${base}/offering-letters/${enc(letterId)}/response`, { response }),
     recruit: (candidateId: string, body: Body) => send("POST", `${base}/candidates/${enc(candidateId)}/recruit`, body),
   };
 }
+
+export type InterviewScheduleRow = {
+  candidate_id: string; candidate_name: string; position_label: string;
+  interview_date: string; interview_time: string | null; mode: "online" | "offline" | null;
+};
 
 // Anonymous candidate links: token-scoped, no session cookies or bearer token.
 export function candidatePublicApi(token: string, client: StandaloneAuthClient = standaloneAuthClient) {

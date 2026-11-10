@@ -16,6 +16,9 @@ export function ScoringPanel({ candidate, readOnly, employeeOptions, onMessage, 
   const [followupNote, setFollowupNote] = useState("");
   const [finalizing, setFinalizing] = useState(false);
   const interview = candidate.interview;
+  const [hrNotes, setHrNotes] = useState(interview?.hr_notes ?? "");
+  const [savingHrNotes, setSavingHrNotes] = useState(false);
+  useEffect(() => { setHrNotes(interview?.hr_notes ?? ""); }, [interview?.id]);
   // "Pewawancara HCGA" hanya menampilkan karyawan yang jabatannya HCGA (mis.
   // "STAFF HCGA", "SPV HCGA") - bukan berdasarkan departemen, supaya karyawan
   // lain yang kebetulan berada di departemen HCGA (mis. office boy) tidak ikut
@@ -58,6 +61,15 @@ export function ScoringPanel({ candidate, readOnly, employeeOptions, onMessage, 
     onMessage("Penilaian interview difinalisasi.");
     onChanged();
   }
+  async function saveHrNotes() {
+    if (!interview) return;
+    setSavingHrNotes(true);
+    const { error } = await recruitment.saveInterviewHrNotes(interview.id, hrNotes.trim() || null);
+    setSavingHrNotes(false);
+    if (error) { onMessage(error.message); return; }
+    onMessage("Catatan HR disimpan.");
+    onChanged();
+  }
 
   if (!interview) {
     return (
@@ -91,6 +103,13 @@ export function ScoringPanel({ candidate, readOnly, employeeOptions, onMessage, 
       <div className="recruit-field-grid">
         <div className="recruit-field-row"><label>Pewawancara HCGA</label><div className="recruit-value">{interview.hcga_interviewer_name || "-"}</div></div>
         <div className="recruit-field-row"><label>Pewawancara User / Teknis</label><div className="recruit-value">{interview.user_interviewer_name || "-"}</div></div>
+      </div>
+      <div className="recruit-section">
+        <h4>Catatan HR</h4>
+        {readOnly ? <p className="recruit-note">{interview.hr_notes || "Belum ada catatan."}</p> : <>
+          <textarea value={hrNotes} maxLength={5000} rows={3} onChange={(event) => setHrNotes(event.target.value)} aria-label="Catatan HR" />
+          <button type="button" className="outline-action" disabled={savingHrNotes} onClick={() => void saveHrNotes()}>Simpan Catatan HR</button>
+        </>}
       </div>
 
       <ScoreSection title="B. Penilaian HCGA (Kepribadian, Motivasi, Kesesuaian Budaya)" rows={hcgaScores} readOnly={readOnly || interview.status === "completed"} onSave={saveScore} />

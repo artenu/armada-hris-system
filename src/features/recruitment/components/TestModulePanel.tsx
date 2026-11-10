@@ -160,6 +160,9 @@ export function TestModulePanel({ candidate, readOnly, onMessage, onChanged }: {
         if (a.result.ipsative) {
           return { kind: "ipsative", label: a.test_type, modeLabel, dominant: a.result.dominant, domains: a.result.domains, completedAt: a.completed_at };
         }
+        if (a.result.disc) {
+          return { kind: "profile", label: a.test_type, modeLabel, domains: a.result.domains, completedAt: a.completed_at };
+        }
         return { kind: "objective", label: a.test_type, modeLabel, overall: a.result.overall, domains: a.result.domains, completedAt: a.completed_at };
       });
       const blob = await buildTestReportPdfBlob({
@@ -246,6 +249,14 @@ export function TestModulePanel({ candidate, readOnly, onMessage, onChanged }: {
                     <div className="testmod-domain-row" key={d.key}><span>{d.label}</span><span className="testmod-domain-bar"><span style={{ width: `${d.score}%` }} /></span><span>{d.score}</span></div>
                   ))}
                   <div className="testmod-muted" style={{ marginTop: 8, fontSize: 11 }}>Diselesaikan kandidat {fmtDate(a.completed_at)} · profil ini catatan objektif dari sistem, bukan keputusan lulus/tidak — keputusan tetap manual di bagian Kesimpulan &amp; Rekomendasi di bawah.</div>
+                </>
+              ) : a.result && a.result.disc ? (
+                <>
+                  <div className="testmod-overall">Profil DISC</div>
+                  {a.result.domains.map((d) => (
+                    <div className="testmod-domain-row" key={d.key}><span>{d.label}</span><span className="testmod-domain-bar"><span style={{ width: `${d.score}%` }} /></span><span>{d.score}</span></div>
+                  ))}
+                  <div className="testmod-muted" style={{ marginTop: 8, fontSize: 11 }}>Diselesaikan kandidat {fmtDate(a.completed_at)} · profil ini bukan keputusan lulus/tidak.</div>
                 </>
               ) : a.result ? (
                 <>

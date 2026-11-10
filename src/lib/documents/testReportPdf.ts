@@ -13,6 +13,7 @@ export type TestReportDomainScore = { key: string; label: string; score: number 
 
 export type TestReportModuleResult =
   | { kind: "objective"; label: string; modeLabel: string; overall: number; domains: TestReportDomainScore[]; completedAt: string | null }
+  | { kind: "profile"; label: string; modeLabel: string; domains: TestReportDomainScore[]; completedAt: string | null }
   | { kind: "ipsative"; label: string; modeLabel: string; dominant: { label: string; score: number }; domains: TestReportDomainScore[]; completedAt: string | null }
   | { kind: "manual"; label: string; modeLabel: string; manualScore: string | null; manualNote: string | null; completedAt: string | null; fileName?: string | null }
   // Fix (audit 25 Sep 2026): assignment Online yang masih "Menunggu Kandidat" (belum
@@ -212,6 +213,14 @@ async function renderTestReportDoc(opts: TestReportOptions) {
       doc.setFontSize(7.5);
       doc.setTextColor(140);
       doc.text(`Diselesaikan ${fmtDateTimeId(mod.completedAt)} · skor dihitung otomatis oleh sistem, bukan keputusan lulus/tidak.`, marginX, y);
+      y += 8;
+    } else if (mod.kind === "profile") {
+      mod.domains.forEach((d) => drawDomainBar(d.label, d.score));
+      y += 2;
+      doc.setFont("helvetica", "italic");
+      doc.setFontSize(7.5);
+      doc.setTextColor(140);
+      doc.text(`Diselesaikan ${fmtDateTimeId(mod.completedAt)} · profil ini bukan keputusan lulus/tidak.`, marginX, y);
       y += 8;
     } else if (mod.kind === "ipsative") {
       doc.setFont("helvetica", "bold");

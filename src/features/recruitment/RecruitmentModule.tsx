@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { recruitment } from "./api/recruitment.ts";
+import { recruitment, type InterviewScheduleRow } from "./api/recruitment.ts";
 import { formatThousands, unformatThousands } from "../../lib/formatNumber";
 import type { RequisitionRow, CandidateRow, DepartmentOption, EmployeeOption } from "./types";
 import { waMessageScreening, waMessageTestLink, waMessagePenawaran, waMessageGeneric, waUrl, waMessageInterviewInvite, emptyRequisitionDraft, emptyCandidateDraft, todayIso, STATUS_REASONS, activeEntry, PIPELINE_STAGES, fmtDate, POSITION_TYPE_LABEL, STATUS_LABEL, normalizedPhone, daysSince, LEVEL_LABEL, fmtDateTime, testStageBadge, STATUS_ORDER } from "./utils";
@@ -8,7 +8,8 @@ import { CandidateDetailBlock } from "./components/CandidateDetailBlock";
 
 export default function RecruitmentModule({ admin, director = false }: { admin: boolean; director?: boolean }) {
   const readOnly = director || !admin;
-  const [tab, setTab] = useState<"req" | "pipeline" | "riwayat">("req");
+  const [tab, setTab] = useState<"req" | "pipeline" | "jadwal" | "riwayat">("req");
+  const [interviewSchedule, setInterviewSchedule] = useState<InterviewScheduleRow[]>([]);
   const [requisitions, setRequisitions] = useState<RequisitionRow[]>([]);
   const [candidates, setCandidates] = useState<CandidateRow[]>([]);
   const [departments, setDepartments] = useState<DepartmentOption[]>([]);
@@ -24,7 +25,7 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
     if (selectedCandidateId) {
       detailPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [selectedCandidateId]);
+  }, [selectedCandidateId, tab]);
 
   // V17.4: `load()` dulu SELALU setLoading(true), dan render-nya di bawah
   // (`if (loading) return <p>Memuat…</p>`) mengganti SELURUH pohon komponen
@@ -49,6 +50,13 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
     if (!silent) setLoading(false);
   }
   useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    if (tab !== "jadwal") return;
+    void recruitment.interviewSchedule().then(({ data, error }) => {
+      if (error) setMessage(error.message);
+      else setInterviewSchedule(data ?? []);
+    });
+  }, [tab]);
   useEffect(() => {
     recruitment.reference("departments").then(({ data, error }) => {
       if (!error) setDepartments((data?.items || []) as DepartmentOption[]);
@@ -266,6 +274,7 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
       <div className="recruit-subtabs">
         <button className={tab === "req" ? "active" : ""} onClick={() => setTab("req")}>Permintaan &amp; Lowongan <span className="badge">{requisitions.length}</span></button>
         <button className={tab === "pipeline" ? "active" : ""} onClick={() => setTab("pipeline")}>Pipeline Kandidat <span className="badge">{dalamProsesCount}</span></button>
+        <button className={tab === "jadwal" ? "active" : ""} onClick={() => setTab("jadwal")}>Jadwal Wawancara</button>
         <button className={tab === "riwayat" ? "active" : ""} onClick={() => setTab("riwayat")}>Riwayat</button>
       </div>
 
@@ -386,6 +395,22 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
               />
             </div>
           )}
+        </div>
+      )}
+
+      {tab === "jadwal" && (
+        <div className="employee-table-wrap">
+          <table className="employee-table">
+            <thead><tr><th>Tanggal</th><th>Jam</th><th>Kandidat</th><th>Posisi</th><th>Mode</th><th>Aksi</th></tr></thead>
+            <tbody>
+              {interviewSchedule.map((row) => <tr key={row.candidate_id}>
+                <td>{fmtDate(row.interview_date)}</td><td>{row.interview_time?.slice(0, 5) || "-"}</td>
+                <td>{row.candidate_name}</td><td>{row.position_label}</td><td>{row.mode === "online" ? "Online" : row.mode === "offline" ? "Offline" : "-"}</td>
+                <td><button type="button" className="table-edit" onClick={() => { setSelectedCandidateId(row.candidate_id); setTab("pipeline"); }}>Lihat Kandidat</button></td>
+              </tr>)}
+              {!interviewSchedule.length && <tr><td colSpan={6} className="table-empty">Belum ada wawancara aktif yang terjadwal.</td></tr>}
+            </tbody>
+          </table>
         </div>
       )}
 

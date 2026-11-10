@@ -5915,6 +5915,14 @@ button.ovm-fuelbar-seg:not(:disabled){cursor:pointer}
 .testrun-options button.sel{border-color:var(--red);background:#fff5f5;color:var(--red);font-weight:700}
 .testrun-options .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--muted)}
 .testrun-options button.sel .num{background:var(--red);color:#fff}
+.testrun-pauli-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:9px;margin-bottom:18px}
+.testrun-pauli-pair{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:700;color:var(--ink)}
+.testrun-pauli-pair input{width:42px;height:38px;text-align:center;border:1px solid var(--line);border-radius:6px;font:inherit}
+.testrun-pauli-pair input:focus{outline:2px solid var(--red);outline-offset:1px}
+.testrun-pauli-actions{display:flex;justify-content:space-between;gap:10px}
+.testrun-pauli-actions button{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}
+.testrun-pauli-actions button:last-child{background:var(--red);border-color:var(--red);color:#fff}
+.testrun-pauli-actions button:disabled{opacity:.5;cursor:default}
 
 .testmod-session-card{border:1.5px solid #d9dee8;border-radius:12px;padding:14px 16px;background:#f7f9fc;margin-bottom:16px}
 .testmod-session-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}

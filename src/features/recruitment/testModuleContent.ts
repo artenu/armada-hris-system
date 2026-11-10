@@ -14,9 +14,9 @@
 // (fungsi score_hcga_recruitment_test). Jangan ubah salah satu tanpa
 // mengubah yang lain.
 
-export type ModuleKey = "eq" | "gca" | "wpi" | "sta";
+export type ModuleKey = "eq" | "gca" | "wpi" | "sta" | "pauli";
 
-export type ModuleKind = "likert" | "mcq" | "forced" | "subtests";
+export type ModuleKind = "likert" | "mcq" | "forced" | "subtests" | "pauli";
 
 export interface ModuleDef {
   key: ModuleKey;
@@ -25,14 +25,22 @@ export interface ModuleDef {
   durationLabel: string;
 }
 
-export const MODULE_ORDER: ModuleKey[] = ["eq", "gca", "wpi", "sta"];
+export const MODULE_ORDER: ModuleKey[] = ["eq", "gca", "wpi", "sta", "pauli"];
 
 export const MODULE_DEFS: Record<ModuleKey, ModuleDef> = {
   eq: { key: "eq", label: "EQ (Kecerdasan Emosional)", kind: "likert", durationLabel: "40 pernyataan · ±8-10 menit" },
   gca: { key: "gca", label: "Tes Kemampuan Umum (Armada)", kind: "mcq", durationLabel: "21 soal · ±20 menit" },
   wpi: { key: "wpi", label: "Inventori Preferensi Kerja (Armada)", kind: "forced", durationLabel: "16 pasang pernyataan · ±10 menit" },
   sta: { key: "sta", label: "Tes Struktur Kemampuan Berpikir (Armada)", kind: "subtests", durationLabel: "3 subtes · ±15 menit" },
+  pauli: { key: "pauli", label: "Tes Pauli (Konsentrasi & Ketelitian)", kind: "pauli", durationLabel: "40 baris · 1.160 pasangan angka" },
 };
+
+// Must match v_pauli_base and the row/column formula in migration 034.
+export const PAULI_BASE = [3, 8, 6, 2, 9, 4, 7, 1, 5, 8, 3, 6, 2, 9, 4, 7, 5, 8, 1, 3, 6, 9, 2, 4, 7, 5, 3, 8, 6, 1, 9, 4, 2, 7, 5] as const;
+export const PAULI_ROWS = 40;
+export function pauliDigits(row: number): number[] {
+  return Array.from({ length: 30 }, (_, col) => PAULI_BASE[(row * 7 + col * 4) % PAULI_BASE.length]);
+}
 
 export const EQ_LIKERT_LABELS = ["Sangat Tidak Setuju", "Tidak Setuju", "Netral", "Setuju", "Sangat Setuju"];
 
@@ -169,7 +177,8 @@ export const STA_SUBTESTS: { key: string; label: string; items: { id: number; q:
 export type RunnerStep =
   | { stepId: string; kind: "likert"; text: string }
   | { stepId: string; kind: "mcq"; text: string; opts: string[]; sectionLabel?: string }
-  | { stepId: string; kind: "forced"; aText: string; bText: string };
+  | { stepId: string; kind: "forced"; aText: string; bText: string }
+  | { stepId: string; kind: "pauli"; row: number; digits: number[] };
 
 export function itemsForModule(moduleKey: ModuleKey): RunnerStep[] {
   if (moduleKey === "eq") {
@@ -190,11 +199,15 @@ export function itemsForModule(moduleKey: ModuleKey): RunnerStep[] {
     });
     return out;
   }
+  if (moduleKey === "pauli") {
+    return Array.from({ length: PAULI_ROWS }, (_, row) => ({ stepId: `pauli-${row}`, kind: "pauli" as const, row, digits: pauliDigits(row) }));
+  }
   return [];
 }
 
 export function instructionForKind(kind: ModuleKind): string {
   if (kind === "likert") return "jawab sesuai kondisi Anda sehari-hari, tidak ada jawaban benar/salah";
   if (kind === "forced") return "pilih satu dari tiap pasang pernyataan yang paling menggambarkan diri Anda, tidak ada jawaban benar/salah";
+  if (kind === "pauli") return "jumlahkan setiap dua angka yang berdampingan dan isi angka satuan hasilnya";
   return "kerjakan sendiri tanpa bantuan, sebisa mungkin dalam waktu yang tersedia";
 }
