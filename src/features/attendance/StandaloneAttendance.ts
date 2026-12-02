@@ -33,10 +33,13 @@ const time = (value: string | null) => value ? new Intl.DateTimeFormat("id-ID", 
 }).format(new Date(value)) : "—";
 const marks: Record<string, string> = { present: "H", late: "T", duty_outside: "DL", leave: "C", permit: "I", sick: "S", absent: "A", off: "L", holiday: "L" };
 
-export function AttendanceView({ today, items, loading, busy, error, start, end, onRange, onReload, onPunch }: {
+// `todayOnly`: on "Absensi Saya" the V17 period view (MyAttendancePeriodView) already
+// shows the title, the six summary cards and the day grid, so this view renders only
+// today's punch block there. Without it both summaries and both grids appeared twice.
+export function AttendanceView({ today, items, loading, busy, error, start, end, onRange, onReload, onPunch, todayOnly = false }: {
   today: AttendanceToday | null; items: AttendanceItem[]; loading: boolean; busy: boolean; error: string;
   start: string; end: string; onRange: (key: "start" | "end", value: string) => void;
-  onReload: () => void; onPunch: (action: "check-in" | "check-out") => void;
+  onReload: () => void; onPunch: (action: "check-in" | "check-out") => void; todayOnly?: boolean;
 }) {
   const counts = {
     present: items.filter((item) => item.status === "present").length,
@@ -64,11 +67,11 @@ export function AttendanceView({ today, items, loading, busy, error, start, end,
   ] as const).map(([label, value]) => h("tr", { key: label }, h("th", {}, label),
     ...dates.map((date) => h("td", { key: date, className: byDate.get(date)?.status ?? "empty",
       title: byDate.get(date)?.calculation_note ?? byDate.get(date)?.status ?? "Belum ada data" }, value(byDate.get(date))))));
-  return h("section", { className: "ess-detail-page standalone-attendance" },
-    h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "ABSENSI SAYA"),
+  return h("section", { className: `ess-detail-page standalone-attendance${todayOnly ? " attendance-today-only" : ""}` },
+    !todayOnly && h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "ABSENSI SAYA"),
       h("h1", {}, "Ringkasan kehadiran"), h("p", {}, "Lihat riwayat kehadiran dan jam kerja Anda."))),
     loading && h("p", { role: "status" }, "Memuat kehadiran…"), error && h("p", { role: "alert" }, error),
-    h("div", { className: "ess-summary-grid attendance-summary-detailed" }, ...summary.map(([label, value]) =>
+    !todayOnly && h("div", { className: "ess-summary-grid attendance-summary-detailed" }, ...summary.map(([label, value]) =>
       h("article", { key: label }, h("span", {}, label), h("strong", {}, `${value} hari`)))),
     h("h2", { className: "standalone-today-title" }, "Kehadiran Hari Ini"),
     today && h("div", { className: "period-source-banner" }, h("b", {}, "Kehadiran Hari Ini"),
@@ -77,7 +80,8 @@ export function AttendanceView({ today, items, loading, busy, error, start, end,
       h("button", { className: "primary-action", disabled: busy || loading || !today || Boolean(today.first_in), onClick: () => onPunch("check-in") }, "Check In"),
       h("button", { className: "outline-action", disabled: busy || loading || !today?.first_in || Boolean(today.last_out), onClick: () => onPunch("check-out") }, "Check Out")),
     h("p", { className: "standalone-attendance-note" }, "Absen memakai lokasi perangkat dan waktu server Asia/Jakarta."),
-    h("div", { className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "RIWAYAT ABSENSI"), h("h2", {}, "Riwayat Kehadiran"))),
+    ...(todayOnly ? [] : [
+    h("div", { key: "history-title", className: "employee-titlebar" }, h("div", {}, h("p", { className: "eyebrow" }, "RIWAYAT ABSENSI"), h("h2", {}, "Riwayat Kehadiran"))),
     h("form", { className: "standalone-directory-filters standalone-attendance-range", onSubmit: (event: { preventDefault: () => void }) => { event.preventDefault(); onReload(); } },
       h("label", {}, "Dari", h("input", { type: "date", required: true, value: start, onChange: (event: { target: { value: string } }) => onRange("start", event.target.value) })),
       h("label", {}, "Sampai", h("input", { type: "date", required: true, value: end, onChange: (event: { target: { value: string } }) => onRange("end", event.target.value) })),
@@ -88,10 +92,10 @@ export function AttendanceView({ today, items, loading, busy, error, start, end,
       h("tbody", {}, ...tableRows))),
     h("div", { className: "attendance-legend" }, ...[["present", "Hadir"], ["late", "Terlambat"], ["duty_outside", "Dinas luar"], ["leave", "Cuti / izin / sakit"], ["absent", "Absen"]]
       .map(([status, label]) => h("span", { key: status }, h("i", { className: status }), label))),
-    !loading && !items.length && h("p", {}, "Belum ada riwayat pada rentang ini."));
+    !loading && !items.length && h("p", {}, "Belum ada riwayat pada rentang ini.")]));
 }
 
-export function StandaloneAttendance({ onAuthError }: { onAuthError: (error: AuthApiError) => void }) {
+export function StandaloneAttendance({ onAuthError, todayOnly = false }: { onAuthError: (error: AuthApiError) => void; todayOnly?: boolean }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof loadAttendance>> | null>(null);
   const [start, setStart] = useState(""); const [end, setEnd] = useState("");
   const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(false);
@@ -122,7 +126,7 @@ export function StandaloneAttendance({ onAuthError }: { onAuthError: (error: Aut
       await reload();
     } catch (reason) { fail(reason); } finally { setBusy(false); }
   }
-  return h(AttendanceView, { today: data?.today ?? null, items: data?.items ?? [], loading, busy, error, start, end,
+  return h(AttendanceView, { today: data?.today ?? null, items: data?.items ?? [], loading, busy, error, start, end, todayOnly,
     onRange: (key, value) => key === "start" ? setStart(value) : setEnd(value),
     onReload: () => { void reload(); }, onPunch: (action) => { void punch(action); } });
 }

@@ -16,6 +16,9 @@ export function attendancePeriodNavigation(periods: AttendanceSchedule["periods"
 export function AttendanceWorkflow({ reviewer, onAuthError, embedded = false }: { reviewer: boolean; onAuthError: (error: AuthApiError) => void; embedded?: boolean }) {
   const [date, setDate] = useState(jakartaDate);
   const [selected, setSelected] = useState<OperationRequest | null>(null);
+  // Outcome of the last correction submit, shown next to the button: the workflow-level
+  // message sits above the schedule, off-screen when the employee is at the form.
+  const [submitOutcome, setSubmitOutcome] = useState<"ok" | "error" | null>(null);
   const initialDate = useRef(true);
   const state = useWorkflow(async () => {
     const [schedule, own, inbox] = await Promise.all([getSchedule(date), getCorrections(), reviewer ? getCorrections(true) : Promise.resolve({ items: [] })]);
@@ -54,8 +57,9 @@ export function AttendanceWorkflow({ reviewer, onAuthError, embedded = false }: 
       h("span", {}, schedule.operational_days.map((day) => `${day.date}: ${day.day_type}${day.notes ? ` (${day.notes})` : ""}`).join(" · "))),
     h("form", { className: "request-form standalone-operation-form standalone-correction-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
       const form = event.currentTarget; const values = formValues(event);
+      setSubmitOutcome(null);
       void state.run(() => submitCorrection({ date: values.date, first_in: values.first_in || null, last_out: values.last_out || null,
-        status: values.status, reason: values.reason })).then((ok) => { if (ok) form.reset(); });
+        status: values.status, reason: values.reason })).then((ok) => { setSubmitOutcome(ok ? "ok" : "error"); if (ok) form.reset(); });
     } }, h("h2", {}, "Ajukan Koreksi Kehadiran"),
     h("div", { className: "standalone-correction-grid" },
       h("label", {}, "Tanggal absensi", h("input", { name: "date", type: "date", required: true, max: jakartaDate(), defaultValue: jakartaDate() })),
@@ -64,7 +68,9 @@ export function AttendanceWorkflow({ reviewer, onAuthError, embedded = false }: 
       h("label", {}, "Status usulan", h("select", { name: "status" }, ...[["present", "Hadir"], ["late", "Terlambat"], ["duty_outside", "Dinas Luar"], ["sick", "Sakit"], ["permit", "Izin"], ["absent", "Absen"]]
         .map(([value, label]) => h("option", { key: value, value }, label))))),
     h("label", {}, "Alasan koreksi", h("textarea", { name: "reason", required: true, minLength: 5, maxLength: 5000 })),
-    h("button", { className: "primary-action", disabled: state.busy }, "Kirim Koreksi")),
+    h("button", { className: "primary-action", disabled: state.busy }, "Kirim Koreksi"),
+    submitOutcome === "ok" && h("p", { className: "request-feedback correction-feedback", role: "status" }, "Pengajuan koreksi terkirim dan menunggu persetujuan HCGA."),
+    submitOutcome === "error" && state.error && h("p", { className: "request-feedback correction-feedback", role: "alert" }, state.error)),
     h(RequestList, { title: "Koreksi Saya", items: state.data?.own ?? [], busy: state.busy, onDetail: (id) => { void detail(id, false); } }),
     reviewer && h(RequestList, { title: "Inbox Koreksi HCGA", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, true); }, onDecide: (id, action, body) => state.run(() => decideCorrection(id, action, body)) }),

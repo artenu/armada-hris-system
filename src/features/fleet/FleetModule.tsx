@@ -97,6 +97,7 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
   const [serviceFilterFrom, setServiceFilterFrom] = useState("");
   const [serviceFilterTo, setServiceFilterTo] = useState("");
   const [serviceModalOpen, setServiceModalOpen] = useState(false);
+  const loadErrorRef = useRef<string | null>(null);
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const EMPTY_SERVICE_FORM = {
     unit_id: "", km_current: "", service_date: new Date().toISOString().slice(0, 10), service_type: "CORRECTIVE",
@@ -502,9 +503,13 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
     setBusy(true);
     const { data, error } = await fleet.getFleetWorkspace();
     setBusy(false);
-    if (error) { setMessage(err(error)); return; }
+    if (error) { loadErrorRef.current = err(error); setMessage(loadErrorRef.current); return; }
     setWorkspace((data || EMPTY) as Workspace);
-    setMessage("");
+    // Clear only this loader's stale error. V17 cleared every message here,
+    // which erased the success feedback set just before each action's reload.
+    const staleError = loadErrorRef.current;
+    loadErrorRef.current = null;
+    if (staleError) setMessage(current => current === staleError ? "" : current);
   }
   async function loadDocuments() {
     const { data, error } = await fleet.listFleetAssetDocuments({ p_owner_type: null, p_owner_id: null });
@@ -959,6 +964,9 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
     if (error) { setMessage(err(error)); return; }
     setDriverModalOpen(false);
     setMessage(editingDriverId ? "Data supir berhasil diperbarui." : "Supir baru berhasil ditambahkan.");
+    // New drivers default to PROSES while the list defaults to AKTIF, so the
+    // saved row vanished and looked like a failed save. Keep it visible.
+    if (driverStatusFilter !== "ALL" && driverForm.status !== driverStatusFilter) setDriverStatusFilter("ALL");
     await load();
   }
   function activeDriverExportCols() {
@@ -1064,6 +1072,8 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
     const { error } = await fleet.setFleetUnitStatus({ p_id: row.id, p_status: status });
     setBusy(false);
     if (error) { setMessage(err(error)); return; }
+    // V17 changed the status silently; a one-click change needs visible feedback.
+    setMessage(`Status unit ${row.plate_number} diubah menjadi ${UNIT_STATUS_LABEL[status] || status}.`);
     await load();
   }
   async function removeUnit(row: UnitRow) {
@@ -1685,7 +1695,7 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
                 <button type="button" className={driverView === "list" ? "active" : ""} onClick={() => setDriverView("list")}>☰ Semua</button>
                 <button type="button" className={driverView === "grup" ? "active" : ""} onClick={() => setDriverView("grup")}>🏆 Per Grup</button>
               </div>
-              <button type="button" onClick={() => setDriverExportOpen(true)}>⬇ Download Data</button>
+              <button type="button" className="secondary-action" onClick={() => setDriverExportOpen(true)}>⬇ Download Data</button>
               {!readOnly && <button type="button" className="primary-action" onClick={openNewDriver}>+ Tambah Supir</button>}
             </div>
           </div>
@@ -1801,7 +1811,7 @@ export default function FleetModule({ readOnly = false, canManageAccess = false,
                   ) : readOnly ? (
                     <small>Belum ditugaskan</small>
                   ) : (
-                    <button type="button" className="fleet-link-action" onClick={() => openAssignForDriver(row)} disabled={row.status !== "AKTIF"}>Tugaskan unit</button>
+                    <button type="button" className="fleet-link-action" onClick={() => openAssignForDriver(row)} disabled={row.status !== "AKTIF"} title={row.status !== "AKTIF" ? "Ubah status supir menjadi Aktif terlebih dahulu" : undefined}>Tugaskan unit</button>
                   )}
                 </div>
                 <div><span className={`fleet-pill status-${row.status.toLowerCase()}`}>{DRIVER_STATUS_LABEL[row.status]}</span></div>

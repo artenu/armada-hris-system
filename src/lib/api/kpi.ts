@@ -22,6 +22,7 @@ export function kpiApi(client: StandaloneAuthClient = standaloneAuthClient) {
     saveKpiTemplate: post("/api/kpi/templates"),
     getKpiOperationalWorkspace: get("/api/kpi/operational-workspace"),
     getKpiPeriodDetail: get("/api/kpi/periods/:p_period_id/detail"),
+    createKpiPeriod: post("/api/kpi/periods"),
     openKpiOperationalPeriod: post("/api/kpi/periods/:p_period_id/open"),
     finalizeKpiPeriod: post("/api/kpi/periods/:p_period_id/finalize"),
     getKpiEvidenceEntries: get("/api/kpi/target-items/:p_target_item_id/evidence"),

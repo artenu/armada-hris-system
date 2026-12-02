@@ -39,6 +39,7 @@ import { APP_VERSION_LABEL } from "../lib/version";
 import "../styles/standalone-auth.css";
 import "../features/payroll/payroll.css";
 import "../features/requests/services.css";
+import "../styles/ui2.css";
 
 type Screen = "loading" | "login" | "landing" | "profile" | "profileReviews" | "approvals" | "directory" | "attendance" | "leave" | "requests" | "password" | "mfa" | "invited" | Phase4Screen | Phase2Screen | V17Screen;
 const noCapabilities: Capabilities = { hcga: false, director: false, employee_linked: false };
@@ -267,7 +268,7 @@ export default function StandaloneAuthShell() {
       notificationCount={notificationCenter.count} onNotifications={notificationCenter.open} avatarUrl={dashboardSummary.photoUrl}
       settingsScreen={visibleItems.some(([item]) => item === "settings") ? "settings" : visibleItems.some(([item]) => item === "accounts") ? "accounts" : caps?.employee_linked ? "settings" : null}
       badges={notificationCenter.badges} portalSwitch={switchable ? { label: portalSwitchLabel(portalMode), onSwitch: switchPortal } : null} />
-    <section className="content standalone-v17-content">
+    <section className="content standalone-v17-content ui2">
       {screen !== "landing" && <div className="context-backbar"><span className="icon-btn-wrap"><button type="button" className="icon-only-btn" aria-label="Kembali ke Beranda" onClick={() => navigate("landing")}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg><span>Kembali</span>
       </button></span></div>}
@@ -278,11 +279,11 @@ export default function StandaloneAuthShell() {
       {screen === "approvals" && approvals && <ApprovalQueue employeeLinked={Boolean(caps?.employee_linked)} reviewer={adminPortal} hcga={Boolean(caps?.hcga && adminPortal)} onAuthError={handleOperationAuthError} />}
       {screen === "directory" && <EmployeeDirectoryWorkspace onAuthError={handleOperationAuthError} />}
       {screen === "attendance" && <>{caps?.employee_linked && <MyAttendancePeriodView onCorrection={() => document.querySelector(".standalone-correction-form")?.scrollIntoView({ behavior: "smooth", block: "start" })} />}
-        <StandaloneAttendance onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={adminPortal} onAuthError={handleOperationAuthError} /></>}
+        <StandaloneAttendance todayOnly={Boolean(caps?.employee_linked)} onAuthError={handleOperationAuthError} /><AttendanceWorkflow reviewer={adminPortal} onAuthError={handleOperationAuthError} /></>}
       {screen === "attendanceAdmin" && caps?.hcga && <AttendanceAdminModule onOpenApprovals={() => navigate("approvals")} />}
       {screen === "accounts" && isSuperAdmin(user) && <AccountsModule onGreeting={() => promptPreferredName(dashboardSummary.portal?.preferred_name || user.full_name.split(" ")[0], reloadDashboard, (text) => window.alert(text))} />}
       {screen === "organization" && caps && (isSuperAdmin(user) || caps.director) && <OrganizationModule canEditMaster={isSuperAdmin(user)} canEditManagers={isSuperAdmin(user)} />}
-      {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga && adminPortal} />}
+      {screen === "announcements" && caps && <AnnouncementModule canPublish={caps.hcga && adminPortal} canMarkRead={Boolean(caps.employee_linked)} />}
       {screen === "settings" && caps && (caps.employee_linked || caps.director) && <SettingsModule director={caps.director} displayName={profile?.employee?.full_name || user.full_name}
         greetingFallback={user.full_name.split(" ")[0]} onChanged={reloadDashboard} onSignOut={() => void logout()} />}
       {screen === "tasks" && caps && <TaskModule myEmployeeId={user.employee_id} adminView={(caps.hcga && adminPortal) || caps.director} employeeView={caps.employee_linked && !caps.director && !adminPortal} canCreateAsAdmin={isSuperAdmin(user)} canSetManager={caps.hcga} />}

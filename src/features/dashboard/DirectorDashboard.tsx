@@ -36,14 +36,17 @@ export function DirectorDashboard({ onNavigate, photoUrl, attendanceDetail }: { 
   useEffect(() => { void standaloneAuthClient.requestOperation<CommandSummary>("/api/dashboard/hcga-command-summary").then(setSummary).catch(() => setSummary(null)); }, []);
   const reviews = (workspace?.kpi_reviews || []).filter(row => kpiFilter === "all" || row.department === kpiFilter);
   const departments = Array.from(new Set((workspace?.kpi_reviews || []).map(row => row.department))).sort();
-  const average = reviews.length ? reviews.reduce((sum, row) => sum + Number(row.total_score || 0), 0) / reviews.length : 0;
+  // Average only final (published/acknowledged) scores: drafts have no score yet and
+  // cancelled documents left the period. Counting them as 0 showed 92 / 16 docs = 5.8.
+  const scored = reviews.filter(row => (row.status === "published" || row.status === "acknowledged") && row.total_score !== null);
+  const average = scored.length ? scored.reduce((sum, row) => sum + Number(row.total_score), 0) / scored.length : 0;
   const stage = (() => { const rows = reviews.filter(row => row.status !== "cancelled");
     return { total: rows.length, hcga: rows.filter(row => row.status === "employee_draft").length, manager: rows.filter(row => row.status === "waiting_manager").length,
       final: rows.filter(row => row.status === "manager_reviewed" || row.status === "hcga_validation").length, published: rows.filter(row => row.status === "published" || row.status === "acknowledged").length }; })();
   const name = workspace?.profile?.full_name || "Direktur";
   const attendance = workspace?.attendance;
 
-  return <section className="director-dashboard">
+  return <section className="director-dashboard ui2">
     <div className="exec-hero theme-director"><div className="exec-hero-photo">{photoUrl ? <img src={photoUrl} alt="Foto profil" /> : name.split(" ").slice(0, 2).map(x => x[0]).join("")}</div>
       <div className="exec-hero-copy"><small>Executive workspace</small><h2>{name}</h2><p>Direktur · {APP_VERSION_LABEL}</p></div>
       <div className="exec-hero-actions"><select aria-label="Periode KPI" value={period} onChange={e => setPeriod(e.target.value)}>{(workspace?.periods || []).map(item => <option key={item.id} value={item.id}>{item.code}</option>)}</select></div></div>
@@ -51,7 +54,7 @@ export function DirectorDashboard({ onNavigate, photoUrl, attendanceDetail }: { 
     <div className="director-stats"><article><span>Karyawan aktif</span><strong>{workspace?.headcount?.active || 0}</strong><small>{workspace?.headcount?.inactive || 0} nonaktif</small></article>
       <article><span>Bawahan langsung</span><strong>{workspace?.headcount?.direct_reports || 0}</strong><small>SPV/pimpinan dalam hierarki</small></article>
       <article><span>Menunggu keputusan</span><strong>{workspace?.pending_requests.length || 0}</strong><small>Cuti, izin, dan layanan</small></article>
-      <article><span>Rata-rata KPI</span><strong>{average.toFixed(1)}</strong><small>{reviews.length} penilaian periode</small></article></div>
+      <article><span>Rata-rata KPI</span><strong>{scored.length ? average.toFixed(1) : "—"}</strong><small>{scored.length} dari {stage.total} penilaian terbit</small></article></div>
     <div className="director-grid">
       <section className="panel director-approval"><div className="section-heading compact"><div><p className="eyebrow">PERLU KEPUTUSAN</p><h2>Persetujuan bawahan</h2></div><button onClick={() => onNavigate("requests")}>Lihat semua</button></div>
         {!workspace?.pending_requests.length ? <p className="empty-dashboard-note">Tidak ada pengajuan yang menunggu keputusan.</p> : workspace.pending_requests.slice(0, 5).map(request =>

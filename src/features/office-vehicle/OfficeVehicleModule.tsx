@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { officeVehicle } from "./api/officeVehicle.ts";
 import { UsagePdfChecklistItem, UsagePdfBodySide, buildOfficeVehicleUsagePdf, buildOfficeVehicleMonthlyRecapPdf, UsagePdfData, buildOfficeVehicleUsageBatchPdf } from "../../lib/documents/officeVehicleUsagePdf";
 import type { Workspace, EmployeeOption, VehicleRow, MyActiveUsage, ChecklistItem, BodyPhotos, BodySide, BodyCondition, TirePsi, VehicleDraft, OilChangeRow, HistoryRow, UsageDetail, RecapRow, VehicleStatus } from "./types";
@@ -10,6 +10,7 @@ export default function OfficeVehicleModule({ admin = false, director = false }:
   const [workspace, setWorkspace] = useState<Workspace>(EMPTY_WORKSPACE);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const loadErrorRef = useRef<string | null>(null);
   const [tab, setTab] = useState<"pakai" | "data" | "riwayat">("pakai");
 
   const isAdmin = workspace.is_admin || admin;
@@ -21,10 +22,14 @@ export default function OfficeVehicleModule({ admin = false, director = false }:
 
   async function load() {
     const { data, error } = await officeVehicle.getOfficeVehicleWorkspace();
-    if (error) setMessage(err(error));
+    if (error) { loadErrorRef.current = err(error); setMessage(loadErrorRef.current); }
     else {
       setWorkspace((data || EMPTY_WORKSPACE) as Workspace);
-      setMessage("");
+      // Clear only this loader's stale error; V17 cleared every message here,
+      // erasing the success feedback set just before each action's reload.
+      const staleError = loadErrorRef.current;
+      loadErrorRef.current = null;
+      if (staleError) setMessage(current => current === staleError ? "" : current);
     }
   }
   useEffect(() => { void load(); }, []);
@@ -907,6 +912,9 @@ export default function OfficeVehicleModule({ admin = false, director = false }:
                 </>
               )}
             </main>
+            {/* The page-level message sits under this backdrop; repeat it here so
+                a validation error explains why "Pakai/Kembalikan mobil" did nothing. */}
+            {message && <div className="fleet-message" role="alert"><span>{message}</span></div>}
             <footer>
               <button type="button" onClick={closeWizard}>Batal</button>
               <button type="button" className="primary-action" disabled={busy} onClick={() => void submitWizard()}>
@@ -978,6 +986,7 @@ export default function OfficeVehicleModule({ admin = false, director = false }:
                 </div>
               </div>
             </main>
+            {message && <div className="fleet-message" role="alert"><span>{message}</span></div>}
             <footer>
               <button type="button" onClick={() => setVehicleModalOpen(false)}>Batal</button>
               <button type="button" className="primary-action" disabled={busy} onClick={() => void saveVehicle()}>{busy ? "Menyimpan…" : "Simpan"}</button>
@@ -1037,6 +1046,7 @@ export default function OfficeVehicleModule({ admin = false, director = false }:
                 )}
               </div>
             </main>
+            {message && <div className="fleet-message" role="alert"><span>{message}</span></div>}
             <footer>
               <button type="button" onClick={() => setOilModalVehicle(null)}>Batal</button>
               <button type="button" className="primary-action" disabled={busy} onClick={() => void saveOilChange()}>{busy ? "Menyimpan…" : oilEditingId ? "Perbarui" : "Simpan"}</button>

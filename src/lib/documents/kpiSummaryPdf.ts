@@ -22,13 +22,14 @@ type Col = { key: keyof KpiSummaryRow; label: string; w: number; align: "left" |
 
 const COLS: Col[] = [
   { key: "no", label: "No", w: 7, align: "center" },
-  { key: "employeeNo", label: "No. Induk", w: 16, align: "left" },
+  // 16 mm cut "DEV-CL-MV3YEWFN-A" and 13-digit NIKs to their first 9 characters.
+  { key: "employeeNo", label: "No. Induk", w: 30, align: "left" },
   { key: "fullName", label: "Nama Karyawan", w: 38, align: "left" },
   { key: "positionName", label: "Jabatan", w: 34, align: "left" },
   { key: "managerName", label: "Atasan Penilai", w: 34, align: "left" },
   { key: "finalScore", label: "Skor", w: 14, align: "center" },
   { key: "finalRating", label: "Rating", w: 24, align: "center" },
-  { key: "notes", label: "Catatan Pimpinan", w: 110, align: "left" },
+  { key: "notes", label: "Catatan Pimpinan", w: 96, align: "left" },
 ];
 const TABLE_WIDTH = COLS.reduce((s, c) => s + c.w, 0);
 

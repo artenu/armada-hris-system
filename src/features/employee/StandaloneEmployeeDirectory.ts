@@ -6,6 +6,13 @@ import { employeeProfileApi } from "./api/employeeProfile.ts";
 import { servedByApi } from "../../lib/api/ess.ts";
 
 export type DirectoryReferences = Record<ReferenceKind, ReferenceOption[]>;
+// Indonesian labels for raw detail values (same wording as the profile editor's options).
+const LIFECYCLE_LABEL: Record<string, string> = { probation: "Probation", permanent: "Karyawan tetap", contract_active: "Kontrak aktif",
+  pending_inactive: "Menunggu nonaktif", inactive: "Nonaktif" };
+const GENDER_LABEL: Record<string, string> = { male: "Laki-laki", female: "Perempuan" };
+const MARITAL_LABEL: Record<string, string> = { single: "Belum menikah", married: "Menikah", divorced: "Cerai", widowed: "Cerai mati" };
+const ADDRESS_LABEL: Record<string, string> = { ktp: "KTP", domicile: "Domisili" };
+const labelOf = (labels: Record<string, string>, value: string | null | undefined) => value ? labels[value] ?? value : null;
 const reportDimensions: Array<[EmployeeReportDimension, string]> = [
   ["company", "Perusahaan"], ["department", "Departemen"], ["division", "Divisi"], ["position", "Jabatan"],
   ["education", "Pendidikan"], ["gender", "Jenis kelamin"], ["employment", "Status kerja"],
@@ -42,6 +49,8 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
   }, [selected?.id]);
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState(false);
+  // Shown above the table after the editor closes; saving used to close both modals silently.
+  const [savedNotice, setSavedNotice] = useState("");
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const [reportOpen, setReportOpen] = useState(false);
@@ -101,7 +110,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
     finally { setExporting(false); }
   };
   const openDetail = (employee: Pick<DirectoryEmployee, "id" | "full_name" | "employee_no">) => {
-    setSelected(employee); setDetailData(null); setDetailError(""); setDetailPhotoUrl(null);
+    setSelected(employee); setDetailData(null); setDetailError(""); setDetailPhotoUrl(null); setSavedNotice("");
     void employeeApi.detail(employee.id).then((result) => setDetailData(result.employee))
       .catch((cause) => setDetailError(cause instanceof Error ? cause.message : "Detail belum tersedia."));
   };
@@ -160,14 +169,14 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
         ["Perusahaan", detailData.company], ["Departemen", detailData.department], ["Divisi", detailData.division],
         ["Jabatan", detailData.position], ["Lokasi kerja", detailData.work_location],
         ["Jenis kerja", detailData.employment_type], ["Status", statusLabel(detailData.status)],
-        ["Tanggal masuk", detailData.join_date], ["Status siklus kerja", detailData.lifecycle_status],
+        ["Tanggal masuk", detailData.join_date], ["Status siklus kerja", labelOf(LIFECYCLE_LABEL, detailData.lifecycle_status)],
         ["Tanggal lahir", detailData.birth_date], ["Tempat lahir", detailData.birth_place],
-        ["Jenis kelamin", detailData.gender], ["Status perkawinan", detailData.marital_status],
+        ["Jenis kelamin", labelOf(GENDER_LABEL, detailData.gender)], ["Status perkawinan", labelOf(MARITAL_LABEL, detailData.marital_status)],
         ["Nomor identitas", detailData.id_number], ["Pendidikan", detailData.education_level],
         ["Email kerja", detailData.work_email], ["Email pribadi", detailData.personal_email],
         ["Telepon", detailData.mobile_phone], ["Kontak darurat", detailData.emergency_contact_name],
         ["Telepon darurat", detailData.emergency_contact_phone],
-        ...detailData.addresses.map((address) => [`Alamat ${address.address_type}`, [address.street_address, address.village, address.district, address.city, address.province, address.postal_code].filter(Boolean).join(", ")]),
+        ...detailData.addresses.map((address) => [`Alamat ${labelOf(ADDRESS_LABEL, address.address_type)}`, [address.street_address, address.village, address.district, address.city, address.province, address.postal_code].filter(Boolean).join(", ")]),
       ] as Array<[string, string | null]>).map(([label, value]) => h("div", { key: label }, h("span", {}, label), h("strong", {}, value || "—")))),
       detailData && h("div", { className: "modal-actions" },
         onBiodata && h("button", { type: "button", className: "outline-action", disabled: biodataBusy, onClick: () => onBiodata(detailData.id) }, biodataBusy ? "Menyiapkan PDF…" : "Biodata PDF"),
@@ -181,7 +190,7 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
         h("button", { type: "button", className: "outline-action", "aria-expanded": reportOpen,
           onClick: () => setReportOpen(value => !value) }, "Laporan Dinamis"),
         h("button", { type: "button", className: "outline-action", disabled: exporting, onClick: () => void exportList() }, exporting ? "Menyiapkan…" : "Ekspor hasil"),
-        h("button", { type: "button", className: "primary-action", onClick: () => setCreating(true) }, "+ Tambah Karyawan"))),
+        h("button", { type: "button", className: "primary-action", onClick: () => { setSavedNotice(""); setCreating(true); } }, "+ Tambah Karyawan"))),
     denied ? h("p", { role: "alert" }, "Akses direktori hanya tersedia untuk admin HCGA dan Super Admin.") :
       h("div", {}, reportOpen && h("section", { className: "employee-report-builder" },
         h("div", { className: "employee-report-head" }, h("div", {}, h("p", { className: "eyebrow" }, "LAPORAN DINAMIS"),
@@ -208,10 +217,14 @@ export function StandaloneEmployeeDirectory({ query, data, references, counts, l
           h("span", {}, `Halaman ${reportPage} dari ${Math.ceil(report.total/report.page_size)}`),
           h("button", { type: "button", disabled: reportPage*report.page_size >= report.total || reportBusy,
             onClick: () => setReportPage(page => page+1) }, "Berikutnya"))),
-      summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError), h("div", { className: "employee-panel" }, toolbar, filters,
+      summary, exportError && h("p", { role: "alert", className: "request-feedback" }, exportError),
+      savedNotice && h("p", { role: "status", className: "request-feedback employee-saved-notice" }, savedNotice),
+      h("div", { className: "employee-panel" }, toolbar, filters,
         error && h("div", { role: "alert", className: "request-feedback" }, h("p", {}, error), h("button", { type: "button", onClick: onRetry }, "Coba lagi")),
         table, pages)), detail,
     (creating || editing) && h(EmployeeEditor, { employee: editing ? detailData : null, references,
       onClose: () => { setCreating(false); setEditing(false); },
-      onSaved: () => { setCreating(false); setEditing(false); setSelected(null); setDetailData(null); onRetry(); } }));
+      onSaved: (saved) => {
+        setSavedNotice(creating ? `Karyawan baru ${saved?.full_name ?? ""} berhasil ditambahkan.` : `Perubahan data ${saved?.full_name ?? ""} tersimpan.`);
+        setCreating(false); setEditing(false); setSelected(null); setDetailData(null); onRetry(); } }));
 }

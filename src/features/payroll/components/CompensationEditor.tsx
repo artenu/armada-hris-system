@@ -11,6 +11,18 @@ const fields = [
   ["monthly_deposit", "Deposit bulanan"], ["meal_daily", "Uang makan harian"]
 ] as const;
 
+const dayLabel = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString("id-ID");
+// Auto-generated baseline rows keep effective_to empty, and payroll always uses
+// the newest row, so an older open row really ended the day before the next one.
+function historyEnd(history: Array<Record<string, unknown>>, index: number) {
+  const row = history[index];
+  if (row.effective_to) return `s.d. ${dayLabel(String(row.effective_to).slice(0, 10))}`;
+  if (index === 0) return "Aktif";
+  const next = new Date(`${String(history[index - 1].effective_from).slice(0, 10)}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() - 1);
+  return `s.d. ${dayLabel(next.toISOString().slice(0, 10))}`;
+}
+
 // Used in Payroll (employee picker) and, as in V17, inside the HCGA employee
 // profile editor with a fixed employee.
 export function CompensationEditor({ employeeId: fixedEmployeeId }: { employeeId?: string } = {}) {
@@ -38,6 +50,7 @@ export function CompensationEditor({ employeeId: fixedEmployeeId }: { employeeId
     setValues(Object.fromEntries(fields.map(([key]) => [key, String(row[key] ?? 0)])));
     setEffective(String(row.effective_from || effective).slice(0, 10));
     setNote(String(row.note || "")); setUnlocked(true); setOpen(false);
+    if (!result.data?.length) setMessage("Karyawan ini belum punya master kompensasi. Isi nominal lalu simpan untuk membuatnya.");
   }
   async function save() {
     if (!employeeId || !unlocked) return;
@@ -54,9 +67,9 @@ export function CompensationEditor({ employeeId: fixedEmployeeId }: { employeeId
     {message && <div className="request-feedback" role="status">{message}</div>}
     {unlocked && <div className="payroll-compensation-grid">{fields.map(([key, label]) => <label key={key}>{label}<input type="number" min="0" value={values[key] || ""} onChange={(e) => setValues({ ...values, [key]: e.target.value })} /></label>)}<label>Berlaku sejak<input type="date" value={effective} onChange={(e) => setEffective(e.target.value)} /></label><label>Catatan<input value={note} onChange={(e) => setNote(e.target.value)} /></label><button type="button" disabled={busy} onClick={() => void save()}>Simpan kompensasi</button></div>}
     {unlocked && history.length > 0 && <div className="compensation-history"><h3>Riwayat kompensasi</h3>{history.map((row, index) => <article key={String(row.id ?? index)}>
-      <div><b>{new Date(`${String(row.effective_from).slice(0, 10)}T00:00:00`).toLocaleDateString("id-ID")}</b><span>{row.effective_to ? `s.d. ${new Date(`${String(row.effective_to).slice(0, 10)}T00:00:00`).toLocaleDateString("id-ID")}` : "Aktif"}</span></div>
+      <div><b>{new Date(`${String(row.effective_from).slice(0, 10)}T00:00:00`).toLocaleDateString("id-ID")}</b><span>{historyEnd(history, index)}</span></div>
       <strong>{new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(row.base_gross ?? 0))}</strong>
       <small>{`Pokok ${new Intl.NumberFormat("id-ID").format(Number(row.base_salary ?? 0))} · Kerajinan ${new Intl.NumberFormat("id-ID").format(Number(row.attendance_allowance ?? 0))} · Pulsa/transport/jabatan ${new Intl.NumberFormat("id-ID").format(Number(row.fixed_allowance ?? 0))} · Makan ${new Intl.NumberFormat("id-ID").format(Number(row.meal_allowance ?? 0))} · ${row.note || "Tanpa catatan"}`}</small></article>)}</div>}
-    {open && <div className="modal-backdrop" onMouseDown={() => setOpen(false)}><div className="employee-modal compensation-pin-modal" role="dialog" aria-modal="true" aria-label="Verifikasi PIN Payroll" onMouseDown={(e) => e.stopPropagation()}><div className="modal-heading"><div><p className="eyebrow">AKSES KOMPENSASI</p><h2>Verifikasi PIN Payroll</h2></div><button type="button" aria-label="Tutup" onClick={() => setOpen(false)}>×</button></div><label>PIN Payroll<input type="password" inputMode="numeric" autoComplete="off" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} /></label><div className="modal-actions"><button type="button" className="reject-button" onClick={() => setOpen(false)}>Batal</button><button type="button" className="primary-action" disabled={busy || pin.length !== 6} onClick={() => void unlock()}>Buka rincian</button></div></div></div>}
+    {open && <div className="modal-backdrop" onMouseDown={() => setOpen(false)}><div className="employee-modal compensation-pin-modal" role="dialog" aria-modal="true" aria-label="Verifikasi PIN Payroll" onMouseDown={(e) => e.stopPropagation()}><div className="modal-heading"><div><p className="eyebrow">AKSES KOMPENSASI</p><h2>Verifikasi PIN Payroll</h2></div><button type="button" aria-label="Tutup" onClick={() => setOpen(false)}>×</button></div><label>PIN Payroll<input type="password" inputMode="numeric" autoComplete="off" maxLength={6} autoFocus value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} onKeyDown={(e) => { if (e.key === "Enter" && !busy && pin.length === 6) void unlock(); }} /></label><div className="modal-actions"><button type="button" className="reject-button" onClick={() => setOpen(false)}>Batal</button><button type="button" className="primary-action" disabled={busy || pin.length !== 6} onClick={() => void unlock()}>Buka rincian</button></div></div></div>}
   </section>;
 }

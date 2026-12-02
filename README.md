@@ -17,8 +17,6 @@ app/                  Modul-modul aplikasi (Assessment, Fleet, KPI, Office Vehic
                        Org Assessment, Training, Travel, generator PDF, dsb.)
 public/                Aset statis (logo, favicon, manifest PWA)
 scripts/               Script utilitas (generator data KPI)
-supabase/migrations/   Riwayat migrasi skema database (SQL, berurutan)
-supabase/region-data/  Data referensi wilayah Indonesia (provinsi/kota/kecamatan/desa)
 ```
 
 ## Menjalankan secara lokal
@@ -59,4 +57,4 @@ Repo ini di-push dari source lokal versi **V15.202** (deploy terakhir, akhir Agu
 ## Catatan
 
 - Jangan commit file `.env` atau kredensial deploy (FTP/cPanel) ke repo ini — sudah dikecualikan lewat `.gitignore`.
-- Migrasi SQL Supabase di `supabase/migrations/` sudah diterapkan ke project Supabase yang berjalan; jalankan migrasi baru lewat Supabase CLI atau dashboard saat menambah fitur.
+- Supabase sudah tidak dipakai. Perubahan skema database ditulis sebagai migrasi di `armada-single-system-be/database/migrations/`; riwayat migrasi Supabase lama tetap ada di riwayat Git.

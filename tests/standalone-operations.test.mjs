@@ -11,7 +11,7 @@ import { AttendanceWorkflow, attendancePeriodNavigation } from '../src/features/
 import { LeaveWorkflow } from '../src/features/leave/LeaveWorkflow.ts';
 import { RequestWorkflow } from '../src/features/requests/RequestWorkflow.ts';
 import { RequestList } from '../src/components/RequestList.ts';
-import { operationMessage } from '../src/lib/operations.ts';
+import { attendanceStatusLabel, operationMessage, requestStatusLabel } from '../src/lib/operations.ts';
 import { StandaloneNavigation } from '../src/layouts/navigation/StandaloneNavigation.ts';
 const id='00000000-0000-4000-8000-000000000001';
 test('attendance period navigation orders periods and disables both boundaries',()=>{
@@ -68,6 +68,9 @@ test('rule/API error states retain normalized code and friendly message',async()
  assert.match(operationMessage(new AuthApiError('INSUFFICIENT_LEAVE_BALANCE',422)),/Saldo cuti/);
  assert.match(operationMessage(new AuthApiError('LEAVE_INTERVAL_OVERLAP',409)),/bertabrakan/);
  assert.match(operationMessage(new AuthApiError('FORBIDDEN',403)),/tidak berwenang/);
+ assert.match(operationMessage(new AuthApiError('ATTENDANCE_DAY_MISSING',422)),/Belum ada catatan absensi.*input absensi manual/);
+ assert.equal(requestStatusLabel('rejected'),'Ditolak'); assert.equal(requestStatusLabel('submitted'),'Menunggu'); assert.equal(requestStatusLabel('unknown_x'),'unknown_x');
+ assert.equal(attendanceStatusLabel('late'),'Terlambat'); assert.equal(attendanceStatusLabel('duty_outside'),'Dinas luar'); assert.equal(attendanceStatusLabel(null),'—');
 });
 test('Phase 1 views render loading/forms without administrator controls for employee',()=>{
  for(const [Component,label] of [[AttendanceWorkflow,'Ajukan Koreksi'],[LeaveWorkflow,'Cuti / Izin'],[RequestWorkflow,'Layanan / Request']]) {

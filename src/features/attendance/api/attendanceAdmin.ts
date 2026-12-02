@@ -36,6 +36,18 @@ export type LeaveCard = {
     lama: number | string; sisa_kuota: number | string | null; keterangan: string | null; status: string }>;
 };
 
+// Attendance points (titik absensi) and approved-leave cancellation (migration 053).
+export type GeofenceRow = { id: string; code: string; name: string; work_location_id: string; work_location_name: string | null;
+  latitude: number; longitude: number; radius_m: number; is_active: boolean; updated_at: string };
+export type GeofenceLocation = { id: string; code: string; name: string; city: string | null; active_employees: number; active_geofences: number };
+export type GeofenceWorkspace = { geofences: GeofenceRow[]; locations: GeofenceLocation[] };
+export type GeofenceHistoryRow = { id: string; action: "created" | "updated"; before: Partial<GeofenceRow> | null; after: Partial<GeofenceRow>;
+  actor_name: string; created_at: string };
+export type ApprovedLeaveRow = { id: string; request_no: string; employee_id: string; employee_no: string; full_name: string; leave_type: string;
+  start_date: string; end_date: string; days: number; reason: string | null; resolved_at: string | null };
+export type LeaveCancelResult = { request_no: string; leave_type: string; balance_released: number; attendance_days_recalculated: number;
+  future_days_cleared: number; payroll_recalc_needed: boolean };
+
 export function attendanceAdminApi(client: StandaloneAuthClient = standaloneAuthClient) {
   const b = "/api/attendance/admin";
   return {
@@ -56,5 +68,11 @@ export function attendanceAdminApi(client: StandaloneAuthClient = standaloneAuth
     recalculate: endpoint<{ processed?: number; rows_before?: number; rows_after?: number }>(client, "POST", `${b}/recalculate`),
     leaveBalances: (year: number) => toResult(client.requestOperation<LeaveBalanceResult>(`/api/leave/balances?year=${year}`)),
     leaveCard: (employeeId: string, year: number) => toResult(client.requestOperation<LeaveCard>(`/api/leave/employees/${enc(employeeId)}/card?year=${year}`)),
+    geofences: endpoint<GeofenceWorkspace>(client, "GET", `${b}/geofences`),
+    geofenceHistory: endpoint<GeofenceHistoryRow[]>(client, "GET", `${b}/geofences/:p_id/history`),
+    saveGeofence: endpoint<string>(client, "POST", `${b}/geofences`),
+    approvedLeaves: (year: number) => toResult(client.requestOperation<{ result: ApprovedLeaveRow[] }>(`/api/leave/approved?year=${year}`).then(body => body.result)),
+    cancelApprovedLeave: (id: string, reason: string) => toResult(client.requestOperation<{ result: LeaveCancelResult }>(
+      `/api/leave/requests/${enc(id)}/hcga-cancel`, "POST", { reason }).then(body => body.result)),
   };
 }

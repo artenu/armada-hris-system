@@ -30,6 +30,8 @@ export const payrollApi = {
   adjustment: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/adjustments"),
   paymentDecision: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/payment-decisions"),
   resultReview: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/result-reviews"),
+  directDeduction: endpoint<{ deleted: boolean; amount?: number }>(standaloneAuthClient, "PUT", "/api/payroll/runs/:p_run_id/direct-deductions"),
+  zeroPayNote: endpoint<{ id: string; note: string | null }>(standaloneAuthClient, "PUT", "/api/payroll/results/:p_result_id/zero-pay-note"),
   compensationRead: endpoint<Array<Record<string, unknown>>>(standaloneAuthClient, "POST", "/api/payroll/compensation/read"),
   compensationSave: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/compensation"),
   changePin: endpoint<unknown>(standaloneAuthClient, "POST", "/api/payroll/change-pin"),

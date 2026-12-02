@@ -188,7 +188,9 @@ test('U5 Persetujuan keeps its data, decisions and conditions', () => {
   const queue = readFileSync('src/features/approvals/ApprovalQueue.tsx', 'utf8');
   assert.doesNotMatch(queue, /RequestList\.ts/, 'Persetujuan has its own list');
   for (const call of ['getRequests(true)', 'getLeaveRequests(true)', '"/api/profile-reviews"', 'leaveDetail(id, true)', 'requestDetail(id, true)',
-    'state.run(() => decideLeave(id, action, body))', 'state.run(() => decideRequest(id, action, body))']) assert.ok(queue.includes(call), call);
+    'state.run(() => decideLeave(id, action, body))', 'decideRequest(id, action, body)',
+    // V17 listed attendance corrections in this inbox too; they use their own HCGA endpoints.
+    'getCorrections(true)', 'correctionDetail(id, true)', 'isCorrection(id) ? decideCorrection(id, action, body) : decideRequest(id, action, body)']) assert.ok(queue.includes(call), call);
   for (const condition of ['actionableLeave.length > 0 &&', '{reviewer && <section', '{selected && <ApprovalRequestDetail', '{hcga && <ProfileReviewWorkspace embedded />}',
     '!state.busy && !actionableLeave.length && !requests.length && !hcga &&']) assert.ok(queue.includes(condition), condition);
   assert.match(queue, /<PageHeader eyebrow="WORKFLOW · TAHAP 1" title="Antrean Persetujuan"/);
@@ -205,10 +207,11 @@ test('U5 Persetujuan keeps its data, decisions and conditions', () => {
   assert.match(list, /onClick=\{requestClose\}>Batal</);
   assert.match(list, /title="Buang catatan keputusan\?"/);
   assert.match(list, /\{attempted && error && <p role="alert"/, 'decision errors inside the dialog');
-  // The shared RequestList used by Absensi, Cuti / Izin and Layanan Saya is unchanged.
+  // The shared RequestList used by Absensi, Cuti / Izin and Layanan Saya keeps its decision flow.
   const shared = readFileSync('src/components/RequestList.ts', 'utf8');
   assert.match(shared, /onMouseDown: \(\) => setDecision\(null\)/);
-  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, request\.status\)/);
+  // The pill keeps the raw status as its CSS class (colour) and shows the Indonesian label.
+  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, requestStatusLabel\(request\.status\)\)/);
 });
 
 test('U5 Persetujuan styles stay on Persetujuan', () => {
@@ -240,7 +243,8 @@ test('U5 Layanan Saya keeps its API contracts, validations, cancel reason rule a
   assert.match(list, /title: "Buang catatan keputusan\?"/);
   // The shared RequestList and AttendanceWorkflow remain untouched.
   const shared = readFileSync('src/components/RequestList.ts', 'utf8');
-  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, request\.status\)/);
+  // The pill keeps the raw status as its CSS class (colour) and shows the Indonesian label.
+  assert.match(shared, /h\("span", \{ className: `status-pill \$\{request\.status\}` \}, requestStatusLabel\(request\.status\)\)/);
 });
 
 test('U5 Layanan Saya styles stay scoped to Layanan Saya and its dialogs', () => {
@@ -260,3 +264,37 @@ test('U5 Layanan Saya styles stay scoped to Layanan Saya and its dialogs', () =>
   assert.deepEqual(outside, []);
 });
 
+
+test('HCGA manages attendance points and cancels approved leave through fixed routes', () => {
+  const api = readFileSync(new URL('../src/features/attendance/api/attendanceAdmin.ts', import.meta.url), 'utf8');
+  assert.match(api, /geofences: endpoint<GeofenceWorkspace>\(client, "GET", `\$\{b\}\/geofences`\)/);
+  assert.match(api, /geofenceHistory: endpoint<GeofenceHistoryRow\[\]>\(client, "GET", `\$\{b\}\/geofences\/:p_id\/history`\)/);
+  assert.match(api, /saveGeofence: endpoint<string>\(client, "POST", `\$\{b\}\/geofences`\)/);
+  assert.match(api, /`\/api\/leave\/approved\?year=\$\{year\}`/);
+  assert.match(api, /`\/api\/leave\/requests\/\$\{enc\(id\)\}\/hcga-cancel`, "POST", \{ reason \}/);
+  const module = readFileSync(new URL('../src/features/attendance/AttendanceAdminModule.tsx', import.meta.url), 'utf8');
+  assert.match(module, /\{attendanceSection === "settings" && <div className="settings-grid">\s*<GeofencePanel \/>/);
+  assert.match(module, /<ApprovedLeavePanel year=\{leaveBalances\.year\} onChanged=\{\(\) => void loadLeaveBalances\(\)\} \/>/);
+  const geofence = readFileSync(new URL('../src/features/attendance/GeofencePanel.tsx', import.meta.url), 'utf8');
+  assert.match(geofence, /radius < 50 \|\| radius > 1000/);
+  assert.match(geofence, /active_employees > 0 && location\.active_geofences === 0/);
+  assert.doesNotMatch(geofence, /window\.(confirm|alert)/);
+  const leave = readFileSync(new URL('../src/features/attendance/ApprovedLeavePanel.tsx', import.meta.url), 'utf8');
+  assert.match(leave, /reason\.trim\(\)\.length < 5/);
+  assert.match(leave, /payroll_recalc_needed/);
+  assert.doesNotMatch(leave, /window\.(confirm|alert)/);
+});
+
+test('Kasbon & Deposit shows Indonesian labels, real installment history and confirms recalculation', () => {
+  const source = readFileSync(new URL('../src/features/deposits/components/DepositsWorkspace.tsx', import.meta.url), 'utf8');
+  assert.match(source, /refund_due: "Menunggu pengembalian", refunded: "Sudah dikembalikan"/);
+  assert.match(source, /contribution: "Setoran", refund: "Pengembalian", adjustment: "Penyesuaian"/);
+  assert.match(source, /Cicilan ke-\$\{row\.installment_no/);
+  // The server divides the principal (create_employee_loan); the form sends that amount.
+  assert.match(source, /p_installment_count: loanCount, p_installment_amount: loanInstallment/);
+  assert.doesNotMatch(source, /placeholder="Nominal angsuran"/);
+  // Recalculation is applied only from the confirmation dialog.
+  assert.match(source, /onClick=\{\(\) => id && setSuggestionToApply\(\{ id, row: s \}\)\}>Terapkan</);
+  assert.match(source, /bankLine\(r\)/);
+  assert.doesNotMatch(source, /window\.(confirm|alert)/);
+});

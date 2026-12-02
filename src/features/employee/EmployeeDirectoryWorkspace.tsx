@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AuthApiError, standaloneAuthClient, type DirectoryPage, type DirectoryQuery, type ReferenceKind } from "../../lib/api/apiClient";
 import { StandaloneEmployeeDirectory, type DirectoryReferences } from "./StandaloneEmployeeDirectory";
-import { EmployeeProfileEditor, buildEmployeeBiodata } from "./EmployeeProfileEditor.tsx";
+import { EmployeeProfileEditor, buildEmployeeBiodata, loadNamedAddresses } from "./EmployeeProfileEditor.tsx";
 import { employeeProfileApi } from "./api/employeeProfile.ts";
 import PdfBiodataViewer from "../../components/PdfBiodataViewer.tsx";
 
@@ -28,8 +28,8 @@ export function EmployeeDirectoryWorkspace({ onAuthError }: { onAuthError: (erro
     try {
       const { data: full, error: loadError } = await employeeProfileApi().load(id);
       if (loadError || !full) throw new Error(loadError?.message || "Biodata belum tersedia.");
-      const blob = await buildEmployeeBiodata(full.profile);
-      setBiodata({ title: `Biodata — ${full.profile.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${full.profile.full_name.replace(/s+/g, "_")}.pdf` });
+      const blob = await buildEmployeeBiodata(full.profile, await loadNamedAddresses(id));
+      setBiodata({ title: `Biodata — ${full.profile.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${full.profile.full_name.replace(/\s+/g, "_")}.pdf` });
     } catch (cause) { window.alert(cause instanceof Error ? cause.message : "Gagal menyiapkan PDF biodata."); }
     finally { setBiodataBusy(false); }
   }

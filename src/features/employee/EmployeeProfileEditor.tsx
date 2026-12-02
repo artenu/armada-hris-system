@@ -5,6 +5,7 @@
 // Payroll editor, as V17 embedded it here.
 import { useEffect, useState, type FormEvent } from "react";
 import { employeeProfileApi, fullProfileFields, type FullProfile } from "./api/employeeProfile.ts";
+import { employeeApi } from "./api/employeeApi.ts";
 import { AddressFields } from "../profile/ProfileWorkflow.tsx";
 import { normalizeAddress, type ProfileAddress } from "../profile/profileAddress.ts";
 import type { DirectoryReferences } from "./StandaloneEmployeeDirectory.ts";
@@ -23,12 +24,30 @@ function ageInYears(value: string | null | undefined) {
 }
 const addressComplete = (value: ProfileAddress) => Boolean(value.street_address?.trim() && value.province_code && value.city_code && value.district_code && value.village_code && value.postal_code);
 
-export async function buildEmployeeBiodata(employee: FullProfile) {
+type NamedAddress = { address_type: string; street_address: string | null; village: string | null; district: string | null;
+  city: string | null; province: string | null; postal_code: string | null };
+const MARITAL_LABEL: Record<string, string> = { single: "Belum menikah", married: "Menikah", divorced: "Cerai" };
+// The full-profile API stores addresses as region codes only and the legacy `address`
+// column is empty, so the PDF printed "Alamat: -". Named addresses come from the
+// employee detail API (the same source as the Detail dialog).
+function addressLine(addresses: NamedAddress[] | undefined) {
+  const text = (a: NamedAddress) => [a.street_address, a.village, a.district, a.city, a.province, a.postal_code].filter(Boolean).join(", ");
+  const ktp = addresses?.find(a => a.address_type === "ktp"), dom = addresses?.find(a => a.address_type === "domicile");
+  if (!ktp && !dom) return null;
+  const parts = [ktp && `KTP: ${text(ktp)}`, dom && (ktp && text(dom) === text(ktp) ? "Domisili: sama dengan KTP" : `Domisili: ${text(dom)}`)];
+  return parts.filter(Boolean).join(" · ");
+}
+export async function loadNamedAddresses(employeeId: string): Promise<NamedAddress[]> {
+  try { return (await employeeApi.detail(employeeId)).employee.addresses; } catch { return []; }
+}
+
+export async function buildEmployeeBiodata(employee: FullProfile, addresses?: NamedAddress[]) {
   const e = (key: string) => (employee[key] ?? null) as string | null;
   return buildBiodataPdfBlob({ docTitle: "BIODATA KARYAWAN", subtitle: `${employee.full_name} · ${employee.employee_no}`, sections: [
     { heading: "Data Diri", fields: [["Nama Lengkap", employee.full_name], ["No. Induk Karyawan", employee.employee_no], ["NIK", e("id_number")], ["NPWP", e("npwp_number")],
       ["Tempat Lahir", e("birth_place")], fieldDate("Tanggal Lahir", e("birth_date")), ["Jenis Kelamin", e("gender") === "male" ? "Laki-laki" : e("gender") === "female" ? "Perempuan" : e("gender")],
-      ["Status Pernikahan", e("marital_status")], ["Pendidikan Akhir", e("education_level")], ["Alamat", e("address")]] },
+      ["Status Pernikahan", MARITAL_LABEL[e("marital_status") ?? ""] ?? e("marital_status")], ["Pendidikan Akhir", e("education_level")],
+      ["Alamat", addressLine(addresses) ?? e("address")]] },
     { heading: "Kontak", fields: [["No. HP", e("mobile_phone")], ["Email Kantor", e("work_email")], ["Email Pribadi", e("personal_email")], ["Kontak Darurat", e("emergency_contact_name")], ["No. Telepon Darurat", e("emergency_contact_phone")]] },
     { heading: "Kepegawaian", fields: [["Perusahaan", e("company")], ["Jabatan", e("position")], ["Departemen", e("department")], ["Divisi", e("division")], ["Lokasi Kerja", e("work_location")],
       ["Jenis Kepegawaian", e("employment_type")], ["Hubungan Kerja", e("employment_relationship") === "pkwtt" ? "PKWTT" : e("employment_relationship") === "pkwt" ? "PKWT" : e("employment_relationship")],
@@ -92,7 +111,7 @@ export function EmployeeProfileEditor({ employeeId, references, onBack, onSaved 
   }
   async function viewBiodata() {
     if (!data) return; setPdfBusy(true);
-    try { const blob = await buildEmployeeBiodata(data); setPdfViewer({ title: `Biodata — ${data.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${data.full_name.replace(/\s+/g, "_")}.pdf` }); }
+    try { const blob = await buildEmployeeBiodata(data, await loadNamedAddresses(employeeId)); setPdfViewer({ title: `Biodata — ${data.full_name}`, blobUrl: URL.createObjectURL(blob), fileName: `Biodata_${data.full_name.replace(/\s+/g, "_")}.pdf` }); }
     catch (e) { window.alert(e instanceof Error ? e.message : "Gagal menyiapkan PDF biodata."); }
     finally { setPdfBusy(false); }
   }

@@ -12,7 +12,9 @@ const api = announcementsApi();
 const typeLabel: Record<string, string> = { internal_memo: "INTERNAL MEMO", circular: "SURAT EDARAN", policy: "KEBIJAKAN", invitation: "UNDANGAN", announcement: "PENGUMUMAN" };
 const emptyDraft = () => ({ title: "", content: "", announcement_type: "announcement", document_no: "", target_type: "all" as "all" | "company" | "department", target_id: "", important: false, published_at: "", expires_at: "" });
 
-export function AnnouncementModule({ canPublish, onChanged }: { canPublish: boolean; onChanged?: () => void }) {
+// Read receipts are stored per employee (mark_announcement_read needs a linked employee),
+// so accounts without an employee link do not send them.
+export function AnnouncementModule({ canPublish, canMarkRead = true, onChanged }: { canPublish: boolean; canMarkRead?: boolean; onChanged?: () => void }) {
   const [announcements, setAnnouncements] = useState<AnnouncementRow[]>([]);
   const [announcementMessage, setAnnouncementMessage] = useState("");
   const [announcementModal, setAnnouncementModal] = useState(false);
@@ -74,7 +76,7 @@ export function AnnouncementModule({ canPublish, onChanged }: { canPublish: bool
       const { data, error } = await api.attachmentLink(item.id);
       if (data) setAnnouncementAttachmentUrl(data.url); else setAttachmentError(error?.message || "Lampiran belum tersedia.");
     }
-    if (!item.is_read) await readAnnouncement(item.id);
+    if (!item.is_read && canMarkRead) await readAnnouncement(item.id);
   }
   async function readAnnouncement(id: string) { const { error } = await api.markRead({ p_id: id }); if (!error) { await loadAnnouncements(); onChanged?.(); } }
   const unreadAnnouncements = announcements.filter(item => !item.is_read && item.status === "published");

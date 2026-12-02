@@ -1,7 +1,7 @@
 "use client";
 import { useId, useRef, useState, type FormEvent } from "react";
 import type { Decision, OperationRequest } from "../../lib/api/client.ts";
-import { formValues } from "../../lib/operations.ts";
+import { attendanceStatusLabel, clockTime, formValues, timelineLine } from "../../lib/operations.ts";
 import { ConfirmDialog, Modal, StatusPill } from "../../components/ui";
 import { approvalStatus } from "./approvalStatus.ts";
 
@@ -40,10 +40,10 @@ export function ApprovalRequestCard({ request, busy, onDetail, onDecide, detail 
       <span className="persetujuan-card-meta">{`Pemroses: ${request.current_approver || "—"}`}</span>
       <p>{request.details}</p>
       {Boolean(request.payload.start_date) && <p>{`${request.payload.start_date} — ${request.payload.end_date} · ${request.payload.days} hari kerja`}</p>}
-      {Boolean(request.payload.attendance_date) && <p>{`Koreksi ${request.payload.attendance_date} · ${request.payload.requested_status}`}</p>}
-      {request.attendance && <p>{`Tercatat: ${request.attendance.date} · ${request.attendance.status} · Masuk ${request.attendance.first_in ?? "—"} · Keluar ${request.attendance.last_out ?? "—"}`}</p>}
+      {Boolean(request.payload.attendance_date) && <p>{`Koreksi ${request.payload.attendance_date} · ${attendanceStatusLabel(String(request.payload.requested_status ?? ""))}`}</p>}
+      {request.attendance && <p>{`Tercatat: ${request.attendance.date} · ${attendanceStatusLabel(request.attendance.status)} · Masuk ${clockTime(request.attendance.first_in)} · Keluar ${clockTime(request.attendance.last_out)}`}</p>}
       {request.timeline?.length > 0 && <details open={detail}><summary>Jejak pengajuan</summary>
-        {request.timeline.map((item, index) => <p key={index}>{`${item.at} · ${item.event} · ${item.note ?? ""}`}</p>)}</details>}
+        {request.timeline.map((item, index) => <p key={index}>{timelineLine(item)}</p>)}</details>}
     </div>
     {!detail && <div className="persetujuan-actions">
       <button type="button" className="ass-ui-button ass-ui-button-secondary" disabled={busy} onClick={() => onDetail?.(request.id)}>Detail / Riwayat</button>

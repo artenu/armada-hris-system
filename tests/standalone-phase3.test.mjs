@@ -35,6 +35,15 @@ test('operation endpoints fill path ids, strip p_ prefixes and unwrap { result }
   for (const call of calls) assert.doesNotMatch(call.url, /rpc|p_/);
 });
 
+test('KPI archive loads a locked period without an employee filter and creates periods via the HCGA route', async () => {
+  const { client, calls } = mocked(() => ({ body: { result: { period: null, documents: [] } } }));
+  // Locked periods are read whole; the SQL function narrows rows to what the caller may see.
+  assert.deepEqual(await kpiApi(client).getKpiPeriodDetail({ p_period_id: id }), { data: { period: null, documents: [] }, error: null });
+  await kpiApi(client).createKpiPeriod({ p_start: '2026-11-01', p_end: '2026-11-30', p_code: null });
+  assert.deepEqual(calls.map(call => `${call.method} ${call.path}`), [`GET /api/kpi/periods/${id}/detail`, 'POST /api/kpi/periods']);
+  assert.deepEqual(calls[1].body, { start: '2026-11-01', end: '2026-11-30', code: null });
+});
+
 test('domain clients map legacy calls to purpose-built routes', async () => {
   const { client, calls } = mocked();
   await fleetApi(client).setFleetAccessGrant({ p_employee_id: id, p_grant: true });

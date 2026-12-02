@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { payrollApi } from "../api/payroll.ts";
 import type { PayrollRun } from "../types.ts";
-import { periodActions } from "./periodActionRules.ts";
+import { payrollStatusLabel, periodActions } from "./periodActionRules.ts";
 
 function nextMonth(value: string) {
   const [year, month, day] = value.slice(0, 10).split("-").map(Number);
@@ -59,7 +59,7 @@ export function PayrollPeriodActions({ run, step, busy, mutate, reload, setMessa
     {dialog && <div className="modal-backdrop" onMouseDown={() => { if (!working) setDialog(null); }}>
       <div className="employee-modal payroll-action-dialog" role="dialog" aria-modal="true" aria-label="Konfirmasi aksi payroll" onMouseDown={(event) => event.stopPropagation()}>
         <div className="modal-heading"><div><p className="eyebrow">AKSI PERIODE</p><h2>{dialog === "delete" ? "Hapus draft payroll" : dialog === "clone" ? "Salin periode payroll" : dialog === "revision" ? "Koreksi tahap payroll" : "Batalkan validasi"}</h2></div><button type="button" disabled={working} onClick={() => setDialog(null)} aria-label="Tutup">×</button></div>
-        <p>Periode {run.period_start} s.d. {run.period_end} · Status {run.status}.</p>
+        <p>Periode {run.period_start} s.d. {run.period_end} · Status {payrollStatusLabel(run.status)}.</p>
         {dialog === "delete" && <p>Seluruh rincian draft periode ini akan dihapus dan perlu dibuat ulang.</p>}
         {dialog === "clone" && <p>Draft periode {nextMonth(run.period_start)} s.d. {nextMonth(run.period_end)} akan dibuat dari periode ini. Server menentukan periode final sesuai siklus 26–25.</p>}
         {dialog === "revision" && <label>Alasan koreksi<input required minLength={5} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Alasan perubahan tahap" /></label>}

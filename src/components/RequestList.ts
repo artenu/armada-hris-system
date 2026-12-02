@@ -1,6 +1,6 @@
 import { createElement as h, Fragment, useState } from "react";
 import type { OperationRequest, Decision } from "../lib/api/client.ts";
-import { formValues } from "../lib/operations.ts";
+import { attendanceStatusLabel, clockTime as clock, formValues, requestStatusLabel, timelineLine } from "../lib/operations.ts";
 
 export function RequestList({ title, items, busy, error, onDetail, onDecide, onCancel }: {
   title: string; items: OperationRequest[]; busy: boolean; onDetail: (id: string) => void;
@@ -16,12 +16,12 @@ export function RequestList({ title, items, busy, error, onDetail, onDecide, onC
       isDetail && items[0] && h("button", { type: "button", className: "outline-action", "aria-label": "Tutup detail", onClick: () => onDetail(items[0].id) }, "Tutup")),
     !items.length && h("p", { className: "ess-empty" }, "Belum ada pengajuan."),
     ...items.map((request) => h("article", { key: request.id, className: "standalone-request leave-history-card" },
-      h("div", { className: "standalone-request-status" }, h("span", { className: `status-pill ${request.status}` }, request.status)),
+      h("div", { className: "standalone-request-status" }, h("span", { className: `status-pill ${request.status}` }, requestStatusLabel(request.status))),
       h("div", {}, h("strong", {}, request.title), h("span", {}, `${request.request_no} · ${request.requester_name}`),
         h("span", {}, `Pemroses: ${request.current_approver || "—"}`), h("p", {}, request.details),
         Boolean(request.payload.start_date) && h("p", {}, `${request.payload.start_date} — ${request.payload.end_date} · ${request.payload.days} hari kerja`),
-        Boolean(request.payload.attendance_date) && h("p", {}, `Koreksi ${request.payload.attendance_date} · ${request.payload.requested_status}`),
-        request.attendance && h("p", {}, `Tercatat: ${request.attendance.date} · ${request.attendance.status} · Masuk ${request.attendance.first_in ?? "—"} · Keluar ${request.attendance.last_out ?? "—"}`)),
+        Boolean(request.payload.attendance_date) && h("p", {}, `Koreksi ${request.payload.attendance_date} · ${attendanceStatusLabel(String(request.payload.requested_status ?? ""))}`),
+        request.attendance && h("p", {}, `Tercatat: ${request.attendance.date} · ${attendanceStatusLabel(request.attendance.status)} · Masuk ${clock(request.attendance.first_in)} · Keluar ${clock(request.attendance.last_out)}`)),
       !isDetail && h("button", { type: "button", className: "outline-action", disabled: busy, onClick: () => onDetail(request.id) }, "Detail / Riwayat"),
       onDecide && request.can_decide && h("div", { className: "standalone-attendance-actions standalone-review-actions" },
         h("button", { type: "button", className: "primary-action", disabled: busy, onClick: () => setDecision({ request, action: "approve" }) }, "Setujui"),
@@ -31,7 +31,7 @@ export function RequestList({ title, items, busy, error, onDetail, onDecide, onC
       } }, h("label", {}, "Alasan pembatalan", h("input", { name: "reason", required: true, minLength: 5, maxLength: 5000 })),
       h("button", { className: "outline-action", disabled: busy }, "Batalkan")),
       request.timeline?.length > 0 && h("details", { open: isDetail }, h("summary", {}, "Jejak pengajuan"),
-        ...request.timeline.map((item, index) => h("p", { key: index }, `${item.at} · ${item.event} · ${item.note ?? ""}`))))));
+        ...request.timeline.map((item, index) => h("p", { key: index }, timelineLine(item)))))));
   const reviewDialog = decision && h("div", { className: "modal-backdrop", role: "presentation", onMouseDown: () => setDecision(null) },
     h("form", { className: "standalone-request-modal standalone-review-modal", role: "dialog", "aria-modal": true,
       "aria-label": `${decision.action === "approve" ? "Setujui" : "Tolak"} ${decision.request.request_no}`,

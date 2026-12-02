@@ -89,6 +89,7 @@ const ITEM_TYPE_LABEL: Record<string, string> = { laptop: "Laptop", handphone: "
 const CONDITION_LABEL: Record<string, string> = { baik: "Baik", cukup: "Cukup", rusak_ringan: "Rusak Ringan" };
 const ASSET_STATUS_LABEL: Record<string, string> = { in_stock: "Di Gudang", assigned: "Menunggu Verifikasi", verified: "Diterima", written_off: "Hilang / Rusak" };
 const HANDOVER_STATUS_LABEL: Record<string, string> = { assigned: "Menunggu Verifikasi", verified: "Diterima", returned: "Dikembalikan", written_off: "Hilang / Rusak" };
+const LOAD_ERROR_PREFIX = "Inventaris belum dapat dimuat: ";
 const money = (value: number | null | undefined) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value || 0);
 const fmtDate = (value: string | null | undefined) => (value ? new Date(value).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-");
 const blankFields = (): AssetFields => ({ item_type: "laptop", item_type_other: "", item_name: "", asset_tag: "", brand: "", model: "", serial_number: "", specification: "", condition_current: "baik" });
@@ -200,8 +201,10 @@ export default function EmployeeInventoryModule({ admin = false }: { admin?: boo
   async function load() {
     setLoading(true);
     const { data, error } = await inventory.workspace(admin);
-    if (error) setMessage(`Inventaris belum dapat dimuat: ${error.message}`);
-    else { setWorkspace((data as Workspace) || { admin: false, me: null, employees: [], work_locations: [], assets: [], handovers: [], my_items: [], receipts: [] }); setMessage(""); }
+    if (error) setMessage(`${LOAD_ERROR_PREFIX}${error.message}`);
+    // Clear only a stale load error. V17 cleared every message here, which
+    // erased the success feedback set just before each action's reload.
+    else { setWorkspace((data as Workspace) || { admin: false, me: null, employees: [], work_locations: [], assets: [], handovers: [], my_items: [], receipts: [] }); setMessage(current => current.startsWith(LOAD_ERROR_PREFIX) ? "" : current); }
     setLoading(false);
   }
   useEffect(() => { void load(); }, []);
@@ -225,6 +228,9 @@ export default function EmployeeInventoryModule({ admin = false }: { admin?: boo
   const selectedEmployeeReceipts = workspace.receipts.filter((r) => r.employee_id === selectedEmployeeId);
   const selectedEmployeeReturnReceipts = workspace.return_receipts.filter((r) => r.employee_id === selectedEmployeeId);
   const stockAssets = workspace.assets.filter((a) => a.current_status === "in_stock");
+  // The delete RPC only accepts never-handed-over assets; a returned asset is
+  // in_stock too but its handover history blocks the delete with a FK error.
+  const handedOverAssetIds = new Set(workspace.handovers.map((h) => h.asset_id));
   const activeAssets = workspace.assets.filter((a) => a.current_status !== "written_off");
   const ledgerRows = activeAssets.filter((a) => {
     if (ledgerFilters.status !== "all" && a.current_status !== ledgerFilters.status) return false;
@@ -486,7 +492,7 @@ export default function EmployeeInventoryModule({ admin = false }: { admin?: boo
                   <div className="inv-item-actions">
                     <button type="button" className="primary-action" onClick={() => setAssignModal({ employeeId: "", mode: "from_stock", assetId: asset.id, fields: blankFields(), dxdiag: blankDxdiag() })}>Serahkan ke Karyawan</button>
                     <button type="button" className="outline-action" onClick={() => setRegisterModal({ mode: "edit", id: asset.id, item_type: asset.item_type, item_type_other: asset.item_type_other || "", item_name: asset.item_name, asset_tag: asset.asset_tag, brand: asset.brand || "", model: asset.model || "", serial_number: asset.serial_number || "", specification: asset.specification || "", condition_current: asset.condition_current, work_location_id: asset.work_location_id || "", dxdiag: blankDxdiag() })}>Edit</button>
-                    <button type="button" className="reject-button" disabled={submitting} onClick={() => void deleteAsset(asset)}>Hapus</button>
+                    <button type="button" className="reject-button" disabled={submitting || handedOverAssetIds.has(asset.id)} title={handedOverAssetIds.has(asset.id) ? "Aset yang pernah diserahkan tidak dapat dihapus karena riwayat serah terimanya tersimpan" : undefined} onClick={() => void deleteAsset(asset)}>Hapus</button>
                   </div>
                 </div>
               ))}

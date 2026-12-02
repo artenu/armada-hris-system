@@ -13,6 +13,9 @@ export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: 
   const [end, setEnd] = useState(jakartaDate);
   const [preview, setPreview] = useState<LeavePreview | null>(null);
   const [selected, setSelected] = useState<OperationRequest | null>(null);
+  // Shown next to the submit button. Without it a successful submit gave no sign (the
+  // form kept its values) and a second click produced an overlap error shown off-screen.
+  const [submitOutcome, setSubmitOutcome] = useState<"ok" | "error" | null>(null);
   const state = useWorkflow(async () => {
     const summary = await getLeaveSummary(Number(jakartaDate().slice(0, 4)));
     const [own, inbox] = await Promise.all([getLeaveRequests(), summary.can_approve ? getLeaveRequests(true) : Promise.resolve({ items: [] })]);
@@ -31,9 +34,13 @@ export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: 
     state.data && h("div", { className: "leave-balance-card" }, h("div", {}, h("small", {}, `SALDO CUTI ${state.data.summary.year}`),
       h("strong", {}, `${state.data.summary.available} hari`), h("span", {}, `Digunakan ${state.data.summary.used} · Dicadangkan ${state.data.summary.reserved}`))),
     h("form", { className: "request-form standalone-operation-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
-      const values = formValues(event);
+      const form = event.currentTarget; const values = formValues(event);
+      setSubmitOutcome(null);
       void state.run(() => submitLeave({ leave_type: values.leave_type, start_date: start, end_date: end, reason: values.reason }))
-        .then((ok) => { if (ok) setPreview(null); });
+        .then((ok) => {
+          setSubmitOutcome(ok ? "ok" : "error");
+          if (ok) { setPreview(null); form.reset(); setStart(jakartaDate()); setEnd(jakartaDate()); }
+        });
     } }, h("h2", {}, "Pengajuan Cuti / Izin"),
     h("div", { className: "leave-form-grid" },
       h("label", {}, "Jenis", h("select", { name: "leave_type" }, ...[["annual", "Cuti Tahunan"], ["permit", "Izin"], ["sick", "Sakit"], ["unpaid", "Cuti di luar tanggungan"], ["special", "Cuti Khusus"]]
@@ -45,7 +52,9 @@ export function LeaveWorkflow({ onAuthError, embedded = false }: { onAuthError: 
     } }, "Hitung Hari Kerja"),
     preview && h("p", { role: "status", className: "request-flow-note" }, `${preview.chargeable_days} hari kerja · ${preview.calendar_days} hari kalender · OFF/libur: ${preview.excluded_dates.join(", ") || "—"}`),
     h("label", {}, "Alasan / catatan", h("textarea", { name: "reason", required: true, maxLength: 5000 })),
-    h("button", { className: "primary-action", disabled: state.busy }, "Kirim Pengajuan")),
+    h("button", { className: "primary-action", disabled: state.busy }, "Kirim Pengajuan"),
+    submitOutcome === "ok" && h("p", { className: "request-feedback leave-submit-feedback", role: "status" }, "Pengajuan terkirim dan menunggu persetujuan atasan."),
+    submitOutcome === "error" && state.error && h("p", { className: "request-feedback leave-submit-feedback", role: "alert" }, state.error)),
     h(ListComponent, { title: "Pengajuan Saya", items: state.data?.own ?? [], busy: state.busy, error: state.error,
       onDetail: (id) => { void detail(id, false); },
       onCancel: (id, reason) => { void state.run(() => cancelLeave(id, reason)).then((ok) => { if (ok) setSelected(null); }); } }),

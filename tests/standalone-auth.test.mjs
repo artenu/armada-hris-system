@@ -45,6 +45,10 @@ test('attendance today/history/error render and action callbacks retain valid bu
   assert.match(renderToStaticMarkup(createElement(AttendanceView, { ...props, error })), /role="alert"/);
   assert.match(error, /di luar radius/);
   assert.match(renderToStaticMarkup(createElement(AttendanceView, { ...props, today: { ...props.today, last_out: '2026-10-06T02:00:00Z' } })), /disabled="">Check Out/);
+  // "Absensi Saya" already shows the V17 period summary and grid; the today-only view must not repeat them.
+  const todayOnly = renderToStaticMarkup(createElement(AttendanceView, { ...props, todayOnly: true }));
+  assert.match(todayOnly, /Kehadiran Hari Ini/); assert.match(todayOnly, /DEV Shift/); assert.match(todayOnly, />Check In</);
+  assert.doesNotMatch(todayOnly, /Ringkasan kehadiran|Riwayat Kehadiran|Total kehadiran|attendance-horizontal/);
 });
 
 test('check-in/out send geolocation only and use protected Node requests', async () => {

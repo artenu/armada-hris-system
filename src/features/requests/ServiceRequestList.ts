@@ -2,7 +2,7 @@
 import { createElement as h, Fragment, useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import type { Decision, OperationRequest } from "../../lib/api/client.ts";
-import { formValues } from "../../lib/operations.ts";
+import { attendanceStatusLabel, clockTime, formValues, timelineLine } from "../../lib/operations.ts";
 import { approvalStatus } from "../approvals/approvalStatus.ts";
 
 type Action = "approve" | "reject";
@@ -168,10 +168,10 @@ export function ServiceRequestCard({ request, busy, detail = false, onDetail, on
       h("span", { className: "layanan-saya-card-meta" }, `Pemroses: ${request.current_approver || "—"}`),
       h("p", {}, request.details),
       Boolean(request.payload.start_date) && h("p", {}, `${request.payload.start_date} — ${request.payload.end_date} · ${request.payload.days} hari kerja`),
-      Boolean(request.payload.attendance_date) && h("p", {}, `Koreksi ${request.payload.attendance_date} · ${request.payload.requested_status}`),
-      request.attendance && h("p", {}, `Tercatat: ${request.attendance.date} · ${request.attendance.status} · Masuk ${request.attendance.first_in ?? "—"} · Keluar ${request.attendance.last_out ?? "—"}`),
+      Boolean(request.payload.attendance_date) && h("p", {}, `Koreksi ${request.payload.attendance_date} · ${attendanceStatusLabel(String(request.payload.requested_status ?? ""))}`),
+      request.attendance && h("p", {}, `Tercatat: ${request.attendance.date} · ${attendanceStatusLabel(request.attendance.status)} · Masuk ${clockTime(request.attendance.first_in)} · Keluar ${clockTime(request.attendance.last_out)}`),
       request.timeline?.length > 0 && h("details", { open: detail }, h("summary", {}, "Jejak pengajuan"),
-        ...request.timeline.map((item, index) => h("p", { key: index }, `${item.at} · ${item.event} · ${item.note ?? ""}`)))),
+        ...request.timeline.map((item, index) => h("p", { key: index }, timelineLine(item))))),
     !detail && h("div", { className: "layanan-saya-actions" },
       h("button", { type: "button", className: "ass-ui-button ass-ui-button-secondary", disabled: busy, onClick: () => onDetail?.(request.id) }, "Detail / Riwayat"),
       onCancel && h("button", { type: "button", className: "ass-ui-button layanan-saya-reject", disabled: busy, onClick: onCancel }, "Batalkan"),

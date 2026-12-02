@@ -8,7 +8,8 @@ import { DashboardShortcuts } from "./DashboardShortcuts.tsx";
 import { DirectorDashboard } from "./DirectorDashboard.tsx";
 import { HcgaAttendanceChart, attendancePercent } from "./AttendanceWidgets.tsx";
 import { standaloneAuthClient } from "../../lib/api/apiClient";
-import { attendanceLocation } from "../attendance/StandaloneAttendance";
+import { attendanceLocation, attendanceMessage } from "../attendance/StandaloneAttendance";
+import { attendanceStatusLabel, requestStatusLabel } from "../../lib/operations.ts";
 import { whatsappQrDataUrl, whatsappUrl } from "../../lib/whatsappQr.ts";
 import { useProfileSubmitState } from "../profile/useProfileSubmitState.ts";
 import { profileSubmitBannerVisible } from "../profile/profileCompletion.ts";
@@ -52,7 +53,9 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       const code = cause instanceof Error ? cause.message : "";
       setPunchMessage(code === "LOCATION_DENIED" ? `Izin lokasi ditolak. Aktifkan lokasi browser/HP untuk absen ${action === "check-in" ? "masuk" : "pulang"}.`
         : code === "LOCATION_UNAVAILABLE" ? "Lokasi belum dapat diperoleh. Coba lagi di area dengan sinyal lokasi lebih baik."
-        : (cause as { detail?: string })?.detail || "Absensi belum dapat dicatat. Silakan coba lagi.");
+        // Same server-code mapping as "Absensi Saya" (outside geofence, GPS accuracy, period locked, ...);
+        // previously every rejection here read "Absensi belum dapat dicatat".
+        : (cause as { detail?: string })?.detail || attendanceMessage(cause));
     } finally { setPunchBusy(false); }
   }
   const initials = user.full_name.split(" ").slice(0, 2).map((part) => part[0]).join("").toUpperCase();
@@ -92,7 +95,7 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
   const hasKpi = items.some(([screen]) => screen === "kpiSelf" || screen === "kpi");
   // V17: Directors always see the executive workspace (isEmployeePortal is false).
   if (director) return <DirectorDashboard onNavigate={onNavigate} photoUrl={summary.photoUrl} attendanceDetail={summary.attendanceDetail} />;
-  return <section className={reviewer || director ? "standalone-admin-home" : `ess-home theme-${theme} ${compact ? "compact" : ""}`}>
+  return <section className={reviewer || director ? "standalone-admin-home ui2" : `ess-home ui2 theme-${theme} ${compact ? "compact" : ""}`}>
     {reviewer || director ? <div className={`exec-hero ${director ? "theme-director" : "theme-admin"}`}><div className="exec-hero-photo">{summary.photoUrl ? <img src={summary.photoUrl} alt="Foto profil" /> : initials}</div>
       <div className="exec-hero-copy"><small>{director ? "Executive workspace" : new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</small>
         <h2>{director ? user.full_name : `Selamat datang, ${greetingName}.`}</h2>
@@ -128,8 +131,8 @@ export function StandaloneDashboard({ user, profile, reviewer, director, items, 
       {hasKpi && <button type="button" onClick={() => onNavigate(items.some(([screen]) => screen === "kpiSelf") ? "kpiSelf" : "kpi")}><span>KPI &amp; performa</span><strong>Lihat hasil</strong><small>Buka workspace KPI</small></button>}
       <button type="button" onClick={() => onNavigate("requests")}><span>Pengajuan saya</span><strong>{pendingOwn === undefined ? "—" : `${pendingOwn} diproses`}</strong><small>Layanan yang menunggu tindak lanjut</small></button>
     </div><div className="ess-main-grid">
-      <article className="ess-today-card"><p className="eyebrow">AKTIVITAS TERAKHIR</p><h2>Absensi Saya</h2>{summary.lastAttendance ? <div className="ess-attendance-line"><strong>{new Date(`${summary.lastAttendance.attendance_date}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</strong><span>Masuk {summary.lastAttendance.first_in ? new Date(summary.lastAttendance.first_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><span>Pulang {summary.lastAttendance.last_out ? new Date(summary.lastAttendance.last_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><em>{summary.lastAttendance.status}</em></div> : <p>Belum ada data absensi bulan ini.</p>}<button type="button" className="outline-action" onClick={() => onNavigate("attendance")}>Lihat Rekap Absensi</button></article>
-      <article className="ess-request-card"><p className="eyebrow">PENGAJUAN TERBARU</p><h2>Status layanan</h2>{latestRequest.length ? latestRequest.map((request) => <div key={request.id}><span>{request.type_name}</span><b>{request.title}</b><em className={`request-status ${request.status}`}>{request.status}</em></div>) : <p>{summary.myRequests ? "Belum ada pengajuan." : "Status pengajuan belum tersedia."}</p>}<button type="button" className="outline-action" onClick={() => onNavigate("requests")}>Buat Pengajuan</button></article>
+      <article className="ess-today-card"><p className="eyebrow">AKTIVITAS TERAKHIR</p><h2>Absensi Saya</h2>{summary.lastAttendance ? <div className="ess-attendance-line"><strong>{new Date(`${summary.lastAttendance.attendance_date}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long" })}</strong><span>Masuk {summary.lastAttendance.first_in ? new Date(summary.lastAttendance.first_in).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><span>Pulang {summary.lastAttendance.last_out ? new Date(summary.lastAttendance.last_out).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : "—"}</span><em>{attendanceStatusLabel(summary.lastAttendance.status)}</em></div> : <p>Belum ada data absensi bulan ini.</p>}<button type="button" className="outline-action" onClick={() => onNavigate("attendance")}>Lihat Rekap Absensi</button></article>
+      <article className="ess-request-card"><p className="eyebrow">PENGAJUAN TERBARU</p><h2>Status layanan</h2>{latestRequest.length ? latestRequest.map((request) => <div key={request.id}><span>{request.type_name}</span><b>{request.title}</b><em className={`request-status ${request.status}`}>{requestStatusLabel(request.status)}</em></div>) : <p>{summary.myRequests ? "Belum ada pengajuan." : "Status pengajuan belum tersedia."}</p>}<button type="button" className="outline-action" onClick={() => onNavigate("requests")}>Buat Pengajuan</button></article>
     </div>
     {profileSubmitBannerVisible(profileSubmit.state?.status) && <div className="ess-submit-banner">
       <div><b>Data sudah siap diperiksa?</b><span>Kolom BPJS, NPWP, dan rekening boleh tetap kosong dan dapat dilengkapi HCGA.</span></div>

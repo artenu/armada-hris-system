@@ -113,7 +113,7 @@ Pastikan akun ini benar milik ${employee?.employee_no} · ${employee?.full_name}
   return <section className="accounts-page">
     <div className="employee-titlebar"><div><p className="eyebrow">AKSES & KEAMANAN</p><h1>Manajemen Akun</h1><p>Kontrol status akun, peran, dan keterhubungan profil karyawan.</p></div>
       <div className="title-actions">{onGreeting && <button className="outline-action" onClick={onGreeting}>Preferensi sapaan</button>}
-        <button className="primary-action" onClick={() => setAccountModal(true)}>+ Tambah Akun</button></div></div>
+        <button className="primary-action" onClick={() => { setRequestMessage(""); setAccountModal(true); }}>+ Tambah Akun</button></div></div>
     {requestMessage && <div className="request-feedback" role="status">{requestMessage}</div>}
     <div className="account-toolbar">
       <input aria-label="Cari akun" value={accountSearch} onChange={event => setAccountSearch(event.target.value)} placeholder="Cari nama, email, Employee ID, atau fingerprint" />
@@ -157,6 +157,9 @@ Pastikan akun ini benar milik ${employee?.employee_no} · ${employee?.full_name}
         <label>Peran akses<select value={accountRole} onChange={event => setAccountRole(event.target.value as AccountRole)}><option value="employee">Employee</option><option value="function_admin">Admin HCGA</option><option value="director">Direktur</option></select></label>
         <label>Kata sandi sementara<input required minLength={8} maxLength={72} type="password" autoComplete="new-password" value={accountPassword} onChange={event => setAccountPassword(event.target.value)} placeholder="Minimal 8 karakter" /></label>
         <small>Sampaikan kata sandi sementara melalui jalur aman. Karyawan wajib menggantinya saat login pertama.</small>
+        {/* The page-level feedback sits under the backdrop; repeat it here so a
+            failed create is visible while the modal stays open. */}
+        {requestMessage && <div className="request-feedback" role="alert">{requestMessage}</div>}
         <div className="modal-actions"><button type="button" className="reject-button" onClick={() => setAccountModal(false)}>Batal</button><button className="approve-button" disabled={submitting}>{submitting ? "Membuat" : "Buat Akun"}</button></div>
       </form></div>}
     {revealedCredential && <div className="modal-backdrop" onMouseDown={() => setRevealedCredential(null)}>

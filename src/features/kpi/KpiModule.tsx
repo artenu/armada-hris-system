@@ -99,15 +99,15 @@ export default function KpiModule({admin=false,director=false}:{admin?:boolean;d
  if(loading)return <section className="ess-detail-page"><div className="ess-empty">Memuat modul KPI…</div></section>;
  const positions=Array.from(new Set(workspace.templates.map(r=>r.position_name))).sort();
  const builderObjectiveWeight=builderRows.filter(r=>r.source!=="behavior").reduce((s,r)=>s+Number(r.weight),0);
- return <section className="ess-detail-page kpi-page">
-   <div className="employee-titlebar"><div><p className="eyebrow">KPI & PERFORMANCE REVIEW</p><h1>{admin?"Kendali kinerja perusahaan":director?"Kinerja pimpinan & tim":"Kinerja saya & tim"}</h1><p>Realisasi karyawan, data sistem, nilai atasan langsung, dan finalisasi HCGA dalam satu alur.</p></div></div>
+ return <section className="ess-detail-page kpi-page ui2">
+   <div className="k2-pagehead"><div><p className="k2-eyebrow">KPI &amp; Performance Review</p><h1>{admin?"Kendali kinerja perusahaan":director?"Kinerja pimpinan & tim":"Kinerja saya & tim"}</h1><p>Realisasi karyawan, data sistem, nilai atasan langsung, dan finalisasi HCGA dalam satu alur.</p></div>
+   {admin&&<nav className="k2-tabs" aria-label="Bagian KPI">
+     <button type="button" className={section==="dashboard"?"active":""} aria-current={section==="dashboard"?"page":undefined} onClick={()=>setSection("dashboard")}>Proses KPI</button>
+     <button type="button" className={section==="builder"?"active":""} aria-current={section==="builder"?"page":undefined} onClick={()=>setSection("builder")}>KPI Builder</button>
+     <button type="button" className={section==="history"?"active":""} aria-current={section==="history"?"page":undefined} onClick={()=>setSection("history")}>Riwayat &amp; Audit</button>
+   </nav>}</div>
   {!!workspace.unread_count&&!admin&&<div className="kpi-notice"><b>{workspace.unread_count} hasil KPI baru</b><span>Buka hasil di bawah dan klik “Saya sudah mengetahui”.</span></div>}
   {message&&<div className="request-feedback">{message}</div>}
-   {admin&&<nav className="icon-tabs" aria-label="Bagian KPI">
-     <button type="button" aria-label="Proses KPI" className={`icon-tab${section==="dashboard"?" active":""}`} onClick={()=>setSection("dashboard")}><span className="icon-tab-circle red" aria-hidden="true">📈</span><span className="icon-tab-tooltip">Proses KPI</span></button>
-     <button type="button" aria-label="KPI Builder" className={`icon-tab${section==="builder"?" active":""}`} onClick={()=>setSection("builder")}><span className="icon-tab-circle navy" aria-hidden="true">🛠️</span><span className="icon-tab-tooltip">KPI Builder</span></button>
-     <button type="button" aria-label="Riwayat & Audit" className={`icon-tab${section==="history"?" active":""}`} onClick={()=>setSection("history")}><span className="icon-tab-circle amber" aria-hidden="true">🗂️</span><span className="icon-tab-tooltip">Riwayat & Audit</span></button>
-   </nav>}
    {(!admin||section==="dashboard")&&<KpiOperationalFlow/>}
   {admin&&section==="builder"&&<div className="kpi-builder">
    <div className="kpi-builder-head enterprise"><div><p className="eyebrow">ENTERPRISE KPI BUILDER</p><h2>Template KPI dinamis per jabatan</h2><p>Role model HCGA memadukan target, bukti, data sistem, rubrik atasan, approval, dan audit trail.</p></div><button className="primary-action" onClick={openHcgaRoleModel}>Pasang Role Model HCGA</button></div>

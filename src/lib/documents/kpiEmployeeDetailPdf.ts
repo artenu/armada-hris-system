@@ -210,7 +210,8 @@ export async function buildKpiEmployeeDetailPdf(doc: KpiDetailDocument, meta: Kp
     if (noteLines.length) notesAppendix.push({ no: idx + 1, name: e.name, lines: noteLines });
   });
 
-  y += 4;
+  // Leave room for the 10pt heading's ascent below the table rule.
+  y += 8;
   if (notesAppendix.length) {
     if (y + 14 > pageHeight - 16) {
       pdf.addPage();
@@ -225,7 +226,7 @@ export async function buildKpiEmployeeDetailPdf(doc: KpiDetailDocument, meta: Kp
     pdf.setFontSize(7.8);
     for (const item of notesAppendix) {
       const bodyLines = item.lines.flatMap((l) => pdf.splitTextToSize(l, TABLE_WIDTH - 6) as string[]);
-      const blockH = 5 + bodyLines.length * 3.6 + 2;
+      const blockH = 7.5 + bodyLines.length * 3.6 + 3;
       if (y + blockH > pageHeight - 16) {
         pdf.addPage();
         y = 15;
@@ -234,7 +235,8 @@ export async function buildKpiEmployeeDetailPdf(doc: KpiDetailDocument, meta: Kp
       pdf.setFont("helvetica", "bold");
       pdf.setTextColor(40, 48, 60);
       pdf.text(`${item.no}. ${item.name}`, marginX, y + 3.6);
-      y += 5.5;
+      // Body baseline one full line (~3.9 mm) below the title baseline; 5.5 overlapped.
+      y += 7.5;
       pdf.setFont("helvetica", "normal");
       pdf.setTextColor(70, 78, 90);
       pdf.text(bodyLines, marginX + 3, y);

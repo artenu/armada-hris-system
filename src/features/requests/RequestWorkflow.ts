@@ -11,6 +11,9 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
   const [selected, setSelected] = useState<OperationRequest | null>(null);
   // V17 opens the catalog on LEAVE (LegacyHome.tsx:2563).
   const [typeCode, setTypeCode] = useState("LEAVE");
+  // Outcome of the last generic request submit, shown under its button (the page-level
+  // status slot sits above the catalog, out of view at the form).
+  const [submitOutcome, setSubmitOutcome] = useState<"ok" | "error" | null>(null);
   const state = useWorkflow(async () => {
     const [types, own, inbox] = await Promise.all([getRequestTypes(), getRequests(), reviewer ? getRequests(true) : Promise.resolve({ items: [] })]);
     return { types: types.items, own: own.items, inbox: inbox.items };
@@ -49,14 +52,17 @@ export function RequestWorkflow({ reviewer, onAuthError }: { reviewer: boolean; 
     : h("form", { className: "request-form standalone-operation-form", onSubmit: (event: Parameters<typeof formValues>[0]) => {
       const form = event.currentTarget;
       const values = formValues(event);
+      setSubmitOutcome(null);
       void state.run(() => submitRequest({ type_code: chosen?.code ?? values.type_code, title: values.title, details: values.details }))
-        .then((ok) => { if (ok) form.reset(); });
+        .then((ok) => { setSubmitOutcome(ok ? "ok" : "error"); if (ok) form.reset(); });
     } }, h("h2", {}, "Ajukan layanan"),
     h("label", {}, "Jenis layanan", h("select", { name: "type_code", required: true, value: chosen?.code ?? "", onChange: (event: { target: { value: string } }) => setTypeCode(event.target.value) },
       ...types.map((type) => h("option", { key: type.code, value: type.code }, type.name)))),
     h("label", {}, "Judul", h("input", { name: "title", required: true, maxLength: 500 })),
     h("label", {}, "Rincian", h("textarea", { name: "details", required: true, maxLength: 5000 })),
-    h("button", { className: "primary-action", disabled: state.busy || !types.length }, "Kirim Request")),
+    h("button", { className: "primary-action", disabled: state.busy || !types.length }, "Kirim Request"),
+    submitOutcome === "ok" && h("p", { className: "request-feedback service-submit-feedback", role: "status" }, "Pengajuan terkirim dan menunggu diproses HCGA."),
+    submitOutcome === "error" && state.error && h("p", { className: "request-feedback service-submit-feedback", role: "alert" }, state.error)),
     h(ServiceRequestList, { title: "Riwayat Layanan Saya", items: (state.data?.own ?? []).filter((request) => request.type_code !== "LEAVE"), busy: state.busy,
       onDetail: (id) => { void detail(id, false); } })),
     reviewer && h(ServiceRequestList, { title: "Inbox Layanan HCGA", className: "layanan-saya-inbox-section", items: state.data?.inbox ?? [], busy: state.busy, error: state.error,

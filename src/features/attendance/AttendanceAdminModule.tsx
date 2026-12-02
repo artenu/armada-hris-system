@@ -12,6 +12,8 @@ import { parseAttendanceBackup } from "./attendanceImport.ts";
 import { formatPeriodLabel, localDateKey } from "../../lib/legacyPrint.ts";
 import { buildKartuKendaliPdfBlob, type KartuKendaliEntry } from "../../lib/documents/kartuKendaliPdf.ts";
 import PdfBiodataViewer from "../../components/PdfBiodataViewer.tsx";
+import { GeofencePanel } from "./GeofencePanel.tsx";
+import { ApprovedLeavePanel } from "./ApprovedLeavePanel.tsx";
 
 type Section = "home" | "report" | "quick-fix" | "leave-balance" | "shift" | "settings";
 const api = attendanceAdminApi();
@@ -433,16 +435,17 @@ export function AttendanceAdminModule({ onOpenApprovals }: { onOpenApprovals?: (
       <div className="ledger-view-body">
         <div className="title-actions" style={{ marginBottom: 8 }}><input placeholder="Cari nama atau No. Pegawai..." value={leaveBalanceSearch} onChange={e => setLeaveBalanceSearch(e.target.value)} />
           <select aria-label="Status karyawan" value={leaveBalanceStatus} onChange={e => setLeaveBalanceStatus(e.target.value as "active" | "all")}><option value="active">Hanya aktif</option><option value="all">Semua status</option></select></div>
-        <div className="payroll-table-wrap"><table>
+        <div className="leave-balance-table"><table>
           <thead><tr><th>Karyawan</th><th>Jabatan</th><th>Status</th><th>Jatah</th><th>Terpakai</th><th>Ditahan</th><th>Sisa</th><th>Cetak</th></tr></thead>
           <tbody>{leaveBalances.rows.filter(row => leaveBalanceStatus === "all" || row.employee_status === "active")
             .filter(row => { const q = leaveBalanceSearch.trim().toLowerCase(); return !q || row.full_name.toLowerCase().includes(q) || row.employee_no.toLowerCase().includes(q); })
-            .map(row => <tr key={row.employee_id}><td><b>{row.employee_no}</b><span>{row.full_name}</span></td><td>{row.position || "—"}<small>{row.department || ""}</small></td>
-              <td><em className={`request-status ${row.employee_status}`}>{row.employee_status}</em></td>
+            .map(row => <tr key={row.employee_id}><td><b>{row.full_name}</b><small>{row.employee_no}</small></td><td>{row.position || "—"}<small>{row.department || ""}</small></td>
+              <td><em className={`request-status ${row.employee_status}`}>{({ active: "Aktif", inactive: "Nonaktif", on_leave: "Cuti" } as Record<string, string>)[row.employee_status] ?? row.employee_status}</em></td>
               <td>{Number(row.opening_balance || 0) + Number(row.earned || 0) + Number(row.carried_forward || 0)} hari</td><td>{row.used} hari</td><td>{row.reserved} hari</td><td><b>{row.available} hari</b></td>
               <td><button type="button" className="outline-action" style={{ padding: "4px 10px", fontSize: 12 }} title="Cetak Kartu Kendali Karyawan" disabled={pdfBusyId === row.employee_id} onClick={() => void printLeaveCard(row)}>{pdfBusyId === row.employee_id ? "Menyiapkan…" : "Cetak"}</button></td></tr>)}</tbody>
         </table>{!leaveBalanceLoading && leaveBalances.rows.length === 0 && <p className="ledger-empty-note">Belum ada data saldo cuti untuk tahun ini.</p>}</div>
       </div>
+      <ApprovedLeavePanel year={leaveBalances.year} onChanged={() => void loadLeaveBalances()} />
     </section>}
 
     {(attendanceSection === "shift" || attendanceSection === "settings") && <section className="attendance-page">
@@ -509,6 +512,7 @@ export function AttendanceAdminModule({ onOpenApprovals }: { onOpenApprovals?: (
           {scheduleOverrides.slice(0, 20).map(row => <article key={row.id}><b>{employees.find(e => e.id === row.employee_id)?.full_name || row.employee_id}</b><span>{row.is_off ? "OFF" : shifts.find(s => s.id === row.shift_id)?.name || "Jam kerja"}</span><small>{row.start_date} s.d. {row.end_date} · {row.reason}</small></article>)}</section>}
       </div>}
       {attendanceSection === "settings" && <div className="settings-grid">
+        <GeofencePanel />
         <section className="settings-card"><div className="settings-head"><div><h2>Kalender Kerja</h2><p>Hari kerja berdasarkan lokasi.</p></div></div>
           {calendars.map(c => <article className="simple-setting" key={c.id}><span><b>{c.code}</b><small>{c.name}</small></span><em>Mulai {new Date(c.effective_from + "T00:00:00").toLocaleDateString("id-ID")}</em></article>)}</section>
         <section className="settings-card"><div className="settings-head"><div><h2>Periode Absensi</h2><p>Setiap periode dibuka otomatis membuat periode payroll, OFF, libur nasional, dan cuti bersama.</p></div>
