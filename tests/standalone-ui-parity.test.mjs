@@ -298,3 +298,13 @@ test('Kasbon & Deposit shows Indonesian labels, real installment history and con
   assert.match(source, /bankLine\(r\)/);
   assert.doesNotMatch(source, /window\.(confirm|alert)/);
 });
+
+test('profile photo thumbnail has a fixed size so a full-resolution photo cannot stretch the page', () => {
+  const css = readFileSync(new URL('../src/styles/globals.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.profile-editor-photo\{([^}]*)\}/);
+  assert.ok(rule, 'missing .profile-editor-photo rule');
+  assert.match(rule[1], /width:64px/);
+  assert.match(rule[1], /height:64px/);
+  assert.match(rule[1], /max-width:64px/);
+  assert.match(rule[1], /object-fit:cover/);
+});
