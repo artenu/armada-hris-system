@@ -18,6 +18,8 @@ export function recruitmentApi(client: StandaloneAuthClient = standaloneAuthClie
     saveRequisition: (id: string | null, body: Body) => id ? send("PUT", `${base}/requisitions/${enc(id)}`, body) : send("POST", `${base}/requisitions`, body),
     verifyRequisition: (id: string) => send("POST", `${base}/requisitions/${enc(id)}/verify`),
     closeRequisition: (id: string, note: string | null) => send("POST", `${base}/requisitions/${enc(id)}/close`, { note }),
+    careerPosting: (id: string) => get<{ posting: CareerPosting | null }>(`${base}/requisitions/${enc(id)}/career-posting`),
+    saveCareerPosting: (id: string, body: CareerPosting) => send("PUT", `${base}/requisitions/${enc(id)}/career-posting`, body),
     saveCandidate: (id: string | null, body: Body) => id ? send("PUT", `${base}/candidates/${enc(id)}`, body) : send("POST", `${base}/candidates`, body),
     deleteCandidate: (id: string) => send("DELETE", `${base}/candidates/${enc(id)}`),
     addStatus: (candidateId: string, body: Body) => send("POST", `${base}/candidates/${enc(candidateId)}/statuses`, body),
@@ -42,6 +44,12 @@ export function recruitmentApi(client: StandaloneAuthClient = standaloneAuthClie
     recruit: (candidateId: string, body: Body) => send("POST", `${base}/candidates/${enc(candidateId)}/recruit`, body),
   };
 }
+
+// Public text of a requisition on the company websites.
+export type CareerPosting = {
+  title: string; company_name: string; location: string; description: string; requirements: string[];
+  apply_email: string; closes_on: string | null; sites: string[]; is_published: boolean;
+};
 
 export type InterviewScheduleRow = {
   candidate_id: string; candidate_name: string; position_label: string;
