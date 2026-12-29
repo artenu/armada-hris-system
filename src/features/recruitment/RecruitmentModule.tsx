@@ -5,6 +5,7 @@ import { formatThousands, unformatThousands } from "../../lib/formatNumber";
 import type { RequisitionRow, CandidateRow, DepartmentOption, EmployeeOption } from "./types";
 import { waMessageScreening, waMessageTestLink, waMessagePenawaran, waMessageGeneric, waUrl, waMessageInterviewInvite, emptyRequisitionDraft, emptyCandidateDraft, todayIso, STATUS_REASONS, activeEntry, PIPELINE_STAGES, fmtDate, POSITION_TYPE_LABEL, STATUS_LABEL, normalizedPhone, daysSince, LEVEL_LABEL, fmtDateTime, testStageBadge, STATUS_ORDER } from "./utils";
 import { CandidateDetailBlock } from "./components/CandidateDetailBlock";
+import { CareerPostingDialog } from "./CareerPostingDialog";
 
 export default function RecruitmentModule({ admin, director = false }: { admin: boolean; director?: boolean }) {
   const readOnly = director || !admin;
@@ -163,11 +164,13 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
     setMessage(reqDraft.id ? "Permintaan diperbarui." : "Permintaan tenaga kerja baru tersimpan.");
     void load();
   }
-  async function verifyRequisition(id: string) {
-    const { error } = await recruitment.verifyRequisition(id);
+  async function verifyRequisition(row: RequisitionRow) {
+    const { error } = await recruitment.verifyRequisition(row.id);
     if (error) { setMessage(error.message); return; }
-    setMessage("Permintaan diverifikasi HCGA dan lowongan ditayangkan.");
-    void load();
+    setMessage("Permintaan diverifikasi HCGA dan lowongan dibuka. Lengkapi teksnya untuk menampilkannya di website perusahaan.");
+    // Silent: a full reload would unmount the website dialog opened here.
+    void load(true);
+    setCareerRow({ ...row, status: "diverifikasi", posting_status: "tayang" });
   }
   async function closeRequisition(id: string) {
     const note = window.prompt("Catatan penutupan lowongan (opsional):") || null;
@@ -176,6 +179,8 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
     setMessage("Lowongan ditutup.");
     void load();
   }
+
+  const [careerRow, setCareerRow] = useState<RequisitionRow | null>(null);
 
   // ---------------- Candidate modal ----------------
   const [candModalOpen, setCandModalOpen] = useState(false);
@@ -312,16 +317,17 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
                     </td>
                     <td>
                       {row.posting_status === "draft" ? <small>-</small> : (
-                        <em className={`status-pill ${row.posting_status === "tayang" ? "diterima" : "gagal"}`}>{row.posting_status === "tayang" ? "Tayang" : "Ditutup"}</em>
+                        <em className={`status-pill ${row.posting_status === "tayang" ? "diterima" : "gagal"}`}>{row.posting_status === "tayang" ? "Dibuka" : "Ditutup"}</em>
                       )}
                       {row.applicant_count > 0 && <div className="req-approve-note">{row.applicant_count} kandidat</div>}
                     </td>
                     {!readOnly && (
                       <td>
                         <div className="employee-row-actions">
-                          {row.status === "menunggu_verifikasi" && <button className="table-edit" onClick={() => void verifyRequisition(row.id)}>Verifikasi &amp; Buka</button>}
+                          {row.status === "menunggu_verifikasi" && <button className="table-edit" onClick={() => void verifyRequisition(row)}>Verifikasi &amp; Buka</button>}
                           {row.posting_status === "tayang" && <button className="table-edit" onClick={() => openCreateCandidate(row.id)}>+ Kandidat</button>}
                           {row.posting_status === "tayang" && <button className="reject-button" onClick={() => void closeRequisition(row.id)}>Tutup</button>}
+                          <button className="table-edit" onClick={() => setCareerRow(row)}>Website</button>
                           <button className="table-edit" onClick={() => openEditRequisition(row)}>Edit</button>
                         </div>
                       </td>
@@ -470,6 +476,11 @@ export default function RecruitmentModule({ admin, director = false }: { admin: 
             </div>
           </div>
         </div>
+      )}
+
+      {careerRow && !readOnly && (
+        <CareerPostingDialog key={careerRow.id} requisition={careerRow} onClose={() => setCareerRow(null)}
+          onSaved={(text) => { setCareerRow(null); setMessage(text); }} />
       )}
 
       {/* ---------------- Modal: Permintaan Tenaga Kerja (FR.HCGA.01.01) ---------------- */}
