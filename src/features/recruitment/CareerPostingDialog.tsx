@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { recruitment, type CareerPosting } from "./api/recruitment.ts";
 import type { RequisitionRow } from "./types";
 
@@ -9,6 +9,11 @@ const SITES = [
   { key: "artha", label: "Artha" },
 ];
 const COMPANIES = ["PT Armada Logistik Indonesia", "PT Artha Teknologi Nusantara", "PT Artha Lintas Samudera"];
+
+// The API checks these limits and names the exact problem; the form only shows them.
+const MAX_REQUIREMENTS = 50;
+const MAX_REQUIREMENT_LENGTH = 1000;
+const toLines = (text: string) => text.split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
 
 // Starting text only: HCGA reviews it before anything is public.
 function draftFrom(row: RequisitionRow): CareerPosting {
@@ -27,6 +32,7 @@ export function CareerPostingDialog({ requisition, onClose, onSaved }: {
   const [requirements, setRequirements] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const errorRef = useRef<HTMLParagraphElement>(null);
   const canPublish = requisition.posting_status === "tayang";
 
   useEffect(() => {
@@ -43,13 +49,16 @@ export function CareerPostingDialog({ requisition, onClose, onSaved }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The error sits above a long form, out of sight of the save button.
+  useEffect(() => { if (error) errorRef.current?.scrollIntoView({ block: "center" }); }, [error]);
+
   async function save() {
     if (!draft) return;
     if (!draft.sites.length) { setError("Pilih minimal satu website."); return; }
     setBusy(true); setError("");
     const { error: failure } = await recruitment.saveCareerPosting(requisition.id, {
       title: draft.title, company_name: draft.company_name, location: draft.location, description: draft.description,
-      requirements: requirements.split(/\r?\n/).map((value) => value.trim()).filter(Boolean),
+      requirements: toLines(requirements),
       apply_email: draft.apply_email.trim(), closes_on: draft.closes_on || null, sites: draft.sites, is_published: draft.is_published,
     });
     setBusy(false);
@@ -65,7 +74,7 @@ export function CareerPostingDialog({ requisition, onClose, onSaved }: {
         <p className="eyebrow">LOWONGAN DI WEBSITE</p>
         <h2 id="career-posting-title">{requisition.position_title}</h2>
         <p className="recruit-note">Hanya isian di bawah ini yang tampil untuk publik. Gaji, anggaran, dan data karyawan tidak ikut dikirim.</p>
-        {error && <p className="recruit-note" role="alert"><b>{error}</b></p>}
+        {error && <p ref={errorRef} className="recruit-note" role="alert" style={{ whiteSpace: "pre-line" }}><b>{error}</b></p>}
         {!draft ? !error && <p>Memuat…</p> : <>
           <div className="form-grid">
             <label className="wide">Judul lowongan<input required maxLength={200} value={draft.title} onChange={(e) => set({ title: e.target.value })} /></label>
@@ -75,7 +84,8 @@ export function CareerPostingDialog({ requisition, onClose, onSaved }: {
             <label>Email lamaran<input required type="email" maxLength={254} value={draft.apply_email} onChange={(e) => set({ apply_email: e.target.value })} /></label>
             <label>Batas lamaran (opsional)<input type="date" value={draft.closes_on || ""} onChange={(e) => set({ closes_on: e.target.value || null })} /></label>
             <label className="wide">Deskripsi pekerjaan<textarea required rows={5} maxLength={5000} value={draft.description} onChange={(e) => set({ description: e.target.value })} /></label>
-            <label className="wide">Persyaratan (satu per baris)<textarea rows={5} value={requirements} onChange={(e) => setRequirements(e.target.value)} /></label>
+            <label className="wide">Persyaratan (satu per baris)<textarea rows={5} value={requirements} onChange={(e) => setRequirements(e.target.value)} />
+              <small>{toLines(requirements).length} dari maksimal {MAX_REQUIREMENTS} baris, {MAX_REQUIREMENT_LENGTH} karakter per baris</small></label>
           </div>
           <fieldset style={{ border: 0, padding: 0, margin: "14px 0", display: "flex", flexWrap: "wrap", gap: 16 }}>
             <legend style={{ fontWeight: 700, marginBottom: 6 }}>Tampil di website</legend>
